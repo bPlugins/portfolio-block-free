@@ -169,6 +169,19 @@ export const welcomeInfo = (adminUrl) => ({
   changelogsReadMoreLabel: "View More Changelogs",
   changelogs: [
     {
+      version: "2.3.1 – 21 Dec 26",
+      type: "update",
+      list: [
+        "<strong>Added:</strong> Keyboard and screen reader support for the Copy shortcode button in the editor",
+        "<strong>Improved:</strong> Portfolio block now uses Block API version 3, ready for the iframed editor in WordPress 7.0 and later",
+        "<strong>Improved:</strong> Card Hover theme images load lazily for faster pages",
+        "<strong>Improved:</strong> Tested up to WordPress 7.2",
+        "<strong>Improved:</strong> Shortcode copy box, link option and Shortcode column are now translatable",
+        "<strong>Improved:</strong> Shared library updated for safer handling of saved style values",
+        "<strong>Fixed:</strong> Double arrow on the Getting Started links and uninstall cleanup coding standards"
+      ]
+    },
+    {
       version: "2.3.0 – 02 Dec 26",
       type: "update",
       list: [

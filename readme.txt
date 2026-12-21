@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: portfolio, portfolio gallery, filterable portfolio, gutenberg, project showcase
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
@@ -466,6 +466,16 @@ The dashboard's Blocks and Demos pages link to live demos of the portfolio layou
 15. Gutenberg Block Settings 3
 
 == Changelog ==
+
+= 2.3.1 – 21 Dec 26 =
+* Added: Copy shortcode button in the editor can now be used with the keyboard (Tab and Enter) and is announced by screen readers.
+* Improved: Portfolio block now uses Block API version 3, ready for the iframed editor in WordPress 7.0 and later. Existing portfolios keep working as before.
+* Improved: Tested up to WordPress 7.2.
+* Improved: Shortcode copy box, the "Open links in new tab" option and the Shortcode column on the Portfolios list can now be translated.
+* Improved: Card Hover theme images now load lazily, so pages with large portfolios open faster.
+* Improved: Shared library updated for safer handling of saved style values.
+* Fixed: Double arrow on the Getting Started links in the dashboard.
+* Fixed: Uninstall cleanup follows WordPress coding standards.
 
 = 2.3.0 – 02 Dec 26 =
 * Added: Project Showcase block (Pro) - a full-bleed featured work section with Circle (Portal, Orbit and Wipe transitions) and Projects Carousel themes, autoplay, swipe, keyboard navigation and a project popup. Available in the shortcode template chooser and the dashboard.

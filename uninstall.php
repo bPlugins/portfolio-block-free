@@ -77,7 +77,6 @@ function pfb_uninstall_site($pro_installed) {
 		'post_status'      => 'any',
 		'numberposts'      => -1,
 		'fields'           => 'ids',
-		'suppress_filters' => true,
 	]);
 
 	// 'any' leaves out trashed and auto-draft posts.
@@ -86,7 +85,6 @@ function pfb_uninstall_site($pro_installed) {
 		'post_status'      => ['trash', 'auto-draft'],
 		'numberposts'      => -1,
 		'fields'           => 'ids',
-		'suppress_filters' => true,
 	]));
 
 	foreach (array_unique($pfb_ids) as $pfb_id) {

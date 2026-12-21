@@ -65,7 +65,7 @@ export default function CardHover({
               className={itemClasses}
             >
               <div className="card-image">
-                <img src={imageUrl(image)} alt={title} className="image" />
+                <img src={imageUrl(image)} alt={title} loading="lazy" className="image" />
                 <div className="card-overlay" />
               </div>
 

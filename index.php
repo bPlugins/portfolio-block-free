@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Portfolio
  * Description: Display interactive portfolio / project on the web.
- * Version: 2.3.0
+ * Version: 2.3.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -23,7 +23,7 @@ if (function_exists('pfb_fs')) {
 } else {
 
 	// Constant
-	define('PFB_PLUGIN_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.3.0');
+	define('PFB_PLUGIN_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.3.1');
 	define('PFB_DIR_URL', plugin_dir_url(__FILE__));
 	define('PFB_DIR_PATH', plugin_dir_path(__FILE__));
 	define('PFB_PLUGIN_BASENAME', plugin_basename(__FILE__));

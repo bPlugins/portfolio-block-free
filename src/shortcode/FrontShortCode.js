@@ -79,11 +79,22 @@ const handleCopy = (e) => {
             />
           </div>
 
-          <div className="pfbFrontShortCodeCopyBtn" onClick={handleCopy}>
+          <button
+            type="button"
+            className="pfbFrontShortCodeCopyBtn"
+            onClick={handleCopy}
+            aria-label={
+              copied
+                ? __("Shortcode copied", "portfolio-block")
+                : __("Copy shortcode", "portfolio-block")
+            }
+          >
             {copied ? (
               "✓"
             ) : (
               <svg
+                aria-hidden="true"
+                focusable="false"
                 viewBox="0 0 24 24"
                 width="18"
                 height="18"
@@ -97,7 +108,7 @@ const handleCopy = (e) => {
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg>
             )}
-          </div>
+          </button>
         </div>
         <div className="pfbFrontShortCodeHeader">
           <span>{__("Copy the shortcode and use it anywhere.", "portfolio-block")}</span>

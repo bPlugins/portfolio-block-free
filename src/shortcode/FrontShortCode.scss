@@ -162,6 +162,10 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     height: 34px;
     background: rgba($primaryColor, 0.1);
     color: $primaryColor;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -169,6 +173,11 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     &:hover {
       background: $primaryColor;
       color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primaryColor;
+      outline-offset: 2px;
     }
 
     svg {
