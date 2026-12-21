@@ -1,0 +1,133 @@
+<?php
+/**
+ * Runs when Portfolio Block is deleted from the Plugins screen.
+ *
+ * Each site is cleaned on its own; on multisite every site of the network is
+ * visited, and each follows its own "Delete plugin data on uninstall" setting
+ * (Portfolio > Help & Demos > Settings). With that setting off, which is the
+ * default, the portfolios and settings are kept, so reinstalling the plugin
+ * brings them back.
+ *
+ * @package Portfolio_Block
+ */
+
+if (!defined('WP_UNINSTALL_PLUGIN')) {
+	exit;
+}
+
+/**
+ * Whether Portfolio Block Pro is installed, active or not.
+ *
+ * Pro works on the same portfolios (the pfb posts) and the same settings, so
+ * while it is installed none of them is deleted, even with "Delete plugin
+ * data" turned on. Asked through get_plugins(), so a moved plugins folder is
+ * followed.
+ *
+ * @return bool
+ */
+function pfb_uninstall_pro_is_installed() {
+	if (!function_exists('get_plugins')) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+
+	foreach (array_keys(get_plugins()) as $pfb_plugin_file) {
+		if (0 === strpos($pfb_plugin_file, 'portfolio-block-pro/')) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Clean up the current site.
+ *
+ * @param bool $pro_installed Whether Portfolio Block Pro is installed.
+ * @return void
+ */
+function pfb_uninstall_site($pro_installed) {
+	global $wpdb;
+
+	/*
+	 * Cached Template Library answers (transients named pfb_tpl_<md5>). They
+	 * are only a cache of what templates.bplugins.com returned, so they are
+	 * always removed, whatever the "Delete plugin data" setting.
+	 */
+	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup on uninstall.
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			$wpdb->esc_like('_transient_pfb_tpl_') . '%',
+			$wpdb->esc_like('_transient_timeout_pfb_tpl_') . '%'
+		)
+	);
+
+	/*
+	 * Everything below only when an administrator turned on "Delete plugin
+	 * data on uninstall", and never while Portfolio Block Pro is installed,
+	 * which uses the same portfolios, settings and opt-in answers.
+	 */
+	$pfb_options = (array) get_option('pfb_options', []);
+
+	if (empty($pfb_options['delete_data']) || $pro_installed) {
+		return;
+	}
+
+	$pfb_ids = get_posts([
+		'post_type'        => 'pfb',
+		'post_status'      => 'any',
+		'numberposts'      => -1,
+		'fields'           => 'ids',
+		'suppress_filters' => true,
+	]);
+
+	// 'any' leaves out trashed and auto-draft posts.
+	$pfb_ids = array_merge($pfb_ids, get_posts([
+		'post_type'        => 'pfb',
+		'post_status'      => ['trash', 'auto-draft'],
+		'numberposts'      => -1,
+		'fields'           => 'ids',
+		'suppress_filters' => true,
+	]));
+
+	foreach (array_unique($pfb_ids) as $pfb_id) {
+		wp_delete_post($pfb_id, true);
+	}
+
+	foreach (['pfb_options', 'pfb_disabled_blocks', 'pfbFavoritesTemplates'] as $pfb_option) {
+		delete_option($pfb_option);
+	}
+
+	/*
+	 * The opt-in SDK's answers for this plugin only. The shared
+	 * fs_lite_accounts and fs_lite_unique_id options belong to every plugin
+	 * that uses the SDK and are never touched.
+	 */
+	foreach (['portfolio-block-redirect', 'portfolio-block-opt_in', 'portfolio-block-info-check', 'portfolio-block-marketing-allowed'] as $pfb_option) {
+		delete_option($pfb_option);
+	}
+
+	/*
+	 * The marker the Template Library puts on images it imported, so the same
+	 * image isn't downloaded twice (includes/Templates/Image.php). Only the
+	 * marker is removed: the images stay in the Media Library.
+	 */
+	delete_post_meta_by_key('_pfb_templates_image_hash');
+}
+
+$pfb_pro_installed = pfb_uninstall_pro_is_installed();
+
+if (is_multisite()) {
+	foreach (get_sites(['fields' => 'ids', 'number' => 0]) as $pfb_site_id) {
+		switch_to_blog($pfb_site_id);
+		pfb_uninstall_site($pfb_pro_installed);
+		restore_current_blog();
+	}
+} else {
+	pfb_uninstall_site($pfb_pro_installed);
+}
+
+/*
+ * Every user's "dismissed" mark for the sale banner. User meta is shared by
+ * the whole network and is only a dismissal, so it is always removed.
+ */
+delete_metadata('user', 0, 'pfb_promo_banner_dismissed_permanent', '', true);

@@ -1,0 +1,60 @@
+/* Portfolio Block brand colours for the shared TemplateLibrary component. */
+:root {
+	--bpl-template-primary-color: #4527a4;
+	--bpl-template-primary-color-rgb: 69, 39, 164;
+	--bpl-template-primary-dark-color: #361e82;
+}
+
+/*
+ * Card of an online template without an allowed thumbnail: a plain
+ * placeholder, no live preview (see Library/Templates.js).
+ */
+.bPlTemplatesModal .pfbTemplateNoThumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	min-height: 160px;
+	background: #f6f7f9;
+	color: #a0a5ad;
+
+	svg {
+		width: 48px;
+		height: 48px;
+	}
+}
+
+/*
+ * The Consent screen, opened from the sidebar's "Connect online templates":
+ * it fills the modal body with a Back link above it.
+ */
+.bPlTemplatesModal .pfbConsentWrap {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+	overflow: auto;
+
+	.pfbConsentBack {
+		align-self: flex-start;
+		margin: 16px 0 0 24px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--bpl-template-primary-color, #0b81ee);
+		font-size: 13px;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			text-decoration: underline;
+		}
+	}
+}
+
+.bPlTemplatesModal .sidebarService .pfbConsentNote {
+	display: block;
+	margin-top: 4px;
+}

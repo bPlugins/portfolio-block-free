@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portfolio Block: an artist's easel showcasing a framed canvas that cycles through portfolio works">
+<title>Portfolio Block — easel showcase cycling works</title>
+<defs>
+<linearGradient id="pfbc-bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6a2f8f"/>
+<stop offset="1" stop-color="#2f2170"/>
+</linearGradient>
+<radialGradient id="pfbc-glow" cx="0.5" cy="0.42" r="0.55">
+<stop offset="0" stop-color="#d79bff" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#d79bff" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="pfbc-tile"><rect x="0" y="0" width="256" height="256" rx="56"/></clipPath>
+<clipPath id="pfbc-canvas"><rect x="94" y="78" width="68" height="76" rx="4"/></clipPath>
+<style>
+:root{ --pfbc:3.6s; }
+.pfbc-a{ animation:pfbc-a var(--pfbc) ease-in-out infinite; }
+.pfbc-b{ animation:pfbc-b var(--pfbc) ease-in-out infinite; }
+.pfbc-c{ animation:pfbc-c var(--pfbc) ease-in-out infinite; }
+.pfbc-sheen{ animation:pfbc-sheen var(--pfbc) ease-in-out infinite; }
+.pfbc-spark{ animation:pfbc-spark var(--pfbc) ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes pfbc-a{ 0%,26%{ opacity:1; } 33%,93%{ opacity:0; } 100%{ opacity:1; } }
+@keyframes pfbc-b{ 0%,26%{ opacity:0; } 33%,59%{ opacity:1; } 66%,100%{ opacity:0; } }
+@keyframes pfbc-c{ 0%,59%{ opacity:0; } 66%,93%{ opacity:1; } 100%{ opacity:0; } }
+@keyframes pfbc-sheen{ 0%{ transform:translateX(-82px); opacity:0; } 9%{ opacity:.5; } 46%{ transform:translateX(82px); opacity:0; } 100%{ transform:translateX(82px); opacity:0; } }
+@keyframes pfbc-spark{ 0%,40%{ opacity:.25; transform:scale(.6); } 50%{ opacity:1; transform:scale(1.15); } 62%,100%{ opacity:.25; transform:scale(.6); } }
+@media (prefers-reduced-motion:reduce){
+.pfbc-a{ animation:none; opacity:1; } .pfbc-b,.pfbc-c{ animation:none; opacity:0; }
+.pfbc-sheen{ animation:none; opacity:0; } .pfbc-spark{ animation:none; opacity:.85; transform:scale(1); }
+}
+</style>
+</defs>
+<g clip-path="url(#pfbc-tile)">
+<rect width="256" height="256" fill="url(#pfbc-bg)"/>
+<circle cx="46" cy="34" r="96" fill="#ffffff" opacity="0.09"/>
+<ellipse cx="128" cy="118" rx="118" ry="108" fill="url(#pfbc-glow)"/>
+<!-- easel -->
+<line x1="140" y1="62" x2="150" y2="206" stroke="#b98a5a" stroke-width="8" stroke-linecap="round"/>
+<line x1="128" y1="60" x2="82" y2="214" stroke="#e0be93" stroke-width="9" stroke-linecap="round"/>
+<line x1="128" y1="60" x2="174" y2="214" stroke="#e0be93" stroke-width="9" stroke-linecap="round"/>
+<circle cx="128" cy="59" r="5.5" fill="#c9a074"/>
+<rect x="76" y="159" width="104" height="9" rx="4.5" fill="#e0be93"/>
+<rect x="76" y="166" width="104" height="4" rx="2" fill="#c9a074"/>
+<!-- frame -->
+<rect x="84" y="68" width="88" height="96" rx="6" fill="#f4ead6"/>
+<rect x="88" y="72" width="80" height="88" rx="4" fill="#d8c6a6"/>
+<g clip-path="url(#pfbc-canvas)">
+<!-- state a: sunset landscape -->
+<g class="pfbc-a">
+<rect x="94" y="78" width="68" height="76" fill="#f6b64b"/>
+<circle cx="130" cy="103" r="11" fill="#fff6d8"/>
+<polygon points="94,154 110,120 122,134 140,109 162,154" fill="#a95c1e"/>
+</g>
+<!-- state b: abstract -->
+<g class="pfbc-b">
+<rect x="94" y="78" width="68" height="76" fill="#ef6f66"/>
+<circle cx="114" cy="100" r="13" fill="#ffd27a"/>
+<polygon points="118,154 150,108 162,132 162,154" fill="#7b2d8f" opacity="0.85"/>
+<rect x="98" y="132" width="30" height="8" rx="4" fill="#fff1e6" opacity="0.9"/>
+</g>
+<!-- state c: portrait -->
+<g class="pfbc-c">
+<rect x="94" y="78" width="68" height="76" fill="#4fb0d4"/>
+<circle cx="128" cy="106" r="12" fill="#eaf6ff"/>
+<path d="M104,154 Q104,128 128,128 Q152,128 152,154 Z" fill="#eaf6ff" opacity="0.92"/>
+</g>
+<!-- gallery sheen -->
+<g class="pfbc-sheen">
+<polygon points="116,74 134,74 118,158 100,158" fill="#ffffff" opacity="0.5"/>
+</g>
+</g>
+<!-- nameplate -->
+<rect x="110" y="154" width="36" height="5" rx="2.5" fill="#b98a5a"/>
+<!-- new-work sparkle -->
+<g transform="translate(170,72)">
+<path class="pfbc-spark" d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#ffe08a"/>
+</g>
+</g>
+</svg>

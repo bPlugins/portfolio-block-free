@@ -1,0 +1,45 @@
+{
+  "name": "portfolio-block",
+  "version": "2.3.0",
+  "description": "Display interactive portfolio / project on the web.",
+  "author": "Wasek Bellah",
+  "license": "ISC",
+  "main": "build/index.js",
+  "scripts": {
+    "packages-update": "wp-scripts packages-update",
+    "lint": "eslint src",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "format": "wp-scripts format",
+    "start": "wp-scripts start --webpack-copy-php",
+    "build": "wp-scripts build --webpack-copy-php",
+    "clean:cache": "node -e \"['node_modules/.cache/babel-loader','languages/portfolio-block-js.pot'].forEach(p=>require('fs').rmSync(p,{recursive:true,force:true}))\"",
+    "i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js portfolio-block build/blocks/portfolio/index.js build/admin-dashboard.js build/template-library.js && node build-tools/translator-comments.js portfolio-block && wp i18n make-pot . languages/portfolio-block.pot --exclude=\"src\" --merge=languages/portfolio-block-js.pot && cp ./languages/portfolio-block.pot ./languages/portfolio-block-en_US.po",
+    "i18n-json": "wp i18n make-json languages/ --no-purge",
+    "i18n-mo": "wp i18n make-mo languages/",
+    "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "bundle": "gulp clean && npm run clean:cache && npm run lint && npm run build && npm run i18n && gulp bundle"
+  },
+  "dependencies": {
+    "@fancyapps/ui": "^6.1.2",
+    "dompurify": "^3.5.1",
+    "immer": "^10.1.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@wordpress/babel-plugin-makepot": "^7.4.1",
+    "@wordpress/block-editor": "^14.0.0",
+    "@wordpress/blocks": "^13.5.0",
+    "@wordpress/components": "^28.5.0",
+    "@wordpress/compose": "^7.5.0",
+    "@wordpress/data": "^10.5.0",
+    "@wordpress/i18n": "^5.5.0",
+    "@wordpress/scripts": "^27.9.0",
+    "del": "^8.0.1",
+    "eslint-webpack-plugin": "^4.2.0",
+    "gulp": "^5.0.0",
+    "gulp-freemius-deploy": "^1.0.11",
+    "gulp-zip": "^6.1.0"
+  }
+}

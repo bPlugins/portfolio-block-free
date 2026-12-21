@@ -1,0 +1,262 @@
+import { useEffect, useRef, useState } from "react";
+import camelCase from "../../../utils/camelCase";
+import { Fancybox } from "@fancyapps/ui";
+import Filter from "../Filter";
+import { imageUrl } from "../../../utils/placeholder";
+import { escapeHtml, safeMediaUrl, safeUrl, sanitizeHtml } from "../../../../../utils/security";
+
+// The lightbox writes its caption with innerHTML, so every part is escaped.
+const captionHtml = (title, link, newTab) =>
+  sanitizeHtml(
+    `${escapeHtml(title)} <a target="${newTab ? "_blank" : ""}" href="${escapeHtml(safeUrl(link))}"></a>`
+  );
+
+const Portfolio = ({
+  attributes,
+  id,
+  isEditor,
+  activeIndex,
+  setActiveIndex,
+}) => {
+  const {
+    categories,
+    portfolios,
+    columns,
+    columnGap,
+    rowGap,
+    itemHeight,
+    itemHoverEffect,
+    titleStyle,
+    border,
+    portfolioBlock,
+  } = attributes;
+  const { linkSettings, filter } = portfolioBlock;
+
+  const [itemWidth, setItemWidth] = useState("");
+  const pfbColumn = useRef(null);
+  const galleryRef = useRef(null);
+  const [filterKey, setFilterKey] = useState("*");
+  const isotope = useRef();
+
+  // Fancybox init
+  useEffect(() => {
+    if (!isEditor) {
+      Fancybox.bind(`[data-fancybox^='pfbGallery-${id}']`, {
+        mainClass: `pfbFancyBox pfbFancyBox-${id}`,
+        Toolbar: {
+          display: {
+            left: [],
+            middle: [],
+            right: ["slideshow", "close"],
+          },
+        },
+        Thumbs: false,
+        contentClick: "toggleZoom",
+      });
+
+      return () => {
+        Fancybox.unbind(`[data-fancybox^='pfbGallery-${id}']`);
+      };
+    }
+  }, [id]);
+
+  // Measure column width
+  useEffect(() => {
+    const updateWidth = () => {
+      if (pfbColumn.current) {
+        const width = pfbColumn.current.clientWidth;
+        if (width > 0) {
+          setItemWidth(width);
+        }
+      }
+    };
+
+    updateWidth();
+
+    let observer;
+    if (pfbColumn.current && typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(() => {
+        updateWidth();
+      });
+      observer.observe(pfbColumn.current);
+    } else {
+      window.addEventListener("resize", updateWidth);
+    }
+
+    return () => {
+      if (observer) {
+        observer.disconnect();
+      } else {
+        window.removeEventListener("resize", updateWidth);
+      }
+    };
+  }, [columns, columnGap, border]);
+
+  // Isotope init
+  useEffect(() => {
+    const galleryEl = galleryRef.current;
+    if (!galleryEl || !itemWidth) {
+      return;
+    }
+
+    const isoOptions = {
+      itemSelector: ".galleryItem",
+      masonry: {
+        fitWidth: true,
+        columnWidth: itemWidth,
+        gutter: columnGap,
+      },
+      stagger: 30,
+      transitionDuration: "0.5s",
+    };
+
+    // Block themes render the editor inside an iframe. Isotope must come from
+    // the same window as the gallery element, otherwise its
+    // `instanceof HTMLElement` check fails and no items get laid out.
+    const ownerWindow = galleryEl.ownerDocument?.defaultView || window;
+    const IsotopeClass =
+      ownerWindow.Isotope ||
+      (ownerWindow === window
+        ? window.Isotope || (typeof Isotope !== "undefined" ? Isotope : null)
+        : null);
+
+    if (IsotopeClass) {
+      try {
+        isotope.current = new IsotopeClass(galleryEl, isoOptions);
+        if (isotope.current && isotope.current.options) {
+          galleryEl.classList.remove("isotopeNotInit");
+        }
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.log("Isotope init error:", error);
+      }
+    }
+
+    return () => {
+      try {
+        if (isotope.current && typeof isotope.current.destroy === "function") {
+          isotope.current.destroy();
+          isotope.current = null;
+        }
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.log("Isotope cleanup error:", error);
+      }
+    };
+  }, [portfolios?.length, columns, columnGap, rowGap, itemWidth, itemHeight]);
+
+  // Filtering logic
+  useEffect(() => {
+    if (
+      isotope.current &&
+      isotope.current.options &&
+      typeof isotope.current.arrange === "function"
+    ) {
+      isotope.current.arrange({
+        filter: filterKey === "*" ? "*" : `.${filterKey}`,
+      });
+      return;
+    }
+
+    // Fallback when Isotope is unavailable: show/hide items directly
+    galleryRef.current
+      ?.querySelectorAll(".galleryItem")
+      .forEach((itemEl) => {
+        const isVisible =
+          filterKey === "*" || itemEl.classList.contains(filterKey);
+        itemEl.style.display = isVisible ? "" : "none";
+      });
+  }, [filterKey, portfolios?.length]);
+
+  const portfolioSl = `#${id} .pfbPortfolio`;
+
+  return (
+    <>
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            ${portfolioSl} .gallery .galleryItem {
+              width: ${itemWidth}px;
+            }
+           
+          `.replace(/\s+/g, " "),
+        }}
+      />
+
+      <div className="pfbPortfolio">
+        {/* Filter buttons */}
+        {(categories?.length > 0 || filter?.allCategoryTxt) && (
+          <Filter
+            allCategoryTxt={filter?.allCategoryTxt}
+            id={`filter-${id}`}
+            categories={categories}
+            filterKey={filterKey}
+            setFilterKey={setFilterKey}
+          />
+        )}
+
+        {/* Column sizer for isotope */}
+        <div
+          className={`pfbColumnSizer columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}
+        >
+          <div className="pfbColumn" ref={pfbColumn}></div>
+        </div>
+
+        {/* Gallery */}
+        <div ref={galleryRef} id={`gallery-${id}`} className="gallery isotopeNotInit">
+          {portfolios?.map((item, index) => {
+            const { image, title, link, cats } = item;
+            const itemClasses = `galleryItem ${cats
+              ?.map((cat) => camelCase(cat))
+              .join(" ")} ${isEditor && index === activeIndex ? "bPlNowEditing" : ""
+              }`;
+
+            if (isEditor) {
+              return (
+                <div
+                  key={index}
+                  onClick={() => setActiveIndex?.(index)}
+                  className={itemClasses}
+                >
+                  <figure className={`galleryFigure ${itemHoverEffect}`}>
+                    <img
+                      loading="lazy"
+                      src={imageUrl(image)}
+                      alt={image?.alt || image?.title}
+                    />
+                    <figcaption className={titleStyle}>
+                      <p>{title}</p>
+                    </figcaption>
+                  </figure>
+                </div>
+              );
+            }
+
+            return (
+              <a
+                key={index}
+                className={itemClasses}
+                data-fancybox={`pfbGallery-${id}`}
+                href={safeMediaUrl(imageUrl(image))}
+                data-caption={captionHtml(title, link, linkSettings?.openInNewTab)}
+              >
+                <figure className={`galleryFigure ${itemHoverEffect}`}>
+                  <img
+                    loading="lazy"
+                    src={imageUrl(image)}
+                    alt={image?.alt || image?.title}
+                  />
+                  <figcaption className={titleStyle}>
+                    <p>{title}</p>
+                  </figcaption>
+                </figure>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Portfolio;

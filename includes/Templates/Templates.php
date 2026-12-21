@@ -1,0 +1,565 @@
+<?php
+/**
+ * Template library — the endpoints behind the editor's Template Library button.
+ *
+ * Two sources, one contract. The templates that ship with the plugin are
+ * answered from PHP (see BuiltIn), and anything published for this plugin on
+ * the template server is appended after them. The library UI reads both through
+ * the same shape and does not need to know which is which — so the built-ins
+ * work offline and on day one, and remote templates arrive without a release.
+ *
+ * @package Portfolio_Block
+ */
+
+namespace PFB\Templates;
+
+if (!defined('ABSPATH')) {
+	exit;
+}
+
+require_once PFB_DIR_PATH . 'includes/Templates/Image.php';
+require_once PFB_DIR_PATH . 'includes/Templates/BuiltIn.php';
+
+class Templates {
+
+	/** The slug this plugin's templates are published under on the server. */
+	const REMOTE_PLUGIN = 'portfolio-block';
+
+	/** Where the shared template server lives. */
+	const REMOTE_ROOT = 'https://templates.bplugins.com/wp-json/gutenberg-templates/v1';
+
+	/** Nonce action shared by every endpoint here. */
+	const NONCE = 'pfb_template';
+
+	/** How long a remote answer is reused before it is asked for again. */
+	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
+
+	/**
+	 * The plugin's options array. It holds one flag, `template_consent`: has an
+	 * administrator connected the Template Library to the template server?
+	 */
+	const OPTIONS_KEY = 'pfb_options';
+
+	/**
+	 * The bPlugins hosts online template thumbnails are published on. A
+	 * thumbnail anywhere else is not shown (see allowed_thumbnail()).
+	 */
+	const THUMBNAIL_HOSTS = ['templates.bplugins.com', 'forum.bplugins.com', 'csb.bplugins.com'];
+
+	public function __construct() {
+		add_action('enqueue_block_editor_assets', [$this, 'enqueue']);
+		add_action('wp_ajax_pfb_templates_main', [$this, 'templates_main']);
+		add_action('wp_ajax_pfb_templates', [$this, 'templates']);
+		add_action('wp_ajax_pfb_template_import', [$this, 'template_import']);
+		add_action('wp_ajax_pfb_template_counts', [$this, 'template_counts']);
+		add_action('wp_ajax_pfb_template_favorites', [$this, 'template_favorites']);
+		add_action('wp_ajax_pfb_template_consent', [$this, 'template_consent']);
+	}
+
+	/**
+	 * Has an administrator connected the Template Library?
+	 *
+	 * Until then nothing is requested from the template server, from the
+	 * browser or from here (WordPress.org guideline 7). A missing key means
+	 * "not connected".
+	 *
+	 * @return bool
+	 */
+	public static function has_consent() {
+		return !empty(((array) get_option(self::OPTIONS_KEY, []))['template_consent']);
+	}
+
+	/**
+	 * Connect (allow=1) or disconnect (allow=0) the Template Library.
+	 * Administrators only.
+	 *
+	 * @return void
+	 */
+	public function template_consent() {
+		check_ajax_referer(self::NONCE, '_wpnonce');
+
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(__('Insufficient Permissions', 'portfolio-block'));
+		}
+
+		$options                     = (array) get_option(self::OPTIONS_KEY, []);
+		$options['template_consent'] = '1' === sanitize_text_field(wp_unslash($_POST['allow'] ?? ''));
+		update_option(self::OPTIONS_KEY, $options);
+
+		wp_send_json_success(['granted' => self::has_consent()]);
+	}
+
+	/**
+	 * The Template Library button, in the editor.
+	 *
+	 * The bundle only exists once bpl-tools ships the shared TemplateLibrary
+	 * component — webpack.config.js leaves the entry out until then — so this
+	 * checks for the built file rather than assuming it. The endpoints above
+	 * work either way, which is what lets the front of it be added later.
+	 *
+	 * @return void
+	 */
+	public function enqueue() {
+		if (!current_user_can('edit_posts')) {
+			return;
+		}
+
+		$asset_path = PFB_DIR_PATH . 'build/template-library.asset.php';
+
+		if (!file_exists($asset_path)) {
+			return;
+		}
+
+		$asset = include $asset_path;
+
+		wp_enqueue_script(
+			'pfb-template-library',
+			PFB_DIR_URL . 'build/template-library.js',
+			// wp-util is added by hand: the library talks to these endpoints
+			// through wp.ajax, and @wordpress/scripts only detects @wordpress/*
+			// imports when it writes the dependency list. Without it the shared
+			// component logs "Please use wp-util as a dependency" and stops.
+			array_merge($asset['dependencies'], ['wp-util']),
+			$asset['version'],
+			true
+		);
+
+		if (file_exists(PFB_DIR_PATH . 'build/template-library.css')) {
+			wp_enqueue_style(
+				'pfb-template-library',
+				PFB_DIR_URL . 'build/template-library.css',
+				[],
+				$asset['version']
+			);
+		}
+
+		// One object on `window`: a property assignment cannot collide with
+		// another script's global and cannot throw.
+		wp_add_inline_script(
+			'pfb-template-library',
+			'window.pfbTemplateLibrary = ' . wp_json_encode(
+				[
+					'nonce'   => wp_create_nonce(self::NONCE),
+					'consent' => [
+						'granted'  => self::has_consent(),
+						'canGrant' => current_user_can('manage_options'),
+					],
+				]
+			) . ';',
+			'before'
+		);
+
+		wp_set_script_translations('pfb-template-library', 'portfolio-block', PFB_DIR_PATH . 'languages');
+	}
+
+	/**
+	 * Nonce and capability, checked the same way by every endpoint.
+	 *
+	 * Each endpoint verifies the nonce itself and passes the result in, as
+	 * `$this->guard(check_ajax_referer(self::NONCE, '_wpnonce', false))`. The
+	 * check has to sit in the endpoint's own body: PHPCS / Plugin Check only
+	 * look for it in the function that reads $_POST, not in a helper it calls.
+	 *
+	 * Ends the request itself when either fails, so a caller that returns from
+	 * this has already passed both.
+	 *
+	 * @param int|false $nonce_ok What check_ajax_referer() returned.
+	 * @return void
+	 */
+	private function guard($nonce_ok) {
+		if (!$nonce_ok) {
+			wp_send_json_error('Invalid Request');
+		}
+
+		if (!current_user_can('edit_posts')) {
+			wp_send_json_error('Insufficient Permissions');
+		}
+	}
+
+	/**
+	 * @return string patterns|pages
+	 */
+	private function requested_type() {
+		$type = sanitize_key(wp_unslash($_POST['type'] ?? 'patterns')); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- every caller verifies the nonce first.
+
+		return 'pages' === $type ? 'pages' : 'patterns';
+	}
+
+	/**
+	 * A GET against the template server, cached.
+	 *
+	 * The answer changes rarely and the editor asks for it on every open, so
+	 * without this the library would wait on a round trip each time — and every
+	 * failure would be paid for again immediately.
+	 *
+	 * @param string $path  Path under REMOTE_ROOT.
+	 * @param array  $query Query arguments.
+	 * Nothing is requested until an administrator has connected the library:
+	 * until then this answers null, as if the server could not be reached, and
+	 * the endpoints answer with the built-in templates alone.
+	 *
+	 * @return object|array|null Decoded body, or null when the server could not be reached.
+	 */
+	private function remote($path, array $query = []) {
+		if (!self::has_consent()) {
+			return null;
+		}
+
+		$url = add_query_arg($query, self::REMOTE_ROOT . '/' . ltrim($path, '/'));
+		$key = 'pfb_tpl_' . md5($url);
+
+		$cached = get_transient($key);
+
+		if (false !== $cached) {
+			return $this->without_pro($cached);
+		}
+
+		// Our own user-agent: WordPress puts the site URL in its default one.
+		$response = wp_remote_get(
+			$url,
+			[
+				'timeout'    => 12,
+				'user-agent' => 'PortfolioBlock/' . PFB_PLUGIN_VERSION,
+			]
+		);
+
+		if (is_wp_error($response) || 200 !== (int) wp_remote_retrieve_response_code($response)) {
+			// Remembered briefly so a server that is down is not asked again on
+			// every keystroke, but not so long that a fix goes unnoticed.
+			set_transient($key, null, MINUTE_IN_SECONDS * 5);
+
+			return null;
+		}
+
+		$body = json_decode(wp_remote_retrieve_body($response));
+
+		set_transient($key, $body, self::CACHE_TTL);
+
+		return $this->without_pro($body);
+	}
+
+	/**
+	 * Drop the server's pro templates from a response.
+	 *
+	 * The template server also lists templates made for the premium version.
+	 * This free plugin holds no Pro content waiting for a licence (WordPress.org
+	 * guideline 5), so it never shows them: every template in its library can
+	 * be imported.
+	 *
+	 * @param mixed $body Decoded response body.
+	 * @return mixed The same body, without pro templates.
+	 */
+	private function without_pro($body) {
+		if (!is_object($body) || !isset($body->patterns) || !is_array($body->patterns)) {
+			return $body;
+		}
+
+		$body = clone $body;
+
+		$body->patterns = array_values(
+			array_filter(
+				$body->patterns,
+				static function ($pattern) {
+					$categories = isset($pattern->category) && is_array($pattern->category) ? $pattern->category : [];
+
+					return !in_array('pro', $categories, true);
+				}
+			)
+		);
+
+		return $body;
+	}
+
+	/* --------------------------------------------------------- endpoints */
+
+	/**
+	 * The category list for the sidebar.
+	 *
+	 * @return void
+	 */
+	public function templates_main() {
+		$this->guard(check_ajax_referer(self::NONCE, '_wpnonce', false));
+
+		$type        = $this->requested_type();
+		$taxonomy    = 'patterns' === $type ? 'patterns-category' : 'pages-category';
+		$categories  = 'patterns' === $type ? BuiltIn::categories() : [];
+		$known_slugs = wp_list_pluck($categories, 'name');
+
+		$body = $this->remote("taxonomy/taxonomies/plugin,type,{$taxonomy}");
+
+		if ($body && isset($body->{$taxonomy}) && is_array($body->{$taxonomy})) {
+			$remote_slugs = $this->remote_category_slugs($type);
+
+			foreach ($body->{$taxonomy} as $category) {
+				// Only categories that actually hold a template for this plugin,
+				// and never a second copy of one the built-ins already offer.
+				if (!isset($category->name) || in_array($category->name, $known_slugs, true) || !in_array($category->name, $remote_slugs, true)) {
+					continue;
+				}
+
+				$categories[]  = $category;
+				$known_slugs[] = $category->name;
+			}
+		}
+
+		wp_send_json_success(
+			(object) [
+				$taxonomy => $categories,
+				'source'  => $body ? 'built-in+remote' : 'built-in',
+			]
+		);
+	}
+
+	/**
+	 * Which categories the server actually has templates in, for this plugin.
+	 *
+	 * @param string $type
+	 * @return array
+	 */
+	private function remote_category_slugs($type) {
+		$body = $this->remote(
+			'blocks',
+			[
+				'type'   => $type,
+				'plugin' => self::REMOTE_PLUGIN,
+				'fields' => 'category',
+				'start'  => 0,
+				'end'    => 10000,
+				'limit'  => 1000,
+			]
+		);
+
+		if (!$body || !isset($body->patterns) || !is_array($body->patterns)) {
+			return [];
+		}
+
+		$slugs = [];
+
+		foreach ($body->patterns as $pattern) {
+			if (isset($pattern->category) && is_array($pattern->category)) {
+				$slugs = array_merge($slugs, $pattern->category);
+			}
+		}
+
+		// "free" and "pro" are plan tags, not categories to browse.
+		return array_values(array_diff(array_unique($slugs), ['free', 'pro']));
+	}
+
+	/**
+	 * One page of templates.
+	 *
+	 * The built-ins are answered on the first page only, and the remote list
+	 * carries on paging beneath them. Interleaving two paginations properly
+	 * would mean holding the whole remote catalogue in memory to sort it, which
+	 * is a lot of work to reorder a handful of cards.
+	 *
+	 * @return void
+	 */
+	public function templates() {
+		$this->guard(check_ajax_referer(self::NONCE, '_wpnonce', false));
+
+		$type     = $this->requested_type();
+		$category = sanitize_text_field(wp_unslash($_POST['category'] ?? 'all'));
+		$page     = max(1, absint(wp_unslash($_POST['pageNumber'] ?? 1)));
+		$per_page = max(1, absint(wp_unslash($_POST['perPage'] ?? 12)));
+		$search   = sanitize_text_field(wp_unslash($_POST['search'] ?? ''));
+
+		$all_builtin = BuiltIn::query($type, $category, $search);
+		$offset      = ($page - 1) * $per_page;
+		$patterns    = array_slice($all_builtin, $offset, $per_page);
+
+		$body = $this->remote(
+			'blocks',
+			[
+				'type'     => $type,
+				'start'    => $page - 1,
+				'end'      => $page,
+				'limit'    => $per_page,
+				'plugin'   => self::REMOTE_PLUGIN,
+				'category' => $category,
+				'keywords' => $search,
+				'fields'   => 'ID,category,keywords,original_content,thumbnail,title,type,url,preview_url',
+			]
+		);
+
+		if ($body && isset($body->patterns) && is_array($body->patterns)) {
+			foreach ($body->patterns as $remote_pattern) {
+				if (is_object($remote_pattern) && isset($remote_pattern->thumbnail)) {
+					$remote_pattern->thumbnail = self::allowed_thumbnail($remote_pattern->thumbnail);
+				}
+			}
+
+			$patterns = array_merge($patterns, $body->patterns);
+		}
+
+		$total = '' !== $search ? count($all_builtin) : $this->total_for($type, $category);
+
+		// `count` is how many there are altogether, not how many are in this
+		// page — the library divides it by the page size to decide whether to
+		// offer Load More.
+		wp_send_json_success(
+			(object) [
+				'patterns' => $patterns,
+				'count'    => $total,
+			]
+		);
+	}
+
+	/**
+	 * An online template's thumbnail address, kept only when it is on one of
+	 * the bPlugins hosts (THUMBNAIL_HOSTS). Any other address becomes '', and
+	 * the library shows its placeholder instead, so the browser never loads a
+	 * thumbnail from a server the readme does not name.
+	 *
+	 * @param mixed $url Thumbnail address from the template server.
+	 * @return string
+	 */
+	private static function allowed_thumbnail($url) {
+		if (!is_string($url) || '' === $url) {
+			return '';
+		}
+
+		$parts = wp_parse_url($url);
+
+		if (empty($parts['host']) || empty($parts['scheme']) || !in_array(strtolower($parts['scheme']), ['http', 'https'], true)) {
+			return '';
+		}
+
+		return in_array(strtolower($parts['host']), self::THUMBNAIL_HOSTS, true) ? $url : '';
+	}
+
+	/**
+	 * How many templates match a category, across both sources.
+	 *
+	 * @param string $type
+	 * @param string $category
+	 * @return int
+	 */
+	private function total_for($type, $category) {
+		$counts = $this->all_counts($type);
+
+		if ('' === $category || 'all' === $category) {
+			return (int) $counts['all'];
+		}
+
+		if ('free' === $category || 'pro' === $category) {
+			return (int) $counts[$category];
+		}
+
+		return (int) ($counts['categories'][$category]['total'] ?? 0);
+	}
+
+	/**
+	 * How many templates there are, free and pro, overall and per category.
+	 *
+	 * @return void
+	 */
+	public function template_counts() {
+		$this->guard(check_ajax_referer(self::NONCE, '_wpnonce', false));
+
+		wp_send_json_success($this->all_counts($this->requested_type()));
+	}
+
+	/**
+	 * Free and pro totals across both sources, overall and per category.
+	 *
+	 * Shared by the counts endpoint and by the template list, which needs the
+	 * same figure to know whether there is another page to offer.
+	 *
+	 * @param string $type
+	 * @return array
+	 */
+	private function all_counts($type) {
+		$counts = 'patterns' === $type ? BuiltIn::counts() : ['all' => 0, 'free' => 0, 'pro' => 0, 'categories' => []];
+
+		$body = $this->remote(
+			'blocks',
+			[
+				'type'   => $type,
+				'plugin' => self::REMOTE_PLUGIN,
+				'fields' => 'ID,category',
+				'limit'  => 10000,
+				'start'  => 0,
+				'end'    => 10000,
+			]
+		);
+
+		if ($body && isset($body->patterns) && is_array($body->patterns)) {
+			foreach ($body->patterns as $template) {
+				$categories = isset($template->category) && is_array($template->category) ? $template->category : [];
+				$is_pro     = in_array('pro', $categories, true);
+
+				$counts['all']++;
+				$counts[$is_pro ? 'pro' : 'free']++;
+
+				foreach ($categories as $slug) {
+					if ('free' === $slug || 'pro' === $slug) {
+						continue;
+					}
+
+					if (!isset($counts['categories'][$slug])) {
+						$counts['categories'][$slug] = ['total' => 0, 'free' => 0, 'pro' => 0];
+					}
+
+					$counts['categories'][$slug]['total']++;
+					$counts['categories'][$slug][$is_pro ? 'pro' : 'free']++;
+				}
+			}
+		}
+
+		return $counts;
+	}
+
+	/**
+	 * Turn a template's markup into something ready to insert.
+	 *
+	 * @return void
+	 */
+	public function template_import() {
+		$this->guard(check_ajax_referer(self::NONCE, '_wpnonce', false));
+
+		try {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- serialized block markup: kses strips HTML comments, which are the block delimiters, so sanitizing here would break every template. Gated by the nonce check above and the capability check in guard().
+			$content = wp_unslash($_POST['original_content'] ?? '');
+
+			// Sideloading copies the template's images into the media library, so
+			// it is limited to users who may upload. Everyone else gets the
+			// markup with its original image URLs, which still renders.
+			$data = current_user_can('upload_files') ? Image::instance()->maybe_import_images($content) : $content;
+
+			wp_send_json_success($data);
+		} catch (\Throwable $th) {
+			wp_send_json_error($th->getMessage());
+		}
+	}
+
+	/**
+	 * Read, and optionally write, this site's favourite templates.
+	 *
+	 * @return void
+	 */
+	public function template_favorites() {
+		$this->guard(check_ajax_referer(self::NONCE, '_wpnonce', false));
+
+		// Always this plugin's own option. The library sends prefix "pfb", and
+		// taking the name from the request would let any editor create options
+		// of their choosing.
+		$option_key = 'pfbFavoritesTemplates';
+
+		if (isset($_POST['favorites'])) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string, and every decoded value is hard-cast through absint() below.
+			$raw = json_decode(wp_unslash($_POST['favorites']), true);
+
+			update_option(
+				$option_key,
+				[
+					'patterns' => array_values(array_unique(array_map('absint', (array) ($raw['patterns'] ?? [])))),
+					'pages'    => array_values(array_unique(array_map('absint', (array) ($raw['pages'] ?? [])))),
+				],
+				false
+			);
+		}
+
+		wp_send_json_success(get_option($option_key, ['patterns' => [], 'pages' => []]));
+	}
+}

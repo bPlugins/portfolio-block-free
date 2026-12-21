@@ -1,0 +1,28 @@
+:root {
+  --bpl-dashboard-primary-color: #0b81ee;
+  --bpl-dashboard-primary-color-rgb: 11, 129, 238;
+  --bpl-dashboard-secondary-color: #8c74fd;
+  --bpl-dashboard-secondary-color-rgb: 140, 116, 253;
+  --bpl-dashboard-title-color: #070127;
+  --bpl-dashboard-title-color-rgb: 7, 1, 39;
+  --bpl-dashboard-content-color: #1b2e4b;
+  --bpl-dashboard-content-color-rgb: 27, 46, 75;
+}
+
+@import "../../../bpl-tools/Admin/style.scss";
+
+// Welcome banner: show the full feature thumbnail.
+// The shared component forces a 3:2 box with `object-fit: cover` (built for video
+// posters) plus a purple gradient overlay — both would crop/obscure our static
+// feature image, so neutralise them here. The SVG is authored at 3:2 to fit exactly.
+#pfbHelpAndDemos .bPlDashboardWelcomeOverview .banner {
+  background: transparent;
+
+  &::before {
+    content: none;
+  }
+
+  img {
+    object-fit: contain;
+  }
+}
