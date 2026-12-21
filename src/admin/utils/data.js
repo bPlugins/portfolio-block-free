@@ -69,7 +69,7 @@ export const dashboardInfo = (info) => {
 };
 
 export const welcomeInfo = (adminUrl) => ({
-  keywords: ["Gutenberg Block", "Portfolio", "Resume Builder"],
+  keywords: ["Gutenberg Block", "Portfolio", "Filterable Gallery"],
   keywordsLabel: "Features",
 
   gettingStarted: {
@@ -93,7 +93,7 @@ export const welcomeInfo = (adminUrl) => ({
           {
             num: 2,
             title: "Choose Template & Customize",
-            body: "Choose between Default, Masonry, Card Hover, or stack layouts, and configure styles in the settings sidebar.",
+            body: "Choose between Default, Masonry, or Card Hover layouts, and configure styles in the settings sidebar.",
           },
           {
             num: 3,
@@ -173,12 +173,16 @@ export const welcomeInfo = (adminUrl) => ({
       type: "update",
       list: [
         "<strong>Added:</strong> Keyboard and screen reader support for the Copy shortcode button in the editor",
+        "<strong>Changed:</strong> The lightbox now uses Peekbox (MIT) in place of Fancybox, with the same gallery, caption, zoom, slideshow and thumbnails",
         "<strong>Improved:</strong> Portfolio block now uses Block API version 3, ready for the iframed editor in WordPress 7.0 and later",
         "<strong>Improved:</strong> Card Hover theme images load lazily for faster pages",
         "<strong>Improved:</strong> Tested up to WordPress 7.2",
         "<strong>Improved:</strong> Shortcode copy box, link option and Shortcode column are now translatable",
         "<strong>Improved:</strong> Shared library updated for safer handling of saved style values",
-        "<strong>Fixed:</strong> Double arrow on the Getting Started links and uninstall cleanup coding standards"
+        "<strong>Fixed:</strong> Double arrow on the Getting Started links and uninstall cleanup coding standards",
+        "<strong>Security:</strong> Imported templates are sanitized, and template images are downloaded only from the bPlugins template servers and checked to be real images",
+        "<strong>Changed:</strong> Built-in templates use sample images that ship with the plugin instead of photos from Pexels",
+        "<strong>Fixed:</strong> Feature lists now match the free version, and Pro-only features are labelled (Pro)"
       ]
     },
     {
@@ -490,11 +494,11 @@ export const pricingInfo = {
 const freeFeatures = [
   { title: __("Grid, Masonry & Hover Layouts", "portfolio-block") },
   { title: __("Unlimited Filter Categories", "portfolio-block") },
-  { title: __("Images, Text & Links per Item", "portfolio-block") },
-  { title: __("Duplicate, Delete & Reorder Items", "portfolio-block") },
+  { title: __("Images, Titles & Links per Item", "portfolio-block") },
+  { title: __("Add, Duplicate & Delete Items", "portfolio-block") },
   { title: __("Responsive Columns & Spacing", "portfolio-block") },
   { title: __("Colors, Borders & Overlay Styles", "portfolio-block") },
-  { title: __("Custom \u201cView All\u201d Button", "portfolio-block") },
+  { title: __("Lightbox Gallery with Zoom & Slideshow", "portfolio-block") },
   { title: __("ShortCode to use Portfolio Block anywhere", "portfolio-block") },
 ];
 

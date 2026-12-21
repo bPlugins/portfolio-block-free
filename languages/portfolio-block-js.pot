@@ -3,72 +3,72 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: src/admin/utils/data.js:491
+#: src/admin/utils/data.js:495
 msgid "Grid, Masonry & Hover Layouts"
 msgstr ""
 
-#: src/admin/utils/data.js:492
+#: src/admin/utils/data.js:496
 msgid "Unlimited Filter Categories"
 msgstr ""
 
-#: src/admin/utils/data.js:493
-msgid "Images, Text & Links per Item"
-msgstr ""
-
-#: src/admin/utils/data.js:494
-msgid "Duplicate, Delete & Reorder Items"
-msgstr ""
-
-#: src/admin/utils/data.js:495
-msgid "Responsive Columns & Spacing"
-msgstr ""
-
-#: src/admin/utils/data.js:496
-msgid "Colors, Borders & Overlay Styles"
-msgstr ""
-
 #: src/admin/utils/data.js:497
-msgid "Custom “View All” Button"
+msgid "Images, Titles & Links per Item"
 msgstr ""
 
 #: src/admin/utils/data.js:498
+msgid "Add, Duplicate & Delete Items"
+msgstr ""
+
+#: src/admin/utils/data.js:499
+msgid "Responsive Columns & Spacing"
+msgstr ""
+
+#: src/admin/utils/data.js:500
+msgid "Colors, Borders & Overlay Styles"
+msgstr ""
+
+#: src/admin/utils/data.js:501
+msgid "Lightbox Gallery with Zoom & Slideshow"
+msgstr ""
+
+#: src/admin/utils/data.js:502
 msgid "ShortCode to use Portfolio Block anywhere"
 msgstr ""
 
-#: src/admin/utils/data.js:530
+#: src/admin/utils/data.js:534
 msgid "Split, Slider & Stacked Layouts"
 msgstr ""
 
-#: src/admin/utils/data.js:531
+#: src/admin/utils/data.js:535
 msgid "Advanced Typography Controls"
 msgstr ""
 
-#: src/admin/utils/data.js:532
+#: src/admin/utils/data.js:536
 msgid "Premium Hover Animations"
 msgstr ""
 
-#: src/admin/utils/data.js:533
+#: src/admin/utils/data.js:537
 msgid "Autoplay & Loop Slider Options"
 msgstr ""
 
-#: src/admin/utils/data.js:534
+#: src/admin/utils/data.js:538
 msgid "Advanced Button & Overlay Styles"
 msgstr ""
 
-#: src/admin/utils/data.js:535
+#: src/admin/utils/data.js:539
 msgid "Priority Pro Support"
 msgstr ""
 
-#: src/admin/utils/data.js:546
+#: src/admin/utils/data.js:550
 msgid "All portfolios (the Portfolio post type)"
 msgstr ""
 
-#: src/admin/utils/data.js:547
+#: src/admin/utils/data.js:551
 msgid ""
 "Plugin settings: Google Fonts, Template Library connection and disabled "
 "blocks"
 msgstr ""
 
-#: src/admin/utils/data.js:548
+#: src/admin/utils/data.js:552
 msgid "Favorite templates and cached template lists"
 msgstr ""

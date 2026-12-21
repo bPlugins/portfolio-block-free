@@ -2,7 +2,7 @@
  * Dashboard banner thumbnail.
  *
  * A self-contained SVG that showcases the plugin's main features (portfolio
- * grid, layouts, lightbox, shortcode, filters and the included blocks) with the
+ * grid, layouts, lightbox, shortcode, filters and the Pro blocks) with the
  * plugin name in the top header band and the bPlugins wordmark in the
  * bottom-right corner. It is exported as a `data:` URI so it can be dropped
  * straight into the Welcome/Overview banner's `<img src>`.
@@ -80,8 +80,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" vi
   <g transform="translate(32 30) scale(0.04375)" fill="#ffffff"><path d="${ICON_PORTFOLIO}"/></g>
   <text x="80" y="46" font-family="${FONT}" font-size="22" font-weight="700" fill="#ffffff">Portfolio Block</text>
   <text x="80" y="68" font-family="${FONT}" font-size="12" font-weight="500" fill="#E2DEFF">WordPress Portfolio Suite</text>
-  <rect x="502" y="30" width="74" height="26" rx="13" fill="#ffffff" fill-opacity="0.18"/>
-  <text x="539" y="47" font-family="${FONT}" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">6 BLOCKS</text>
+  <rect x="490" y="30" width="86" height="26" rx="13" fill="#ffffff" fill-opacity="0.18"/>
+  <text x="533" y="47" font-family="${FONT}" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">FREE + PRO</text>
 
   <!-- Browser / portfolio grid mock-up -->
   <rect x="24" y="104" width="340" height="210" rx="12" fill="#ffffff" stroke="#ECE7FF" stroke-width="1.5"/>
@@ -106,16 +106,16 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" vi
   ${chip(384, 130, "7 Pro Layouts")}
   ${chip(384, 172, "Lightbox Gallery")}
   ${chip(384, 214, "Shortcode Ready")}
-  ${chip(384, 256, "Filter &amp; Sort")}
+  ${chip(384, 256, "Category Filter")}
 
   <!-- Footer: included blocks + bPlugins wordmark -->
   <line x1="24" y1="330" x2="576" y2="330" stroke="#ECE7FF" stroke-width="1.5"/>
-  <text x="24" y="352" font-family="${FONT}" font-size="10.5" font-weight="700" fill="#A39EC9" letter-spacing="1">INCLUDES</text>
-  ${blockIcon(112, 364, ICON_DEV)}
-  ${blockIcon(150, 364, ICON_FASHION)}
-  ${blockIcon(188, 364, ICON_MARKETING)}
-  ${blockIcon(226, 364, ICON_PHOTO)}
-  ${blockIcon(264, 364, ICON_RESUME)}
+  <text x="24" y="352" font-family="${FONT}" font-size="10.5" font-weight="700" fill="#A39EC9" letter-spacing="1">PRO BLOCKS</text>
+  ${blockIcon(124, 364, ICON_DEV)}
+  ${blockIcon(162, 364, ICON_FASHION)}
+  ${blockIcon(200, 364, ICON_MARKETING)}
+  ${blockIcon(238, 364, ICON_PHOTO)}
+  ${blockIcon(276, 364, ICON_RESUME)}
   <text x="576" y="370" font-family="${FONT}" font-size="19" font-weight="800" text-anchor="end" letter-spacing="-0.2"><tspan fill="${PRIMARY}">b</tspan><tspan fill="${SECONDARY}">Plugins</tspan></text>
 </svg>`;
 

@@ -46,9 +46,9 @@ class ProjectSet {
 	 */
 	private static function recent_work() {
 		$projects = [
-			[302899, __('Cafe Bicycle', 'portfolio-block'), __('Cafe Bicycle came to us to refresh their entire brand system in a short period of time.', 'portfolio-block')],
-			[894695, __('Radical Roast', 'portfolio-block'), __('We redesigned Radical Roast\'s coffee packaging into something more… radical.', 'portfolio-block')],
-			[3965545, __('Threadline', 'portfolio-block'), __('New aesthetics and messaging for a forward-thinking, slightly hilarious apparel label.', 'portfolio-block')],
+			['cafe-bicycle', __('Cafe Bicycle', 'portfolio-block'), __('Cafe Bicycle came to us to refresh their entire brand system in a short period of time.', 'portfolio-block')],
+			['coffee-packaging', __('Radical Roast', 'portfolio-block'), __('We redesigned Radical Roast\'s coffee packaging into something more… radical.', 'portfolio-block')],
+			['threadline', __('Threadline', 'portfolio-block'), __('New aesthetics and messaging for a forward-thinking, slightly hilarious apparel label.', 'portfolio-block')],
 		];
 
 		$cards = '';
@@ -100,7 +100,7 @@ class ProjectSet {
 				Parts::columns(
 					[
 						['width' => '45%', 'inner' => $copy],
-						['width' => '55%', 'inner' => Parts::figure(2074130, __('Coffee, pastries and notebooks spread across a café table', 'portfolio-block'), 1200, '4/3')],
+						['width' => '55%', 'inner' => Parts::figure('cafe-table', __('Coffee, pastries and notebooks spread across a café table', 'portfolio-block'), 1200, '4/3')],
 					],
 					'center'
 				)

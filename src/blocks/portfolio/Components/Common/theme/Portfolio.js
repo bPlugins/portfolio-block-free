@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import camelCase from "../../../utils/camelCase";
-import { Fancybox } from "@fancyapps/ui";
+import Peekbox from "peekbox";
 import Filter from "../Filter";
 import { imageUrl } from "../../../utils/placeholder";
 import { escapeHtml, safeMediaUrl, safeUrl, sanitizeHtml } from "../../../../../utils/security";
@@ -38,24 +38,28 @@ const Portfolio = ({
   const [filterKey, setFilterKey] = useState("*");
   const isotope = useRef();
 
-  // Fancybox init
+  // Lightbox (Peekbox, MIT). Same layout as the earlier lightbox: counter on
+  // the left; zoom, slideshow, full screen, thumbnails and close on the right;
+  // a thumbnail strip; click on the image zooms. The pfbFancyBox classes stay,
+  // so the caption styles (Style.js) and any custom CSS keep matching.
   useEffect(() => {
     if (!isEditor) {
-      Fancybox.bind(`[data-fancybox^='pfbGallery-${id}']`, {
-        mainClass: `pfbFancyBox pfbFancyBox-${id}`,
-        Toolbar: {
-          display: {
-            left: [],
-            middle: [],
-            right: ["slideshow", "close"],
-          },
+      const unbind = Peekbox.bind(`[data-peekbox='pfbGallery-${id}']`, {
+        className: `pfbFancyBox pfbFancyBox-${id}`,
+        toolbar: {
+          start: ["counter"],
+          center: [],
+          end: ["zoom", "slideshow", "fullscreen", "thumbnails", "close"],
         },
-        Thumbs: false,
-        contentClick: "toggleZoom",
+        thumbnails: { style: "strip", open: true, minItems: 2 },
+        imageClick: "zoom",
+        // Items are images only: never turn a link into a YouTube, Vimeo or map embed.
+        frameHosts: [],
+        defaultType: "image",
       });
 
       return () => {
-        Fancybox.unbind(`[data-fancybox^='pfbGallery-${id}']`);
+        unbind();
       };
     }
   }, [id]);
@@ -236,7 +240,7 @@ const Portfolio = ({
               <a
                 key={index}
                 className={itemClasses}
-                data-fancybox={`pfbGallery-${id}`}
+                data-peekbox={`pfbGallery-${id}`}
                 href={safeMediaUrl(imageUrl(image))}
                 data-caption={captionHtml(title, link, linkSettings?.openInNewTab)}
               >

@@ -92,7 +92,7 @@ const Style = ({ attributes = {}, id, isTitleEdit }) => {
   const portfolioSl = `#${id} .pfbPortfolio`;
   const filterSl = `${portfolioSl} .filter`;
   const galleryItemSl = `${portfolioSl}  .galleryItem`;
-  const fancyCapBodySl = `.pfbFancyBox-${id} .f-caption`;
+  const fancyCapBodySl = `.pfbFancyBox-${id} .peekbox-caption`;
 
   return (
     <style

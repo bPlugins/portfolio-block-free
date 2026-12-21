@@ -575,9 +575,9 @@ class Parts {
 	 * is the right size before a byte of the photo has loaded. WordPress adds
 	 * loading="lazy" and decoding="async" to it on the way out.
 	 *
-	 * @param int    $photo  Pexels photo ID.
+	 * @param string $photo  Sample image name (see photo()).
 	 * @param string $alt    Alternative text.
-	 * @param int    $width  Requested width in px.
+	 * @param int    $width  Kept for the callers (see photo()).
 	 * @param string $ratio  e.g. '3/2'.
 	 * @param string $radius Corner radius, or ''.
 	 * @return string
@@ -624,28 +624,29 @@ class Parts {
 	/* ------------------------------------------------------------ assets */
 
 	/**
-	 * A Pexels photo at a width that suits where it is shown.
+	 * One of the sample images that ship with the plugin.
 	 *
-	 * Asked for already compressed and sized, so a grid of eight cards does not
-	 * pull eight full-resolution originals. 800 is right for a card, 1200 for
-	 * anything that runs the width of the content.
+	 * The pictures in public/images/samples were drawn for this plugin
+	 * (build-tools/generate-sample-images.js) and are released under its
+	 * license, so a template loads nothing from another site. They are
+	 * 1000x750 WebP files of 5-35 KB, small enough for any slot.
 	 *
-	 * @param int $id    Pexels photo ID.
-	 * @param int $width Requested width in px.
+	 * @param string $name  File name under public/images/samples/, without ".webp".
+	 * @param int    $width Kept for the callers; every sample has one size.
 	 * @return string
 	 */
-	public static function photo($id, $width = 800) {
-		$id = (int) $id;
+	public static function photo($name, $width = 800) {
+		unset($width);
 
-		return 'https://images.pexels.com/photos/' . $id . '/pexels-photo-' . $id . '.jpeg?auto=compress&cs=tinysrgb&w=' . (int) $width;
+		return PFB_DIR_URL . 'public/images/samples/' . sanitize_file_name((string) $name) . '.webp';
 	}
 
 	/**
 	 * The image object pfb/portfolio and pfb/case-study keep an image in.
 	 *
-	 * @param int    $id    Pexels photo ID.
+	 * @param string $id    Sample image name (see photo()).
 	 * @param string $alt   Alternative text.
-	 * @param int    $width Requested width in px.
+	 * @param int    $width Kept for the callers (see photo()).
 	 * @return array
 	 */
 	public static function image($id, $alt = '', $width = 800) {
@@ -664,12 +665,12 @@ class Parts {
 	 * or the filter shows a button that matches nothing. `height` is only read
 	 * by Masonry Grid — tall, medium or short.
 	 *
-	 * @param int    $photo       Pexels photo ID.
+	 * @param string $photo       Sample image name (see photo()).
 	 * @param string $title
 	 * @param array  $cats        Category names.
 	 * @param string $description
 	 * @param string $height      tall|medium|short.
-	 * @param int    $width       Requested image width in px.
+	 * @param int    $width       Kept for the callers (see photo()).
 	 * @return array
 	 */
 	public static function work($photo, $title, array $cats, $description, $height = 'medium', $width = 800) {
@@ -710,6 +711,7 @@ class Parts {
 	 * @return string
 	 */
 	public static function thumb($file) {
-		return PFB_DIR_URL . 'public/images/templates/' . $file;
+		// Versioned, so a browser that cached an older thumbnail asks again.
+		return PFB_DIR_URL . 'public/images/templates/' . $file . '?ver=' . PFB_PLUGIN_VERSION;
 	}
 }

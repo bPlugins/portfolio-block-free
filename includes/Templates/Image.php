@@ -3,8 +3,9 @@
  * Copies the images a template refers to into this site's media library.
  *
  * A template that keeps pointing at the template server renders until that
- * server moves, so on import every image URL in the markup is downloaded once
- * and swapped for the local copy. The hash meta is what stops the same picture
+ * server moves, so on import every image on a bPlugins template host is
+ * downloaded once, checked to be a real image, and swapped for the local copy.
+ * Images anywhere else keep their URL. The hash meta is what stops the same picture
  * being downloaded again on the second import.
  *
  * @package Portfolio_Block
@@ -17,6 +18,11 @@ if (!defined('ABSPATH')) {
 }
 
 class Image {
+
+	/**
+	 * Largest image that is downloaded, in bytes.
+	 */
+	const MAX_BYTES = 10485760; // 10 MB.
 
 	private $already_imported_ids = [];
 
@@ -106,6 +112,11 @@ class Image {
 			$post_id = $wpdb->get_var($wpdb->prepare("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s", '%/' . $wpdb->esc_like($filename)));
 		}
 
+		// An image imported before and later deleted is fetched again.
+		if ($post_id && !wp_get_attachment_url($post_id)) {
+			$post_id = 0;
+		}
+
 		if ($post_id) {
 			$this->already_imported_ids[] = $post_id;
 
@@ -141,21 +152,78 @@ class Image {
 			return $saved_image['attachment'];
 		}
 
-		$filename = basename($attachment['url']);
+		// Checked here as well as in maybe_import_images(), so import() cannot
+		// be used to fetch from another host by calling it directly.
+		if (!$this->is_valid_image($attachment['url'])) {
+			return $attachment;
+		}
 
-		$file_content = wp_remote_retrieve_body(
-			wp_safe_remote_get($attachment['url'], ['timeout' => 60])
+		$filename = basename((string) wp_parse_url($attachment['url'], PHP_URL_PATH));
+
+		// Always over https, even when the template markup says http://. The
+		// hash below still uses the URL as written, so an image imported
+		// before keeps being found.
+		$response = wp_safe_remote_get(
+			set_url_scheme($attachment['url'], 'https'),
+			[
+				'timeout'             => 30,
+				// No redirects: a redirect could lead off the allowed hosts.
+				'redirection'         => 0,
+				'limit_response_size' => self::MAX_BYTES,
+				// WordPress puts the site URL in its default User-Agent; this one
+				// names only the plugin and its version, as in Templates::remote().
+				'user-agent'          => 'PortfolioBlock/' . PFB_PLUGIN_VERSION,
+			]
 		);
 
-		if (empty($file_content)) {
+		if (200 !== (int) wp_remote_retrieve_response_code($response)) {
+			return $attachment;
+		}
+
+		/*
+		 * Too large: rejected, never saved cut short. The server's
+		 * Content-Length is checked first. When it sends none,
+		 * limit_response_size stops reading at MAX_BYTES, so a body that
+		 * reaches the limit is taken as cut off and refused as well.
+		 */
+		$length = wp_remote_retrieve_header($response, 'content-length');
+
+		if (is_numeric($length) && (int) $length > self::MAX_BYTES) {
+			return $attachment;
+		}
+
+		$file_content = wp_remote_retrieve_body($response);
+
+		if (empty($file_content) || strlen($file_content) >= self::MAX_BYTES) {
 			return $attachment;
 		}
 
 		$upload = wp_upload_bits($filename, null, $file_content);
 
-		$info = wp_check_filetype($upload['file']);
+		// wp_upload_bits() answers with ['error' => …] and no 'file' key when
+		// it refuses the write: a full disk, an unwritable uploads folder, or
+		// an extension the site does not allow.
+		if (!empty($upload['error']) || empty($upload['file'])) {
+			return $attachment;
+		}
 
-		if (!$info || empty($info['type'])) {
+		// What was downloaded has to be an image, not merely named like one:
+		// wp_getimagesize() reads the bytes, not the extension.
+		if (false === wp_getimagesize($upload['file'])) {
+			wp_delete_file($upload['file']);
+
+			return $attachment;
+		}
+
+		// wp_check_filetype_and_ext() reads the file's real type and checks
+		// that its extension matches it and is allowed on this site. A file
+		// whose name WordPress would have to correct (proper_filename) is
+		// refused rather than saved under the wrong extension.
+		$info = wp_check_filetype_and_ext($upload['file'], wp_basename($upload['file']));
+
+		if (empty($info['type']) || empty($info['ext']) || !empty($info['proper_filename']) || 0 !== strpos($info['type'], 'image/')) {
+			wp_delete_file($upload['file']);
+
 			return $attachment;
 		}
 
@@ -173,6 +241,14 @@ class Image {
 		}
 
 		$post_id = wp_insert_attachment($post, $upload['file']);
+
+		// Not saved to the media library: remove the downloaded file and keep
+		// the template's original image URL, as for any other failed download.
+		if (!$post_id || is_wp_error($post_id)) {
+			wp_delete_file($upload['file']);
+
+			return $attachment;
+		}
 
 		wp_update_attachment_metadata($post_id, wp_generate_attachment_metadata($post_id, $upload['file']));
 		update_post_meta($post_id, '_pfb_templates_image_hash', $this->get_hash_image($attachment['url']));
@@ -194,10 +270,43 @@ class Image {
 	}
 
 	/**
-	 * @param string $link
-	 * @return int
+	 * Whether a URL is a template image this plugin may download.
+	 *
+	 * True only for an http(s) URL with no port, user or password, on one of
+	 * the bPlugins template hosts (Templates::THUMBNAIL_HOSTS, matched against
+	 * the whole host name), whose path ends in an image extension. The markup
+	 * comes from the browser, so its URLs are the sender's choice: anything
+	 * else is left in the imported markup as it is and never fetched.
+	 *
+	 * @param string $link URL found in the template markup.
+	 * @return bool
 	 */
 	public function is_valid_image($link = '') {
-		return preg_match('/^((https?:\/\/)|(www\.))([a-z0-9-].?)+(:[0-9]+)?\/[\w\-]+\.(jpg|png|gif|jpeg|webp)\/?$/i', $link);
+		if (!is_string($link) || '' === $link) {
+			return false;
+		}
+
+		$parts = wp_parse_url($link);
+
+		if (empty($parts['scheme']) || empty($parts['host']) || empty($parts['path'])) {
+			return false;
+		}
+
+		if (!in_array(strtolower($parts['scheme']), ['http', 'https'], true)) {
+			return false;
+		}
+
+		// A port or credentials are never part of a template image URL.
+		if (isset($parts['port']) || isset($parts['user']) || isset($parts['pass'])) {
+			return false;
+		}
+
+		if (!in_array(strtolower($parts['host']), Templates::THUMBNAIL_HOSTS, true)) {
+			return false;
+		}
+
+		$extension = strtolower(pathinfo($parts['path'], PATHINFO_EXTENSION));
+
+		return in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true);
 	}
 }

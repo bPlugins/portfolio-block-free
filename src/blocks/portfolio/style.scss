@@ -401,9 +401,27 @@ $secondaryColor: #8344c5;
   }
 }
 
+// Lightbox (Peekbox). Kept as the earlier lightbox looked: the caption in the
+// site's own font, white, centred, with the link icon after the title; the
+// counter in the 16px system font.
+.peekbox.pfbFancyBox {
+  font: inherit;
+
+  .peekbox-counter {
+    font: 500 16px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", "Liberation Sans", sans-serif;
+  }
+}
+
 .pfbFancyBox {
-  .fancybox__caption {
-    display: inline-flex;
+  .peekbox-caption {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+    padding: 16px 8px;
+    margin: 0 auto;
+    font: inherit;
+    line-height: 1.375;
     color: #fff;
 
     a {

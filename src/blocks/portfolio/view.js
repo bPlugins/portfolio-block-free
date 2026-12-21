@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import "@fancyapps/ui/dist/fancybox/fancybox.css";
+import "peekbox/style.css";
 
 import "./style.scss";
 import Theme from "./Components/Common/theme/theme";
