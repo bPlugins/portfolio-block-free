@@ -6,9 +6,10 @@ gulp.task('clean', async () => await deleteAsync(['languages/*', 'bundled']));
 
 export const bundle = () => gulp.src([
 	'**/*',
-	// '**/*' skips dotfiles; the build's ESLint step needs this one.
-	'.eslintrc.js',
+	// '**/*' skips dotfiles, so none ship (Plugin Check: hidden_files). The ESLint
+	// config the build needs lives in package.json under "eslintConfig".
 	'!bundled/**',
+	'!.wp-all-test/**',
 	'!node_modules/**',
 	// src/ and the build configuration ship with the plugin (WordPress.org
 	// guideline 4): the human-readable source of everything in build/, and

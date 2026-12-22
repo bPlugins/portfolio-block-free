@@ -693,8 +693,8 @@ class Templates {
 		$empty    = ['patterns' => [], 'pages' => []];
 
 		if (isset($_POST['favorites'])) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string, and every decoded value is hard-cast through absint() below.
-			$raw = json_decode(wp_unslash($_POST['favorites']), true);
+			// A JSON list of IDs; every decoded value is also cast through absint() below.
+			$raw = json_decode(sanitize_text_field(wp_unslash($_POST['favorites'])), true);
 
 			update_user_meta(
 				$user_id,

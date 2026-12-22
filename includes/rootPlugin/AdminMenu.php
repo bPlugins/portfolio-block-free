@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 class AdminMenu  {
     function __construct() {
         add_action('admin_menu', [$this, 'adminMenu']);
-        add_action('admin_head', [$this, 'adminMenuStyle']);
+        add_action('admin_enqueue_scripts', [$this, 'adminMenuStyle']);
     }
 
     public function adminMenu(){
@@ -23,9 +23,13 @@ class AdminMenu  {
         );
     }
 
+    /**
+     * Colours the "Help & Demos" submenu item. The menu shows on every admin
+     * page, so this CSS loads on every admin page, added with
+     * wp_add_inline_style() rather than a <style> tag printed in admin_head.
+     */
     public function adminMenuStyle() {
-        ?>
-        <style id="pfb-admin-menu-style">
+        $css = '
             #adminmenu .wp-submenu a .pfb-menu-highlight,
             #adminmenu a[href="edit.php?post_type=pfb&page=pfb-dashboard"] {
                 color: #EE8426 !important;
@@ -39,9 +43,11 @@ class AdminMenu  {
             #adminmenu a[href="edit.php?post_type=pfb&page=pfb-dashboard"]:focus,
             #adminmenu li.current a[href="edit.php?post_type=pfb&page=pfb-dashboard"] {
                 color: #EE8426 !important;
-            }
-        </style>
-        <?php
+            }';
+
+        wp_register_style('portfolio-block-admin-menu', false, [], PFB_PLUGIN_VERSION);
+        wp_enqueue_style('portfolio-block-admin-menu');
+        wp_add_inline_style('portfolio-block-admin-menu', $css);
     }
 
     public function renderHelpAndDemoPage(){

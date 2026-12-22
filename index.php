@@ -96,7 +96,10 @@ if (function_exists('pfb_fs')) {
 					'menu' => array(
 						'slug' => 'edit.php?post_type=pfb',
 						'first-path' => 'edit.php?post_type=pfb&page=pfb-dashboard#/welcome',
+						'contact' => false,
 						'support' => false,
+						'affiliation' => false,
+						'pricing' => false,
 					),
 				);
 
@@ -111,6 +114,38 @@ if (function_exists('pfb_fs')) {
 		pfb_fs();
 		// Signal that SDK was initiated.
 		do_action('pfb_fs_loaded');
+
+		/*
+		 * The SDK's Upgrade (pricing) and Contact Us pages are hidden in the menu
+		 * config above, but the SDK still registers them and links to them from a
+		 * few places. Send those links to the dashboard's own Pricing tab, drop the
+		 * "Contact Support" link from the deactivation form, and redirect anyone
+		 * who opens either page by URL. The pricing page with ?checkout=true is
+		 * left alone: it only forwards to checkout.freemius.com (see readme).
+		 */
+		pfb_fs()->add_filter('pricing_url', function ($url) {
+			return null === $url ? $url : admin_url('edit.php?post_type=pfb&page=pfb-dashboard#/pricing');
+		});
+
+		pfb_fs()->add_filter('uninstall_reasons', function ($reasons) {
+			foreach ($reasons as $type => $list) {
+				foreach ((array) $list as $i => $reason) {
+					if (isset($reason['internal_message']) && false !== strpos($reason['internal_message'], 'page=portfolio-block-contact')) {
+						$reasons[$type][$i]['internal_message'] = '';
+					}
+				}
+			}
+			return $reasons;
+		});
+
+		add_action('admin_init', function () {
+			$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect.
+			$is_checkout = isset($_GET['checkout']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check.
+			if ('portfolio-block-contact' === $page || ('portfolio-block-pricing' === $page && ! $is_checkout)) {
+				wp_safe_redirect(admin_url('edit.php?post_type=pfb&page=pfb-dashboard#/pricing'));
+				exit;
+			}
+		}, 1);
 	}
 
 	require_once PFB_DIR_PATH . 'includes/utils/functions.php';

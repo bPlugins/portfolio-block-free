@@ -5,7 +5,7 @@ import { TabPanel } from "@wordpress/components";
 import { generalStyleTabs, previewOptions } from "../../../utils/options";
 import General from "./General/General";
 import Style from "./Style/Style";
-import BlockPreview from "../../../utils/BlockPreveiw/BlockPreview ";
+import BlockPreview from "../../../utils/BlockPreveiw/BlockPreview";
 import { themeSwitch } from "../../../utils/functions";
 import { tabController } from "../../../../../../../bpl-tools/utils/functions";
 

@@ -44,54 +44,24 @@ Build a portfolio with the Gutenberg block, or generate a shortcode and display 
 
 **Pro Features Include:**
 
-- **Advanced Layouts** – Split Screen, Slider, Minimal List, and Stacked Cards for more dynamic presentation styles.
-- **Typography Controls** – Adjust fonts, sizes, colors, weight, and alignment for titles, categories, and descriptions.
-- **Hover and Animation Effects** – Premium hover transitions and animations for a more interactive experience.
-- **Slider Options** – Autoplay, loop, pause on hover, navigation controls, and speed settings for slider-based portfolios.
-- **Advanced Styling** – More control over buttons, badges, icons, overlays, and spacing.
-- **Full Template Library** – 44 ready-made portfolio sections (agency, personal, business, photography & fashion, video, case studies, hire me and more). Preview any template, import it in one click and save favorites.
-- **Image Protection & Age Verification** – Keep photos from being saved, and put sensitive galleries or videos behind an age gate (Client Proofing and Video Portfolio).
-- **Specialized Portfolio Blocks** – Create niche-specific portfolios using professionally designed blocks:
+- **Advanced Layouts** – Split Screen, Slider, Minimal List and Stacked Cards.
+- **Typography and Styling** – Fonts, sizes, colors and alignment for titles, categories and descriptions, plus buttons, badges, icons, overlays and spacing.
+- **Hover Effects and Animations** – Premium hover transitions and animations.
+- **Slider Options** – Autoplay, loop, pause on hover, navigation and speed.
+- **Full Template Library** – 44 ready-made sections (agency, personal, business, photography, fashion, video, case study, hire me). Preview, import in one click, save favorites.
+- **Image Protection & Age Verification** – Stop photo saving and put sensitive galleries or videos behind an age gate.
+- **20 Specialized Blocks:**
 
-	- **Dynamic Portfolio** – Pull posts, projects or any custom post type into a filterable, paginated grid. AJAX category filter, sorting, Load More / Infinite Scroll / numbered pages, and fully server rendered so the items are in the page source for search engines.
-
-	- **Case Study** – Tell the full story of a single project: hero, client meta, result metrics, challenge/solution/outcome, process steps, gallery, client quote and a call to action. Every section can be switched off, and columns, spacing and type sizes are set per device.
-
-	- **Developer Portfolio** – Create a developer portfolio page directly inside Gutenberg to showcase projects and technical work.
-
-	- **Fashion Portfolio** – Display fashion collections, lookbooks, and brand campaigns.
-
-	- **Marketing Portfolio** – Present case studies, campaign results, and marketing projects.
-
-	- **Photography Portfolio** – Highlight photography collections with visual-focused layouts.
-
-	- **Resume Builder** – Create a professional resume or CV portfolio page directly inside Gutenberg.
-
-	- **Before & After** – Show the transformation behind your work with a draggable before and after image comparison.
-
-	- **3D Carousel Portfolio** – An immersive drag-to-rotate 3D media wall for hero sections, project showcases and brand walls. Mixes images and video with atmospheric fog depth. Also includes a Showcase Rail theme: framed project cards on an endless horizontal rail.
-
-	- **Video Showreel** – Present your reel and video projects in a fast, poster-first grid that only loads a player when someone hits play.
-
-	- **Video Portfolio** – A filterable video grid with load more, hover autoplay and a lightbox player. Ships with four preset layouts.
-
-	- **Client Proofing** – Share a photo gallery with a client so they can pick favorites, leave notes on each photo and send the final selection back to you. Track each selection as New, In progress or Done, filter by gallery, export to CSV, add private notes, send the client a copy, and close a gallery after its deadline.
-
-	- **Interactive Portfolio** – A typographic project list that reveals an image or video on hover. Three layouts: a preview that follows the cursor, a thumbnail that opens inside the row, and Hover Reveal.
-
-	- **Horizontal Portfolio** – Horizontal project cards that open a details popup. The popup is a template you design with blocks.
-
-	- **Slide Portfolio** – A responsive portfolio slider with six designs: minimal arrows, color overlay, glass caption, frosted panel, card and label. Swipe, loop, autoplay, arrows or pagination, and a lightbox for images and video.
-
-	- **Pinterest Portfolio** – A Pinterest style masonry wall where every pin keeps its real shape. Category filters, load more, a pin detail view with "More like this", shareable pin links and a Save to Pinterest button. Add dozens of images in one go.
-
-	- **Portfolio Studio** – One portfolio section, ten designs: Aurora glass grid, Low Light, Index list with a live preview, Carousel with autoplay and progress, Brutalist, Collector's Edition, Timeline, Tasting Menu, Flash Sheet and Portfolio Pigeonhole. Category filters and a project detail view with client, role and result.
-
-	- **Case File** – A one-screen case study: hero with project facts, tabbed challenge, approach and outcome, result metrics and process steps, in Split, Spotlight and Editorial layouts.
-	
-	- **Lead Form** – A "Hire Me" / "Get a Quote" form for your portfolio. Enquiries are saved under Portfolio → Leads (with status and CSV export) and emailed to you; optional confirmation email to the visitor. Spam is stopped without a captcha.
-
-	- **Project Showcase** (New) – A full-bleed featured work showcase with two themes. Circle shows one project in a circular frame with Portal, Orbit and Wipe transitions and a progress ring. Projects Carousel shows a focus image over a dimmed backdrop with big titles and click-to-expand. Autoplay, swipe, keyboard navigation and a project popup, rendered on the server so every project is in the page source.
+	- **Dynamic Portfolio & Portfolio Studio** – A server-rendered post grid with AJAX filter and load more; one section in ten designs.
+	- **Case Study & Case File** – The full project story, or a one-screen tabbed case study with metrics.
+	- **Developer & Fashion Portfolios** – Code projects and technical work; lookbooks and brand campaigns.
+	- **Marketing & Photography Portfolios** – Campaign results; photo collections.
+	- **Resume Builder & Lead Form** – A CV in five themes with PDF export; a Hire Me form with saved leads and email alerts.
+	- **Video Portfolio & Video Showreel** – A filterable video grid with lightbox; a fast poster-first reel.
+	- **Slide & Horizontal Portfolio** – A slider in six designs; cards that open a popup you design.
+	- **Pinterest & Interactive Portfolio** – A masonry wall with Save to Pinterest; a project list that reveals media on hover.
+	- **3D Carousel & Project Showcase** (New) – A drag-to-rotate 3D media wall; a full-bleed featured project.
+	- **Before / After Slider & Client Proofing** – Draggable image comparison; clients pick and comment on your photos.
 
 ### Filterable Portfolio Gallery
 
@@ -250,7 +220,7 @@ Please report security bugs found in the source code of the Portfolio Block plug
 
 == Source Code ==
 
-The JavaScript and CSS in the `build/` folder are compiled from the plugin's `src/` folder, which ships with the plugin together with its build configuration (`package.json`, `webpack.config.js`, `babel.config.js`, `.eslintrc.js` and `build-tools/`). The shared components it imports are public on GitHub:
+The JavaScript and CSS in the `build/` folder are compiled from the plugin's `src/` folder, which ships with the plugin together with its build configuration (`package.json`, which also holds the ESLint configuration, `webpack.config.js`, `babel.config.js` and `build-tools/`). The shared components it imports are public on GitHub:
 
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
 * **Sample images:** the pictures in `public/images/samples/` and the template thumbnails in `public/images/templates/` were drawn for this plugin by bPlugins and are released under the plugin's license (GPLv3). The samples are generated by `build-tools/generate-sample-images.js`.
