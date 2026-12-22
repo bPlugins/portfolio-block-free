@@ -675,32 +675,45 @@ class Templates {
 	}
 
 	/**
-	 * Read, and optionally write, this site's favourite templates.
+	 * Read, and optionally write, the current user's favourite templates.
+	 *
+	 * Each user keeps their own list in user meta, so a Contributor starring a
+	 * template no longer changes the list an Administrator sees.
 	 *
 	 * @return void
 	 */
 	public function template_favorites() {
 		$this->guard(check_ajax_referer(self::NONCE, '_wpnonce', false));
 
-		// Always this plugin's own option. The library sends prefix "pfb", and
-		// taking the name from the request would let any editor create options
+		// Always this plugin's own key. The library sends prefix "pfb", and
+		// taking the name from the request would let any editor create keys
 		// of their choosing.
-		$option_key = 'pfbFavoritesTemplates';
+		$meta_key = 'pfbFavoritesTemplates';
+		$user_id  = get_current_user_id();
+		$empty    = ['patterns' => [], 'pages' => []];
 
 		if (isset($_POST['favorites'])) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string, and every decoded value is hard-cast through absint() below.
 			$raw = json_decode(wp_unslash($_POST['favorites']), true);
 
-			update_option(
-				$option_key,
+			update_user_meta(
+				$user_id,
+				$meta_key,
 				[
 					'patterns' => array_values(array_unique(array_map('absint', (array) ($raw['patterns'] ?? [])))),
 					'pages'    => array_values(array_unique(array_map('absint', (array) ($raw['pages'] ?? [])))),
-				],
-				false
+				]
 			);
 		}
 
-		wp_send_json_success(get_option($option_key, ['patterns' => [], 'pages' => []]));
+		$favorites = get_user_meta($user_id, $meta_key, true);
+
+		if (!is_array($favorites)) {
+			// Not saved per user yet: start from the site-wide list earlier
+			// versions kept, so nobody loses the favourites they already had.
+			$favorites = get_option($meta_key, $empty);
+		}
+
+		wp_send_json_success(is_array($favorites) ? $favorites : $empty);
 	}
 }

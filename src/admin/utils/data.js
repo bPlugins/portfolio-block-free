@@ -190,11 +190,11 @@ export const welcomeInfo = (adminUrl) => ({
       type: "update",
       list: [
         "<strong>Added:</strong> Project Showcase block (Pro) - Circle (Portal, Orbit, Wipe) and Projects Carousel themes with autoplay, swipe, keyboard navigation and a project popup",
-        "<strong>Added:</strong> Showcase Rail theme for 3D Carousel, Hover Reveal layout for Interactive Portfolio and Portfolio Pigeonhole layout for Portfolio Studio",
-        "<strong>Added:</strong> Client Proofing workflow - status (New / In progress / Done), bulk actions, gallery filter, CSV export, private notes, setup checklist, client copy and deadline closing",
+        "<strong>Added:</strong> Showcase Rail theme for 3D Carousel, Hover Reveal layout for Interactive Portfolio and Portfolio Pigeonhole layout for Portfolio Studio (Pro)",
+        "<strong>Added:</strong> Client Proofing workflow (Pro) - status (New / In progress / Done), bulk actions, gallery filter, CSV export, private notes, setup checklist, client copy and deadline closing",
         "<strong>Security:</strong> Safer handling of user-entered text and links in blocks and lightboxes, stricter permission checks, and protected blocks are no longer page-cached",
-        "<strong>Improved:</strong> Resume PDF / PNG libraries now ship with the plugin (no CDN) and WordPress Plugin Check compliance",
-        "<strong>Fixed:</strong> Pinterest Portfolio editor style preview and Photography Portfolio lightbox new-tab link"
+        "<strong>Improved:</strong> Resume Builder (Pro) PDF / PNG libraries now ship with the plugin (no CDN) and WordPress Plugin Check compliance",
+        "<strong>Fixed:</strong> Pinterest Portfolio (Pro) editor style preview and Photography Portfolio (Pro) lightbox new-tab link"
       ]
     },
     {
@@ -208,9 +208,9 @@ export const welcomeInfo = (adminUrl) => ({
       version: "2.2.0 – 18 Oct 26",
       type: "update",
       list: [
-        "<strong>Added:</strong> 14 new blocks - Dynamic Portfolio, Case Study, Case File, Slide Portfolio, Pinterest Portfolio, Portfolio Studio, Lead Form, Client Proofing, Before After, 3D Carousel, Interactive Portfolio, Horizontal Portfolio, Video Portfolio and Video Showreel",
-        "<strong>Added:</strong> Password and age protection for portfolio blocks",
-        "<strong>Added:</strong> Leads and Proofing Submissions screens with email notifications and CSV export",
+        "<strong>Added:</strong> 14 new blocks (Pro) - Dynamic Portfolio, Case Study, Case File, Slide Portfolio, Pinterest Portfolio, Portfolio Studio, Lead Form, Client Proofing, Before After, 3D Carousel, Interactive Portfolio, Horizontal Portfolio, Video Portfolio and Video Showreel",
+        "<strong>Added:</strong> Password and age protection for portfolio blocks (Pro)",
+        "<strong>Added:</strong> Leads and Proofing Submissions screens (Pro) with email notifications and CSV export",
         "<strong>Added:</strong> Duplicate portfolio action and template library",
         "<strong>Fixed:</strong> Shortcode rendering when the portfolio content has more than one block",
         "<strong>Improved:</strong> Much smaller editor scripts - icons load only when needed"

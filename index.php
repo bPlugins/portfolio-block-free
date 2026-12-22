@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Plugin Name: Portfolio
+ * Plugin Name: Portfolio Block – show off your work with stunning layouts
  * Description: Display interactive portfolio / project on the web.
  * Version: 2.3.1
  * Author: bPlugins
@@ -27,9 +27,6 @@ if (function_exists('pfb_fs')) {
 	define('PFB_DIR_URL', plugin_dir_url(__FILE__));
 	define('PFB_DIR_PATH', plugin_dir_path(__FILE__));
 	define('PFB_PLUGIN_BASENAME', plugin_basename(__FILE__));
-	// Free build: no Pro code ships with this copy.
-	define('PFB_HAS_PRO', false);
-	define('PFB_IS_FREE', true);
 
 	if (!class_exists('PFB_FS_Handoff')) {
 		/**
@@ -104,7 +101,7 @@ if (function_exists('pfb_fs')) {
 				);
 
 
-				$pfb_fs = new PFB_FS_Handoff(fs_lite_dynamic_init($pfbConfig));
+				$pfb_fs = new PFB_FS_Handoff(fs_dynamic_init($pfbConfig));
 			}
 
 			return $pfb_fs;

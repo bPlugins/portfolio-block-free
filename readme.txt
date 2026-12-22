@@ -27,11 +27,9 @@ The free version includes responsive grid, masonry, and card hover layouts, cate
 
 ### Why Use Portfolio Block?
 
-**Portfolio Block** makes it easy to create a clean, modern portfolio directly inside the WordPress block editor. It includes multiple layouts, category filters, responsive controls, and full design flexibility – ideal for freelancers, designers, photographers, agencies, or anyone who wants to showcase projects in a professional way.
-
 Build a portfolio with the Gutenberg block, or generate a shortcode and display it anywhere on your site – pages, posts, widgets, footers, or page builders. Native Gutenberg, fast loading, lightweight, SEO friendly, and fully responsive, with unlimited projects and categories.
 
-=== Key Features – Free Version ===
+### Key Features – Free Version
 
 - **Multiple Layouts** – Grid, Masonry, and Card Hover layouts for flexible portfolio design.
 - **Unlimited Categories** – Organize projects with as many categories as you need and allow users to filter by category.
@@ -42,9 +40,9 @@ Build a portfolio with the Gutenberg block, or generate a shortcode and display 
 - **Lightbox Gallery** – Open portfolio images in a lightbox with zoom, slideshow, full screen, and thumbnails.
 - **Shortcode Support** – Use your portfolio anywhere with the shortcode format: [pfb id="123"].
   
-=== Portfolio Block Pro – Unlock Advanced Features ===
+### Portfolio Block Pro – Unlock Advanced Features
 
-== Pro Features Include ==
+**Pro Features Include:**
 
 - **Advanced Layouts** – Split Screen, Slider, Minimal List, and Stacked Cards for more dynamic presentation styles.
 - **Typography Controls** – Adjust fonts, sizes, colors, weight, and alignment for titles, categories, and descriptions.
@@ -95,73 +93,6 @@ Build a portfolio with the Gutenberg block, or generate a shortcode and display 
 
 	- **Project Showcase** (New) – A full-bleed featured work showcase with two themes. Circle shows one project in a circular frame with Portal, Orbit and Wipe transitions and a progress ring. Projects Carousel shows a focus image over a dimmed backdrop with big titles and click-to-expand. Autoplay, swipe, keyboard navigation and a project popup, rendered on the server so every project is in the page source.
 
-
-### Portfolio Items
-
-Add the following information to portfolio items:
-- Images
-- Titles
-- Internal links
-- External links
-- Categories 
-
-### Specialized Portfolio Blocks (Pro)
-
-Portfolio Block Pro includes professionally designed portfolio layouts for different professional needs.
-
-**Developer Portfolio**
-Showcase websites, applications, plugins, software projects, GitHub projects, and technical work.
-
-**Fashion Portfolio**
-Display fashion collections, campaigns, and creative fashion projects.
-
-**Marketing Portfolio**
-Present marketing campaigns, case studies, client results, and creative marketing work.
-
-**Photography Portfolio**
-Create an image-focused photography portfolio for photographers, studios, and creative professionals.
-
-**Resume Builder**
-Create a professional resume or CV portfolio page containing experience, projects, skills, and professional information.
-
-
-### What Is Portfolio Block?
-
-Portfolio Block is a Gutenberg portfolio builder for WordPress that lets you create responsive portfolio galleries and project showcases directly in the WordPress Block Editor.
-
-Create portfolio grids, masonry layouts, and card hover portfolios without relying on a separate page builder. Portfolio Block Pro adds sliders, minimal lists, split-screen portfolios, and stacked card layouts.
-
-Use it to showcase:
-
-- Client projects
-- Websites and applications
-- Photography
-- Design work
-- Marketing campaigns
-- Products
-- Creative work
-- Professional experience
-- Case studies
-- Personal projects
-
-
-### Advanced Portfolio Layouts (Pro)
-
-Portfolio Block Pro adds advanced layouts for creating more distinctive portfolio pages:
-
-- Split Screen
-- Slider
-- Minimal List
-- Stacked Cards
-- Advanced typography
-- Hover animations
-- Advanced styling
-- Slider autoplay
-- Slider loop
-- Pause on hover
-- Navigation controls
-- Slider speed
-
 ### Filterable Portfolio Gallery
 
 Create a filterable portfolio in WordPress by organizing projects into categories.
@@ -199,65 +130,6 @@ A specialized client proofing solution for photographers, designers, and creativ
 
 Make client photo selection and approval easier without relying on separate proofing tools.
 
-### Pinterest Portfolio (Pro)
-
-Build a Pinterest-style masonry portfolio with:
-
- - Original image proportions
- - Category filters
- - Load More
- - Individual pin detail views
- - More Like This
- - Shareable pin links
- - Save to Pinterest
- - Bulk image adding
-
-
-### Slide Portfolio (Pro)
-
-Showcase projects in a responsive portfolio slider with six design variations, swipe navigation, autoplay, looping, pagination, and image/video lightbox support.
-
-### Project Showcase (Pro)
-
-Put your best work front and center with a full-bleed featured project section:
-
- - Circle theme with Portal, Orbit and Wipe transitions
- - Projects Carousel theme with a focus image and click-to-expand
- - Autoplay with pause on hover, swipe and keyboard navigation
- - Project popup with description and a link to the full project
- - Per-device height, colors and typography
- - Server-rendered markup, so search engines see every project
-
-### Hover and Animation Effects (Pro)
-
-Add additional hover transitions and animation effects to portfolio layouts.
-
-### Slider Controls (Pro)
-
-The Pro Slider layout includes:
-- Autoplay
-- Loop
-- Pause on hover
-- Navigation controls
-- Slider speed
-
-### Ready-Made Portfolio Templates (Pro)
-
-The Pro template library includes ready-made portfolio sections organized into categories such as agency, personal, business, photography, fashion, video, case studies, and hire-me layouts.
-
-Preview templates, import them, and save favorites using the available template library features.
-
-### Display a Portfolio with a Shortcode
-
-Portfolio Block supports shortcode output for saved portfolios.
-
- - Create and publish a portfolio using the available portfolio editor.
- - Find the generated shortcode in the portfolio management area.
- - Copy the shortcode.
- - Paste it into a compatible shortcode-enabled area of your WordPress website.
-
-The documented shortcode format is [pfb id="123"], where the ID identifies the portfolio.
-
 ### Common Use Cases
 
 Portfolio Block can be used for many types of WordPress websites.
@@ -279,32 +151,30 @@ Portfolio Block can be used for many types of WordPress websites.
 - Learn from our tutorials on [YouTube Channel](https://www.youtube.com/@bplugins)
 - Or rate [Portfolio Block](https://wordpress.org/support/plugin/portfolio-block/reviews/#new-post) on WordPress
 
-### How to Use Portfolio Block Step-by-Step Guide
+### How to Use Portfolio Block – Step-by-Step Guide
 
 https://youtu.be/nTqiYYjD7r4?si=CwaC6zL5wf5ewD_U
 
 Getting started with Portfolio Block is quick and easy!
 
-=== How to Use Portfolio Block – Step-by-Step Guide ===
+**Step-by-Step Instructions:**
 
-Getting started with Portfolio Block is quick and easy!
-
-== Step-by-Step Instructions ==
-
-1. Install and activate **Portfolio Block**.  
-2. Open the Block Editor and click the **+** icon.  
-3. Search for **Portfolio (by bPlugins)**.  
-4. Add your portfolio items and customize your layout.  
+1. Install and activate **Portfolio Block**.
+2. Open the Block Editor and click the **+** icon.
+3. Search for **Portfolio**.
+4. Add your portfolio items and customize your layout.
 5. Publish your page.
 
-== Shortcode Usage ==
+**Shortcode Usage:**
+
 1. Go to Portfolio Block → Add New Portfolio in the dashboard.
 2. Create your portfolio using the block editor.
 3. Publish it.
 4. Copy the shortcode that appears after publishing.
 5. Paste it anywhere on your site where you want the portfolio to appear.
 
-== Feedback == 
+### Feedback
+
 Have a suggestion or question?  
 Email us: support@bplugins.com
 
@@ -324,14 +194,13 @@ Email us: support@bplugins.com
 
 [**bBlocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
 
-
 == Installation ==
 
 = From the Block Editor (Gutenberg) =
 1. Open any page or post in the WordPress Block Editor.
 2. Click the “+” Add Block icon.
-3. Search for **Portfolio Block**.
-4. Look for the block labeled “Portfolio (by bPlugins)” and insert it.
+3. Search for **Portfolio**.
+4. Look for the block labeled “Portfolio” and insert it.
 5. Customize the block settings from the right sidebar and publish your page.
 
 = From WordPress Plugin Directory =
@@ -386,6 +255,7 @@ The JavaScript and CSS in the `build/` folder are compiled from the plugin's `sr
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
 * **Sample images:** the pictures in `public/images/samples/` and the template thumbnails in `public/images/templates/` were drawn for this plugin by bPlugins and are released under the plugin's license (GPLv3). The samples are generated by `build-tools/generate-sample-images.js`.
 * **Lightbox:** [Peekbox](https://github.com/bPlugins/peekbox), version [1.1.1](https://github.com/bPlugins/peekbox/tree/v1.1.1), Copyright (c) 2026 bPlugins, MIT License. `npm install` fetches it from that tag.
+* **Filtering and layout:** [Isotope](https://github.com/metafizzy/isotope), version [3.0.6](https://github.com/metafizzy/isotope/tree/v3.0.6), Copyright Metafizzy, GPLv3. Shipped unchanged as `public/js/isotope.pkgd.min.js`; the readable source is at that link.
 
 To build it yourself (Node.js 18 or later):
 
@@ -413,11 +283,13 @@ Processes the purchase when you buy Portfolio Block Pro. The buy buttons on the 
 * **Terms of service:** https://freemius.com/terms/
 * **Privacy policy:** https://freemius.com/privacy/
 
-= Usage data opt-in (api.bplugins.com and wp.freemius.com) =
-After activation the plugin asks an administrator whether to share usage data. Nothing is sent unless the administrator clicks **Allow & Continue**; **Skip** sends nothing.
+= Usage data opt-in and deactivation feedback (Freemius: wp.freemius.com and api.freemius.com) =
+The plugin uses the Freemius SDK. After activation it asks an administrator whether to share usage data. Nothing is sent unless the administrator clicks **Allow & Continue**; **Skip** sends nothing. Each permission can be changed or withdrawn later from the **Opt In / Opt Out** link under the plugin's name on the Plugins screen.
 
-* **When:** Only after an administrator opted in, when the plugin is activated or deactivated.
-* **Data sent:** The administrator's name and email address, the site name and URL, the WordPress, PHP and plugin versions, and the plugin's active state.
+* **When:** When the administrator clicks **Allow & Continue**; when they change a permission; and, only while the site is opted in, once a day and when the plugin is activated, deactivated or uninstalled.
+* **Data sent:** Profile: the administrator's name and email address. Website: homepage URL and title, WordPress and PHP versions, and site language. Plugin: plugin and SDK versions, and whether it is active or uninstalled. Plugins and themes (a separate permission the administrator can turn off): their names, slugs, versions and whether each is active.
+* **How the email address is used:** To send security and feature updates, educational content and occasional offers, as the opt-in screen says.
+* **Deactivation feedback:** When the plugin is deactivated, a short optional form asks why. Only if the administrator submits it, the chosen reason and any text they typed are sent with a random site ID, even on a site that did not opt in.
 * **Terms of service:** https://freemius.com/terms/
 * **Privacy policy:** https://freemius.com/privacy/
 
@@ -472,35 +344,35 @@ The dashboard's Blocks and Demos pages link to live demos of the portfolio layou
 
 = 2.3.0 – 02 Dec 26 =
 * Added: Project Showcase block (Pro) - a full-bleed featured work section with Circle (Portal, Orbit and Wipe transitions) and Projects Carousel themes, autoplay, swipe, keyboard navigation and a project popup. Available in the shortcode template chooser and the dashboard.
-* Added: Showcase Rail theme for the 3D Carousel block, with a new template.
-* Added: Hover Reveal layout for the Interactive Portfolio block.
-* Added: Portfolio Pigeonhole layout for the Portfolio Studio block.
-* Added: Client Proofing workflow - New / In progress / Done status with bulk actions, gallery filter, CSV export, private notes, a setup checklist, a copy of the selection for the client, one selection per email and closing a gallery after its deadline.
-* Fixed: Pinterest Portfolio style preview in the editor.
-* Fixed: Photography Portfolio lightbox button now opens links in a new tab correctly.
+* Added: Showcase Rail theme for the 3D Carousel block (Pro), with a new template.
+* Added: Hover Reveal layout for the Interactive Portfolio block (Pro).
+* Added: Portfolio Pigeonhole layout for the Portfolio Studio block (Pro).
+* Added: Client Proofing workflow (Pro) - New / In progress / Done status with bulk actions, gallery filter, CSV export, private notes, a setup checklist, a copy of the selection for the client, one selection per email and closing a gallery after its deadline.
+* Fixed: Pinterest Portfolio (Pro) style preview in the editor.
+* Fixed: Photography Portfolio (Pro) lightbox button now opens links in a new tab correctly.
 
 
 = 2.2.1 - 17 November 26 =
 * Added: Discount Promo Banner in Dashboard.
 
 = 2.2.0 – 18 Oct 26 =
-* Added: Client Proofing block - clients pick and comment on their photos, selections are saved to a Proofing Submissions screen and emailed, with privacy export and erase.
-* Added: Before After, 3D Carousel, Interactive Portfolio, Horizontal Portfolio, Video Portfolio and Video Showreel blocks.
-* Added: Password and age protection for portfolio blocks, verified on the server so locked content never reaches the page.
+* Added: Client Proofing block (Pro) - clients pick and comment on their photos, selections are saved to a Proofing Submissions screen and emailed, with privacy export and erase.
+* Added: Before After, 3D Carousel, Interactive Portfolio, Horizontal Portfolio, Video Portfolio and Video Showreel blocks (Pro).
+* Added: Password and age protection for portfolio blocks (Pro), verified on the server so locked content never reaches the page.
 * Added: Duplicate action on the Portfolios list, to copy a portfolio into a new draft.
 * Added: Template library with ready-made portfolio templates.
-* Added: Dynamic Portfolio block - query any post type, AJAX category filter, sorting, offset, Load More / Infinite Scroll / numbered pagination, grid, masonry and list layouts, per device columns and gap.
-* Added: Dynamic Portfolio renders on the server, so its items appear in the page source and its view script ships without React.
-* Added: Case Study block - hero, project meta, result metrics, challenge/solution/outcome, process, gallery, services, client quote and CTA, each section toggleable with per device columns, spacing and type sizes.
-* Added: Case Study to the portfolio template chooser and the dashboard block list.
-* Added: Slide Portfolio block - six slider designs with per device slides per view and gap, swipe, loop, autoplay, arrows or pagination and an image and video lightbox. Available in the shortcode template chooser and the dashboard.
-* Added: Pinterest Portfolio block - masonry pins in their real proportions with no layout jump, category filters, load more, a pin detail view with shareable links and "More like this", Save to Pinterest, bulk image adding and four themes. Rendered on the server, with a small script and no React on the page.
-* Added: Portfolio Studio block - six layouts (Aurora, Low Light, Index, Carousel, Brutalist, Collector) sharing one set of projects, with category filters, a project detail view, per device columns and gap, and system fonts for fast loading.
-* Added: Case File block - hero with project facts, accessible tabbed sections, metric tiles and process steps in three layouts (Split, Spotlight, Editorial), responsive for laptop, tablet and phone.
-* Added: Lead Form block - Hire Me / Get a Quote enquiries saved to a Leads screen and emailed, with project context, service / budget / timeline fields, consent checkbox, auto-reply, CSV export, privacy export and erase, and captcha-free spam protection (honeypot, signed timing, rate limit).
+* Added: Dynamic Portfolio block (Pro) - query any post type, AJAX category filter, sorting, offset, Load More / Infinite Scroll / numbered pagination, grid, masonry and list layouts, per device columns and gap.
+* Added: Dynamic Portfolio (Pro) renders on the server, so its items appear in the page source and its view script ships without React.
+* Added: Case Study block (Pro) - hero, project meta, result metrics, challenge/solution/outcome, process, gallery, services, client quote and CTA, each section toggleable with per device columns, spacing and type sizes.
+* Added: Case Study (Pro) to the portfolio template chooser and the dashboard block list.
+* Added: Slide Portfolio block (Pro) - six slider designs with per device slides per view and gap, swipe, loop, autoplay, arrows or pagination and an image and video lightbox. Available in the shortcode template chooser and the dashboard.
+* Added: Pinterest Portfolio block (Pro) - masonry pins in their real proportions with no layout jump, category filters, load more, a pin detail view with shareable links and "More like this", Save to Pinterest, bulk image adding and four themes. Rendered on the server, with a small script and no React on the page.
+* Added: Portfolio Studio block (Pro) - six layouts (Aurora, Low Light, Index, Carousel, Brutalist, Collector) sharing one set of projects, with category filters, a project detail view, per device columns and gap, and system fonts for fast loading.
+* Added: Case File block (Pro) - hero with project facts, accessible tabbed sections, metric tiles and process steps in three layouts (Split, Spotlight, Editorial), responsive for laptop, tablet and phone.
+* Added: Lead Form block (Pro) - Hire Me / Get a Quote enquiries saved to a Leads screen and emailed, with project context, service / budget / timeline fields, consent checkbox, auto-reply, CSV export, privacy export and erase, and captcha-free spam protection (honeypot, signed timing, rate limit).
 * Fixed: Shortcode now renders reliably when the portfolio post content parses into more than one block.
 * Improved: Much smaller editor scripts - the icon library now loads only when an icon picker is opened.
-* Improved: Proofing Submissions and Leads screens are available with an active Pro license only.
+* Changed: Proofing Submissions and Leads screens moved to Portfolio Block Pro.
 
 = 2.1.5 – 30 June 26 =   
 * Updated Admin Dashboard   

@@ -19,27 +19,27 @@ export const heightOptions = [
 export const cardHoverColorOption = [
   {
     value: "gradient-blue-cyan",
-    label: __("gradient-blue-cyan", "portfolio-block"),
+    label: __("Blue to Cyan", "portfolio-block"),
   },
   {
     value: "gradient-amber-orange",
-    label: __("gradient-amber-orange", "portfolio-block"),
+    label: __("Amber to Orange", "portfolio-block"),
   },
   {
     value: "gradient-green-emerald",
-    label: __("gradient-green-emerald", "portfolio-block"),
+    label: __("Green to Emerald", "portfolio-block"),
   },
   {
     value: "gradient-violet-fuchsia",
-    label: __("gradient-violet-fuchsia", "portfolio-block"),
+    label: __("Violet to Fuchsia", "portfolio-block"),
   },
   {
     value: "gradient-rose-pink",
-    label: __("gradient-rose-pink", "portfolio-block"),
+    label: __("Rose to Pink", "portfolio-block"),
   },
   {
     value: "gradient-slate-zinc",
-    label: __("gradient-slate-zinc", "portfolio-block"),
+    label: __("Slate to Zinc", "portfolio-block"),
   },
 ];
 
@@ -51,21 +51,21 @@ export const themeOptions = [
 
 export const previewOptions = [
   {
-    label: "Default",
+    label: __("Default", "portfolio-block"),
     value: "default",
     img: "",
     height: "auto",
     width: "160px",
   },
   {
-    label: "Masonry Grid",
+    label: __("Masonry Grid", "portfolio-block"),
     value: "masonryGrid",
     img: "",
     height: "auto",
     width: "160px",
   },
   {
-    label: "Card Hover",
+    label: __("Card Hover", "portfolio-block"),
     value: "cardHover",
     img: "",
     height: "auto",

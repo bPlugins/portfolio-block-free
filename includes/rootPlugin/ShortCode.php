@@ -37,7 +37,9 @@ class Shortcode
 				return $this->displayContent($post);
 
 			case 'private':
-				if (current_user_can('read_private_posts')) {
+				// read_post follows the pfb type's own capabilities (page ones)
+				// and also lets the portfolio's author see it.
+				if (current_user_can('read_post', $post->ID)) {
 					return $this->displayContent($post);
 				}
 				return '';

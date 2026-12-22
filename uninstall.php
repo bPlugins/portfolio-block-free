@@ -96,9 +96,11 @@ function pfb_uninstall_site($pro_installed) {
 	}
 
 	/*
-	 * The opt-in SDK's answers for this plugin only. The shared
-	 * fs_lite_accounts and fs_lite_unique_id options belong to every plugin
-	 * that uses the SDK and are never touched.
+	 * Leftovers of the earlier opt-in SDK (before Freemius SDK 2.13.5), for
+	 * this plugin only; sites that used an older version may still hold them.
+	 * The shared options of either SDK (fs_lite_accounts, unique_id,
+	 * fs_accounts and the other fs_* options) belong to every plugin that
+	 * uses that SDK and are never touched.
 	 */
 	foreach (['portfolio-block-redirect', 'portfolio-block-opt_in', 'portfolio-block-info-check', 'portfolio-block-marketing-allowed'] as $pfb_option) {
 		delete_option($pfb_option);

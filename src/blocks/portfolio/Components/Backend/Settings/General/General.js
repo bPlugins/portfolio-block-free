@@ -121,13 +121,13 @@ const General = ({
 
       <PanelBody className="bPlPanelBody">
         <SelectControl
-          label={"Themes:"}
+          label={__("Themes:", "portfolio-block")}
           labelPosition="left"
           value={theme}
           options={themeOptions}
           onChange={(val) => setAttributes(themeSwitch(val, attributes))}
           help={__(
-            "Some settings will be change when you will change the Theme.",
+            "Changing the theme also changes some settings.",
             "portfolio-block",
           )}
         />
@@ -250,7 +250,7 @@ const General = ({
             {theme === "masonryGrid" && (
               <SelectControl
                 className="mt15"
-                label={"Image Height:"}
+                label={__("Image Height:", "portfolio-block")}
                 labelPosition="left"
                 value={height}
                 options={heightOptions}
