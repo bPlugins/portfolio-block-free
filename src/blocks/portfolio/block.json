@@ -466,9 +466,9 @@
       "link": "https://www.youtube.com/watch?v=UMlZbV0dYjw"
     }
   },
-  "editorScript": ["file:./index.js", "isotope"],
+  "editorScript": ["file:./index.js", "portfolio-block-isotope"],
   "editorStyle": "file:./index.css",
   "style": "file:./view.css",
   "render": "file:./render.php",
-  "viewScript": ["file:./view.js", "isotope"]
+  "viewScript": ["file:./view.js", "portfolio-block-isotope"]
 }

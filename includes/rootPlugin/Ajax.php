@@ -1,5 +1,5 @@
 <?php
-namespace PFB;
+namespace PortfolioBlock;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -8,14 +8,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Ajax {
 
     function __construct() {
-        add_action( 'wp_ajax_pfb_get_blocks', [ $this, 'pfb_get_blocks' ] );
+        add_action( 'wp_ajax_portfolio_block_get_blocks', [ $this, 'portfolio_block_get_blocks' ] );
     }
 
     /**
      * Reads, and with `data` saves, the list of blocks switched off on the
      * Help & Demos dashboard. Called without `data` it only reads.
      */
-    public function pfb_get_blocks() {
+    public function portfolio_block_get_blocks() {
         $nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
         if ( ! wp_verify_nonce( $nonce, 'pfb_admin_nonce' ) ) {

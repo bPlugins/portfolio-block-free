@@ -25,13 +25,13 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
  *
  * @return bool
  */
-function pfb_uninstall_pro_is_installed() {
+function portfolio_block_uninstall_pro_is_installed() {
 	if (!function_exists('get_plugins')) {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	}
 
-	foreach (array_keys(get_plugins()) as $pfb_plugin_file) {
-		if (0 === strpos($pfb_plugin_file, 'portfolio-block-pro/')) {
+	foreach (array_keys(get_plugins()) as $portfolio_block_plugin_file) {
+		if (0 === strpos($portfolio_block_plugin_file, 'portfolio-block-pro/')) {
 			return true;
 		}
 	}
@@ -43,9 +43,9 @@ function pfb_uninstall_pro_is_installed() {
  * Clean up the current site.
  *
  * @param bool $pro_installed Whether Portfolio Block Pro is installed.
- * @return void
+ * @return bool Whether this site's portfolios and settings were deleted.
  */
-function pfb_uninstall_site($pro_installed) {
+function portfolio_block_uninstall_site($pro_installed) {
 	global $wpdb;
 
 	/*
@@ -66,13 +66,13 @@ function pfb_uninstall_site($pro_installed) {
 	 * data on uninstall", and never while Portfolio Block Pro is installed,
 	 * which uses the same portfolios, settings and opt-in answers.
 	 */
-	$pfb_options = (array) get_option('pfb_options', []);
+	$portfolio_block_options = (array) get_option('pfb_options', []);
 
-	if (empty($pfb_options['delete_data']) || $pro_installed) {
-		return;
+	if (empty($portfolio_block_options['delete_data']) || $pro_installed) {
+		return false;
 	}
 
-	$pfb_ids = get_posts([
+	$portfolio_block_ids = get_posts([
 		'post_type'        => 'pfb',
 		'post_status'      => 'any',
 		'numberposts'      => -1,
@@ -80,19 +80,19 @@ function pfb_uninstall_site($pro_installed) {
 	]);
 
 	// 'any' leaves out trashed and auto-draft posts.
-	$pfb_ids = array_merge($pfb_ids, get_posts([
+	$portfolio_block_ids = array_merge($portfolio_block_ids, get_posts([
 		'post_type'        => 'pfb',
 		'post_status'      => ['trash', 'auto-draft'],
 		'numberposts'      => -1,
 		'fields'           => 'ids',
 	]));
 
-	foreach (array_unique($pfb_ids) as $pfb_id) {
-		wp_delete_post($pfb_id, true);
+	foreach (array_unique($portfolio_block_ids) as $portfolio_block_id) {
+		wp_delete_post($portfolio_block_id, true);
 	}
 
-	foreach (['pfb_options', 'pfb_disabled_blocks', 'pfbFavoritesTemplates'] as $pfb_option) {
-		delete_option($pfb_option);
+	foreach (['pfb_options', 'pfb_disabled_blocks', 'pfbFavoritesTemplates'] as $portfolio_block_option) {
+		delete_option($portfolio_block_option);
 	}
 
 	/*
@@ -102,8 +102,8 @@ function pfb_uninstall_site($pro_installed) {
 	 * fs_accounts and the other fs_* options) belong to every plugin that
 	 * uses that SDK and are never touched.
 	 */
-	foreach (['portfolio-block-redirect', 'portfolio-block-opt_in', 'portfolio-block-info-check', 'portfolio-block-marketing-allowed'] as $pfb_option) {
-		delete_option($pfb_option);
+	foreach (['portfolio-block-redirect', 'portfolio-block-opt_in', 'portfolio-block-info-check', 'portfolio-block-marketing-allowed'] as $portfolio_block_option) {
+		delete_option($portfolio_block_option);
 	}
 
 	/*
@@ -112,18 +112,32 @@ function pfb_uninstall_site($pro_installed) {
 	 * marker is removed: the images stay in the Media Library.
 	 */
 	delete_post_meta_by_key('_pfb_templates_image_hash');
+
+	return true;
 }
 
-$pfb_pro_installed = pfb_uninstall_pro_is_installed();
+$portfolio_block_pro_installed = portfolio_block_uninstall_pro_is_installed();
+
+// Stays true only if every site had "Delete plugin data" turned on.
+$portfolio_block_all_deleted = true;
 
 if (is_multisite()) {
-	foreach (get_sites(['fields' => 'ids', 'number' => 0]) as $pfb_site_id) {
-		switch_to_blog($pfb_site_id);
-		pfb_uninstall_site($pfb_pro_installed);
+	foreach (get_sites(['fields' => 'ids', 'number' => 0]) as $portfolio_block_site_id) {
+		switch_to_blog($portfolio_block_site_id);
+		$portfolio_block_all_deleted = portfolio_block_uninstall_site($portfolio_block_pro_installed) && $portfolio_block_all_deleted;
 		restore_current_blog();
 	}
 } else {
-	pfb_uninstall_site($pfb_pro_installed);
+	$portfolio_block_all_deleted = portfolio_block_uninstall_site($portfolio_block_pro_installed);
+}
+
+/*
+ * Each user's favourite templates (user meta since 2.3.1; the site-wide option
+ * of older versions is deleted above). User meta is shared by the whole
+ * network, so it goes only when no site keeps its data.
+ */
+if ($portfolio_block_all_deleted) {
+	delete_metadata('user', 0, 'pfbFavoritesTemplates', '', true);
 }
 
 /*

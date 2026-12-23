@@ -45,23 +45,11 @@ Build a portfolio with the Gutenberg block, or generate a shortcode and display 
 **Pro Features Include:**
 
 - **Advanced Layouts** – Split Screen, Slider, Minimal List and Stacked Cards.
-- **Typography and Styling** – Fonts, sizes, colors and alignment for titles, categories and descriptions, plus buttons, badges, icons, overlays and spacing.
-- **Hover Effects and Animations** – Premium hover transitions and animations.
-- **Slider Options** – Autoplay, loop, pause on hover, navigation and speed.
-- **Full Template Library** – 44 ready-made sections (agency, personal, business, photography, fashion, video, case study, hire me). Preview, import in one click, save favorites.
-- **Image Protection & Age Verification** – Stop photo saving and put sensitive galleries or videos behind an age gate.
-- **20 Specialized Blocks:**
-
-	- **Dynamic Portfolio & Portfolio Studio** – A server-rendered post grid with AJAX filter and load more; one section in ten designs.
-	- **Case Study & Case File** – The full project story, or a one-screen tabbed case study with metrics.
-	- **Developer & Fashion Portfolios** – Code projects and technical work; lookbooks and brand campaigns.
-	- **Marketing & Photography Portfolios** – Campaign results; photo collections.
-	- **Resume Builder & Lead Form** – A CV in five themes with PDF export; a Hire Me form with saved leads and email alerts.
-	- **Video Portfolio & Video Showreel** – A filterable video grid with lightbox; a fast poster-first reel.
-	- **Slide & Horizontal Portfolio** – A slider in six designs; cards that open a popup you design.
-	- **Pinterest & Interactive Portfolio** – A masonry wall with Save to Pinterest; a project list that reveals media on hover.
-	- **3D Carousel & Project Showcase** (New) – A drag-to-rotate 3D media wall; a full-bleed featured project.
-	- **Before / After Slider & Client Proofing** – Draggable image comparison; clients pick and comment on your photos.
+- **Typography and Styling** – Fonts, sizes, colors and alignment, plus buttons, badges, icons and overlays.
+- **Animations and Slider Options** – Hover transitions, autoplay, loop, navigation and speed.
+- **Full Template Library** – 44 ready-made sections. Preview, import in one click, save favorites.
+- **Image Protection & Age Verification** – Stop photo saving and put sensitive galleries behind an age gate.
+- **20 Specialized Blocks** – Dynamic Portfolio, Portfolio Studio, Case Study, Case File, Developer, Fashion, Marketing and Photography Portfolios, Resume Builder, Lead Form, Video Portfolio, Video Showreel, Slide, Horizontal, Pinterest and Interactive Portfolios, 3D Carousel, Project Showcase, Before / After Slider and Client Proofing.
 
 ### Filterable Portfolio Gallery
 
@@ -137,7 +125,7 @@ Getting started with Portfolio Block is quick and easy!
 
 **Shortcode Usage:**
 
-1. Go to Portfolio Block → Add New Portfolio in the dashboard.
+1. Go to **Portfolios → Add New Portfolio** in the dashboard.
 2. Create your portfolio using the block editor.
 3. Publish it.
 4. Copy the shortcode that appears after publishing.
@@ -198,7 +186,7 @@ Email us: support@bplugins.com
 Yes, the core plugin is free.
 
 = How do I get the shortcode? =  
-After publishing a portfolio under **Portfolio Block** and you will see a ShortCode column.
+Publish a portfolio, then open **Portfolios** in the dashboard. The Shortcode column shows the shortcode to copy.
 
 = Can I use it with page builders? =  
 Yes, all builders that support shortcodes.
@@ -264,7 +252,7 @@ The plugin uses the Freemius SDK. After activation it asks an administrator whet
 * **Privacy policy:** https://freemius.com/privacy/
 
 = Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
-Loads a font saved in a Portfolio block's typography from Google Fonts. The free plugin has no font picker, so this only concerns blocks that already carry a font, for example one chosen with an earlier version of the plugin or a block made with Portfolio Block Pro. **Off by default:** nothing is requested from Google until an administrator turns on **Load Google Fonts** in Portfolio > Help & Demos > Settings. While it is off, a chosen font shows only if your theme or the visitor's device has it.
+Loads a font saved in a Portfolio block's typography from Google Fonts. The free plugin has no font picker, so this only concerns blocks that already carry a font, for example one chosen with an earlier version of the plugin or a block made with Portfolio Block Pro. **Off by default:** nothing is requested from Google until an administrator turns on **Load Google Fonts** in Portfolios > Help & Demos > Settings. While it is off, a chosen font shows only if your theme or the visitor's device has it.
 
 * **When:** Only while that setting is on, whenever the editor or a page shows a Portfolio block that uses such a font.
 * **Data sent:** The font name and style. The browser of the person viewing the page requests the font from Google, which receives their IP address and browser details.
@@ -282,7 +270,7 @@ The dashboard's Blocks and Demos pages link to live demos of the portfolio layou
 == Screenshots ==
 1. Admin Dashboard 
 2. Add New Item (ShortCode)
-3. Preview with Litebox
+3. Preview with Lightbox
 4. Masonry Grid Layout
 5. Card Hover Effects
 6. Split Screen Navigation (Pro)
@@ -321,86 +309,4 @@ The dashboard's Blocks and Demos pages link to live demos of the portfolio layou
 * Fixed: Pinterest Portfolio (Pro) style preview in the editor.
 * Fixed: Photography Portfolio (Pro) lightbox button now opens links in a new tab correctly.
 
-
-= 2.2.1 - 17 November 26 =
-* Added: Discount Promo Banner in Dashboard.
-
-= 2.2.0 – 18 Oct 26 =
-* Added: Client Proofing block (Pro) - clients pick and comment on their photos, selections are saved to a Proofing Submissions screen and emailed, with privacy export and erase.
-* Added: Before After, 3D Carousel, Interactive Portfolio, Horizontal Portfolio, Video Portfolio and Video Showreel blocks (Pro).
-* Added: Password and age protection for portfolio blocks (Pro), verified on the server so locked content never reaches the page.
-* Added: Duplicate action on the Portfolios list, to copy a portfolio into a new draft.
-* Added: Template library with ready-made portfolio templates.
-* Added: Dynamic Portfolio block (Pro) - query any post type, AJAX category filter, sorting, offset, Load More / Infinite Scroll / numbered pagination, grid, masonry and list layouts, per device columns and gap.
-* Added: Dynamic Portfolio (Pro) renders on the server, so its items appear in the page source and its view script ships without React.
-* Added: Case Study block (Pro) - hero, project meta, result metrics, challenge/solution/outcome, process, gallery, services, client quote and CTA, each section toggleable with per device columns, spacing and type sizes.
-* Added: Case Study (Pro) to the portfolio template chooser and the dashboard block list.
-* Added: Slide Portfolio block (Pro) - six slider designs with per device slides per view and gap, swipe, loop, autoplay, arrows or pagination and an image and video lightbox. Available in the shortcode template chooser and the dashboard.
-* Added: Pinterest Portfolio block (Pro) - masonry pins in their real proportions with no layout jump, category filters, load more, a pin detail view with shareable links and "More like this", Save to Pinterest, bulk image adding and four themes. Rendered on the server, with a small script and no React on the page.
-* Added: Portfolio Studio block (Pro) - six layouts (Aurora, Low Light, Index, Carousel, Brutalist, Collector) sharing one set of projects, with category filters, a project detail view, per device columns and gap, and system fonts for fast loading.
-* Added: Case File block (Pro) - hero with project facts, accessible tabbed sections, metric tiles and process steps in three layouts (Split, Spotlight, Editorial), responsive for laptop, tablet and phone.
-* Added: Lead Form block (Pro) - Hire Me / Get a Quote enquiries saved to a Leads screen and emailed, with project context, service / budget / timeline fields, consent checkbox, auto-reply, CSV export, privacy export and erase, and captcha-free spam protection (honeypot, signed timing, rate limit).
-* Fixed: Shortcode now renders reliably when the portfolio post content parses into more than one block.
-* Improved: Much smaller editor scripts - the icon library now loads only when an icon picker is opened.
-* Changed: Proofing Submissions and Leads screens moved to Portfolio Block Pro.
-
-= 2.1.5 – 30 June 26 =   
-* Updated Admin Dashboard   
-* Fixed: Added root plugin functionality.
-
-= 2.1.3 – 06 June 26 =   
-* Fixed: resume builder style issue. 
-* Added: portfolio Click Behavior: Open Single image lightbox, gallery lightbox or Custom URL
-
-= 2.1.1 – 09 Mar 26 =  
-* Reduced file size.
-
-= 2.1.0 – 08 Mar 26 =  
-* Fixed dashboard issue.
-
-= 2.0.9 – 07 Mar 26 =  
-*  Fixed toast issue.
-
-= 2.0.8 – 05 Mar 26 =  
-* Improved design and customization.
-
-= 2.0.7 – 25 Feb 26 =  
-* Updated Admin Dashboard  
-
-= 2.0.6 – 21 Feb 26 =
-*Fixed dropdown visibility issue.
-
-= 2.0.5 – 26 Jan 26 =
-* Improved category filter controls with new customization options.
-
-= 2.0.4 – 14 Jan 26 =  
-* Performance improvements  
-
-= 2.0.3 – 24 Dec 25 =  
-* Bug fixes and performance improvements  
-
-= 2.0.2 - 18 Dec 25 =
-* Bug fix: corrected broken links.
-
-
-= 2.0.1 – 13 Dec 25 =
-* UI improvements and bug fixes.
-
-
-= 2.0.0 – 22 Nov 25 =  
-* Added six new themes for improved design and customization.
-
-= 1.0.4 – 16 Apr 25 =  
-* Bug fixes and performance improvements  
-
-= 1.0.3 =  
-* Library updates  
-
-= 1.0.2 =  
-* Added external link icon  
-
-= 1.0.1 =  
-* Added translation support  
-
-= 1.0.0 =  
-* Initial release 
+Older versions are listed in `changelog.txt`, which ships with the plugin.

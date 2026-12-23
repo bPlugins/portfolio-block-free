@@ -11,7 +11,7 @@
  * @package Portfolio_Block
  */
 
-namespace PFB\Templates;
+namespace PortfolioBlock\Templates;
 
 if (!defined('ABSPATH')) {
 	exit;
@@ -172,7 +172,7 @@ class Image {
 				'limit_response_size' => self::MAX_BYTES,
 				// WordPress puts the site URL in its default User-Agent; this one
 				// names only the plugin and its version, as in Templates::remote().
-				'user-agent'          => 'PortfolioBlock/' . PFB_PLUGIN_VERSION,
+				'user-agent'          => 'PortfolioBlock/' . PORTFOLIO_BLOCK_PLUGIN_VERSION,
 			]
 		);
 

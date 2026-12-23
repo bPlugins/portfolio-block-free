@@ -24,7 +24,9 @@ export const bundle = () => gulp.src([
 	'!package-lock.json',
 	'!readme.md',
 	'!todo.txt',
-]).pipe(
+	// Read files as binary: gulp 5 reads them as UTF-8 text by default, which
+	// damages every image and .mo file in the zip.
+], { encoding: false }).pipe(
 	zip('portfolio-block.zip')
 ).pipe(
 	gulp.dest('bundled')

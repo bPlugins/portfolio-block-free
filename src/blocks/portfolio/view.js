@@ -7,7 +7,7 @@ import Style from "./Components/Common/Style";
 import { setGoogleFonts } from "../../../../bpl-tools/utils/googleFonts";
 
 // A chosen Google Font loads only while an administrator has turned Google
-// Fonts on; the flag is printed before this script by PFB\Init.
+// Fonts on; the flag is printed before this script by PortfolioBlock\Init.
 setGoogleFonts(true === window.pfbGoogleFonts);
 
 document.addEventListener("DOMContentLoaded", () => {

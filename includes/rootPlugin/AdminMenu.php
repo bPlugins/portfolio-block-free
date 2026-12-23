@@ -1,5 +1,5 @@
 <?php
-namespace PFB;
+namespace PortfolioBlock;
 
 if (!defined('ABSPATH')) {
 	exit;
@@ -45,7 +45,7 @@ class AdminMenu  {
                 color: #EE8426 !important;
             }';
 
-        wp_register_style('portfolio-block-admin-menu', false, [], PFB_PLUGIN_VERSION);
+        wp_register_style('portfolio-block-admin-menu', false, [], PORTFOLIO_BLOCK_PLUGIN_VERSION);
         wp_enqueue_style('portfolio-block-admin-menu');
         wp_add_inline_style('portfolio-block-admin-menu', $css);
     }
@@ -53,12 +53,12 @@ class AdminMenu  {
     public function renderHelpAndDemoPage(){
     ?>
 <div id='pfbHelpAndDemos' data-info='<?php echo esc_attr(wp_json_encode([
-        'version' => PFB_PLUGIN_VERSION,
+        'version' => PORTFOLIO_BLOCK_PLUGIN_VERSION,
         // Bundled with the plugin, so the dashboard loads no image from another server.
-        'logo' => PFB_DIR_URL . 'public/images/banner-icon.svg',
+        'logo' => PORTFOLIO_BLOCK_DIR_URL . 'public/images/banner-icon.svg',
         'adminUrl' => admin_url() ,
         'nonce' => wp_create_nonce( 'pfb_admin_nonce' ),
-        'action' => 'pfb_get_blocks',
+        'action' => 'portfolio_block_get_blocks',
         // Settings page (see includes/rootPlugin/Options.php).
         'googleFonts' => Options::googleFonts(),
         'deleteDataOnUninstall' => Options::get( 'delete_data' ),

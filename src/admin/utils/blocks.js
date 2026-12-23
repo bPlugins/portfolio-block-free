@@ -1,3 +1,5 @@
+import { __ } from "@wordpress/i18n";
+
 import { portfolioIcon } from "./icons";
 
 const siteURL = "https://bplugins.com";
@@ -9,7 +11,7 @@ const docsURL = `${siteURL}/docs`;
 export default [
   {
     name: `portfolio`,
-    title: "Portfolio",
+    title: __("Portfolio", "portfolio-block"),
     icon: portfolioIcon,
     demo: "https://bblockswp.com/demo/portfolio-block-all-demos/",
     docs: `${docsURL}/portfolio-block/`,

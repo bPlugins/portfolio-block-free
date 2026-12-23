@@ -11,6 +11,34 @@ const captionHtml = (title, link, newTab) =>
     `${escapeHtml(title)} <a target="${newTab ? "_blank" : ""}" href="${escapeHtml(safeUrl(link))}"></a>`
   );
 
+// Peekbox centres the image in the space above the caption, so a small image
+// leaves its caption far below it. The earlier lightbox kept the caption right
+// under the image: measure the empty space below the image and let style.scss
+// lift the caption by that much. Measured again when the image or its area
+// changes size (window resize, full screen, thumbnails on or off).
+const keepCaptionUnderImage = (viewer, { el, area, media, zoom }) => {
+  const image = media?.querySelector(".peekbox-image");
+  if (!zoom || !image) {
+    return;
+  }
+
+  const update = () => {
+    // Unlike getBoundingClientRect(), these ignore zooming and panning.
+    const height = zoom.sideways ? image.offsetWidth : image.offsetHeight;
+    const space = Math.max(0, (area.clientHeight - height) / 2);
+    el.style.setProperty("--pfb-caption-lift", `${space}px`);
+  };
+
+  update();
+
+  if (typeof ResizeObserver !== "undefined") {
+    const observer = new ResizeObserver(update);
+    observer.observe(image);
+    observer.observe(area);
+    viewer.once("destroy", () => observer.disconnect());
+  }
+};
+
 const Portfolio = ({
   attributes,
   id,
@@ -56,6 +84,7 @@ const Portfolio = ({
         // Items are images only: never turn a link into a YouTube, Vimeo or map embed.
         frameHosts: [],
         defaultType: "image",
+        on: { load: keepCaptionUnderImage },
       });
 
       return () => {

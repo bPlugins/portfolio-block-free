@@ -9,14 +9,14 @@ import useWPAjax from "../../../../bpl-tools/hooks/useWPAjax";
  * Off by default. While it is off the Portfolio block prints no @import from
  * fonts.googleapis.com, in the editor or on the site, and a chosen font shows
  * only if the theme or the visitor's device has it. The description says what
- * turning it on sends to Google. Saved by PFB\Options::saveGoogleFonts().
+ * turning it on sends to Google. Saved by PortfolioBlock\Options::saveGoogleFonts().
  */
 const GoogleFontsSetting = ({ googleFonts = false, settingsNonce = "" }) => {
   const [enabled, setEnabled] = useState(!!googleFonts);
   const [notice, setNotice] = useState("");
 
   const { data, saveData, isLoading, error } = useWPAjax(
-    "pfb_save_google_fonts",
+    "portfolio_block_save_google_fonts",
     { nonce: settingsNonce },
     false,
   );
@@ -50,7 +50,7 @@ const GoogleFontsSetting = ({ googleFonts = false, settingsNonce = "" }) => {
           <h2>{__("Load Google Fonts", "portfolio-block")}</h2>
           <p>
             {__(
-              "Load the fonts chosen in the Portfolio block's Typography settings from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). While this is on, the browser of everyone who views a page with such a block, in the editor and on your site, requests the font from Google, which receives their IP address and browser details. While it is off, nothing is requested from Google and a chosen font shows only if your theme or the visitor's device has it.",
+              "Load fonts saved in a Portfolio block from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). While this is on, the browser of everyone who views a page with such a font, in the editor and on your site, requests the font from Google, which receives their IP address and browser details. While it is off, nothing is requested from Google and a chosen font shows only if your theme or the visitor's device has it.",
               "portfolio-block",
             )}
           </p>

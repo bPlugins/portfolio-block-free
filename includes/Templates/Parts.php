@@ -11,7 +11,7 @@
  * @package Portfolio_Block
  */
 
-namespace PFB\Templates;
+namespace PortfolioBlock\Templates;
 
 if (!defined('ABSPATH')) {
 	exit;
@@ -118,7 +118,7 @@ class Parts {
 		$out  = [];
 
 		foreach (['build', 'src'] as $dir) {
-			$file = PFB_DIR_PATH . $dir . '/blocks/' . $slug . '/block.json';
+			$file = PORTFOLIO_BLOCK_DIR_PATH . $dir . '/blocks/' . $slug . '/block.json';
 
 			if (!file_exists($file)) {
 				continue;
@@ -638,7 +638,7 @@ class Parts {
 	public static function photo($name, $width = 800) {
 		unset($width);
 
-		return PFB_DIR_URL . 'public/images/samples/' . sanitize_file_name((string) $name) . '.webp';
+		return PORTFOLIO_BLOCK_DIR_URL . 'public/images/samples/' . sanitize_file_name((string) $name) . '.webp';
 	}
 
 	/**
@@ -712,6 +712,6 @@ class Parts {
 	 */
 	public static function thumb($file) {
 		// Versioned, so a browser that cached an older thumbnail asks again.
-		return PFB_DIR_URL . 'public/images/templates/' . $file . '?ver=' . PFB_PLUGIN_VERSION;
+		return PORTFOLIO_BLOCK_DIR_URL . 'public/images/templates/' . $file . '?ver=' . PORTFOLIO_BLOCK_PLUGIN_VERSION;
 	}
 }

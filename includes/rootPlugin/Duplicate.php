@@ -1,6 +1,6 @@
 <?php
 
-namespace PFB;
+namespace PortfolioBlock;
 
 if (!defined('ABSPATH')) {
 	exit;

@@ -10,7 +10,7 @@
  * @package Portfolio_Block
  */
 
-namespace PFB\Templates;
+namespace PortfolioBlock\Templates;
 
 if (!defined('ABSPATH')) {
 	exit;

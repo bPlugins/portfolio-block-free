@@ -1,15 +1,16 @@
+import { __ } from "@wordpress/i18n";
 import { Outlet, Link, useLocation } from "react-router-dom";
 
 // The free header (bpl-tools 2.1.0): "Our Plugins" and "Upgrade Pro", no plan flag.
 import Header from "../../../../bpl-tools/Admin/Header/Free";
 
 const navigation = [
-  { name: "Welcome", href: "/welcome" },
-  { name: "Blocks", href: "/blocks" },
-  { name: "Demos", href: "/demos" },
-  { name: "Pricing", href: "/pricing" },
-  { name: "Feature Comparison", href: "/feature-comparison" },
-  { name: "Settings", href: "/settings" },
+  { name: __("Welcome", "portfolio-block"), href: "/welcome" },
+  { name: __("Blocks", "portfolio-block"), href: "/blocks" },
+  { name: __("Demos", "portfolio-block"), href: "/demos" },
+  { name: __("Pricing", "portfolio-block"), href: "/pricing" },
+  { name: __("Feature Comparison", "portfolio-block"), href: "/feature-comparison" },
+  { name: __("Settings", "portfolio-block"), href: "/settings" },
 ];
 
 const Layout = (props) => {

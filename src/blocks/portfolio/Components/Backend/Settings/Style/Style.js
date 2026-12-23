@@ -82,7 +82,7 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
         initialOpen={false}
       >
         <PanelRow>
-          <Label className="m0">Padding:</Label>
+          <Label className="m0">{__("Padding:", "portfolio-block")}</Label>
           <Device className="mb0" />
         </PanelRow>
 
@@ -102,7 +102,7 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
         />
 
         <PanelRow className="mt10">
-          <Label className="m0">Margin:</Label>
+          <Label className="m0">{__("Margin:", "portfolio-block")}</Label>
           <Device />
         </PanelRow>
         <BoxControl
@@ -121,13 +121,13 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
         />
 
         <ColorsControl
-          label={__("Button Colors")}
+          label={__("Button Colors", "portfolio-block")}
           value={filterBtnColors}
           onChange={(val) => setAttributes({ filterBtnColors: val })}
         />
 
         <ColorsControl
-          label={__("Button Hover/Active Colors")}
+          label={__("Button Hover/Active Colors", "portfolio-block")}
           value={filterBtnHoverColors}
           onChange={(val) => setAttributes({ filterBtnHoverColors: val })}
         />

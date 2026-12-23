@@ -29,7 +29,7 @@ export const dashboardInfo = (info) => {
     name: "Portfolio Block",
     displayName: "Portfolio Block - Create and Display Project Portfolios",
     description:
-      "A lightweight WordPress block plugin that lets you create and showcase your work portfolio beautifully. It adds a “Portfolio” block to the Gutenberg editor, supporting all image types for a professional presentation of your projects.",
+      __("A lightweight WordPress block plugin that lets you create and showcase your work portfolio beautifully. It adds a “Portfolio” block to the Gutenberg editor, supporting all image types for a professional presentation of your projects.", "portfolio-block"),
     slug,
     version,
     adminUrl,
@@ -62,21 +62,25 @@ export const dashboardInfo = (info) => {
     settingsNonce,
 
     startButton: {
-      label: "Start Now",
+      label: __("Start Now", "portfolio-block"),
       url: `${adminUrl}edit.php?post_type=pfb`,
     },
   };
 };
 
 export const welcomeInfo = (adminUrl) => ({
-  keywords: ["Gutenberg Block", "Portfolio", "Filterable Gallery"],
-  keywordsLabel: "Features",
+  keywords: [
+    __("Gutenberg Block", "portfolio-block"),
+    __("Portfolio", "portfolio-block"),
+    __("Filterable Gallery", "portfolio-block"),
+  ],
+  keywordsLabel: __("Features", "portfolio-block"),
 
   gettingStarted: {
     tabs: [
       {
         key: "gutenberg",
-        label: "Gutenberg",
+        label: __("Gutenberg", "portfolio-block"),
         icon: (
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
             <rect width="24" height="24" rx="4" fill="#1e1e1e" />
@@ -86,25 +90,25 @@ export const welcomeInfo = (adminUrl) => ({
         steps: [
           {
             num: 1,
-            title: "Add the Block",
-            body: "Click <strong>+</strong> in the Gutenberg editor and search for <strong>Portfolio</strong>.",
-            link: { url: `${adminUrl}post-new.php?post_type=pfb`, label: "Open Editor" },
+            title: __("Add the Block", "portfolio-block"),
+            body: __("Click <strong>+</strong> in the Gutenberg editor and search for <strong>Portfolio</strong>.", "portfolio-block"),
+            link: { url: `${adminUrl}post-new.php?post_type=pfb`, label: __("Open Editor", "portfolio-block") },
           },
           {
             num: 2,
-            title: "Choose Template & Customize",
-            body: "Choose between Default, Masonry, or Card Hover layouts, and configure styles in the settings sidebar.",
+            title: __("Choose Template & Customize", "portfolio-block"),
+            body: __("Choose between Default, Masonry, or Card Hover layouts, and configure styles in the settings sidebar.", "portfolio-block"),
           },
           {
             num: 3,
-            title: "Publish Portfolio",
-            body: "Publish your post or page to showcase your portfolio beautifully.",
+            title: __("Publish Portfolio", "portfolio-block"),
+            body: __("Publish your post or page to showcase your portfolio beautifully.", "portfolio-block"),
           },
         ],
       },
       {
         key: "shortcode",
-        label: "Shortcode",
+        label: __("Shortcode", "portfolio-block"),
         icon: (
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="16 18 22 12 16 6" />
@@ -114,51 +118,51 @@ export const welcomeInfo = (adminUrl) => ({
         steps: [
           {
             num: 1,
-            title: "Create a Portfolio",
-            body: "Go to <strong>Portfolio -> Add New</strong> to create and save a new portfolio post.",
-            link: { url: `${adminUrl}post-new.php?post_type=pfb`, label: "Add Portfolio" },
+            title: __("Create a Portfolio", "portfolio-block"),
+            body: __("Go to <strong>Portfolios -> Add New Portfolio</strong> to create and save a new portfolio post.", "portfolio-block"),
+            link: { url: `${adminUrl}post-new.php?post_type=pfb`, label: __("Add Portfolio", "portfolio-block") },
           },
           {
             num: 2,
-            title: "Copy Shortcode",
-            body: "Go to the <strong>Portfolio</strong> list page and copy the generated shortcode e.g., <code>[pfb id=\"123\"]</code>.",
-            link: { url: `${adminUrl}edit.php?post_type=pfb`, label: "View Portfolios" },
+            title: __("Copy Shortcode", "portfolio-block"),
+            body: __("Go to the <strong>Portfolios</strong> list page and copy the generated shortcode e.g., <code>[pfb id=\"123\"]</code>.", "portfolio-block"),
+            link: { url: `${adminUrl}edit.php?post_type=pfb`, label: __("View Portfolios", "portfolio-block") },
           },
           {
             num: 3,
-            title: "Paste Shortcode",
-            body: "Paste your copied shortcode into any page, post, or widget text area.",
+            title: __("Paste Shortcode", "portfolio-block"),
+            body: __("Paste your copied shortcode into any page, post, or widget text area.", "portfolio-block"),
           },
           {
             num: 4,
-            title: "Save Page",
-            body: "Save or update the page to see the interactive portfolio load on the frontend.",
+            title: __("Save Page", "portfolio-block"),
+            body: __("Save or update the page to see the interactive portfolio load on the frontend.", "portfolio-block"),
           },
         ],
       },
       {
 					key: 'elementor',
-					label: 'Elementor',
+					label: __('Elementor', 'portfolio-block'),
 					steps: [
 						{
 							num: 1,
-							title: 'Copy Shortcode',
-							body: 'Create and configure your portfolio, then copy the shortcode <code>[pfb id="123"]</code> from the list.'
+							title: __('Copy Shortcode', 'portfolio-block'),
+							body: __('Create and configure your portfolio, then copy the shortcode <code>[pfb id="123"]</code> from the list.', 'portfolio-block')
 						},
 						{
 							num: 2,
-							title: 'Open Elementor',
-							body: 'Open any page or post with the Elementor Editor.'
+							title: __('Open Elementor', 'portfolio-block'),
+							body: __('Open any page or post with the Elementor Editor.', 'portfolio-block')
 						},
 						{
 							num: 3,
-							title: 'Add Shortcode Widget',
-							body: 'Search for the <strong>Shortcode</strong> widget in the Elementor panel and drag it to your section.'
+							title: __('Add Shortcode Widget', 'portfolio-block'),
+							body: __('Search for the <strong>Shortcode</strong> widget in the Elementor panel and drag it to your section.', 'portfolio-block')
 						},
 						{
 							num: 4,
-							title: 'Paste and Save',
-							body: 'Paste your portfolio shortcode into the widget settings and save the page.'
+							title: __('Paste and Save', 'portfolio-block'),
+							body: __('Paste your portfolio shortcode into the widget settings and save the page.', 'portfolio-block')
 						}
 					]
 				}
@@ -166,7 +170,7 @@ export const welcomeInfo = (adminUrl) => ({
   },
 
   changelogsLimit: 5,
-  changelogsReadMoreLabel: "View More Changelogs",
+  changelogsReadMoreLabel: __("View More Changelogs", "portfolio-block"),
   changelogs: [
     {
       version: "2.3.1 – 21 Dec 26",
@@ -270,7 +274,7 @@ export const welcomeInfo = (adminUrl) => ({
       ],
     },
     {
-      version: "2.0.4 - 14 Dec 26",
+      version: "2.0.4 - 14 Jan 26",
       type: "update",
       list: ["<strong>Improvement:</strong> Performance improvements"],
     },
@@ -324,45 +328,45 @@ export const welcomeInfo = (adminUrl) => ({
 });
 
 export const demoInfo = {
-  allInOneLabel: "See All Demos",
+  allInOneLabel: __("See All Demos", "portfolio-block"),
   allInOneLink: "https://bblockswp.com/demo/portfolio-block-all-demos/",
   demos: [
     {
       icon: portfolioIcon,
-      title: "Portfolio block",
+      title: __("Portfolio block", "portfolio-block"),
       children: [
         {
-          title: "Default",
+          title: __("Default", "portfolio-block"),
           type: "iframe",
           url: "https://bblockswp.com/demo/portfolio-block-default-template/",
         },
         {
-          title: "Masonry Grid",
+          title: __("Masonry Grid", "portfolio-block"),
           type: "iframe",
           url: "https://bblockswp.com/demo/portfolio-block-template-1/",
         },
         {
-          title: "Card Hover",
+          title: __("Card Hover", "portfolio-block"),
           type: "iframe",
           url: "https://bblockswp.com/demo/portfolio-block-template-2/",
         },
         {
-          title: "Split Screen (Pro)",
+          title: __("Split Screen (Pro)", "portfolio-block"),
           type: "iframe",
           url: "https://bblockswp.com/demo/portfolio-block-template-3/",
         },
         {
-          title: "Slider (Pro)",
+          title: __("Slider (Pro)", "portfolio-block"),
           type: "iframe",
           url: "https://bblockswp.com/demo/portfolio-block-template-4/",
         },
         {
-          title: "Minimal List (Pro)",
+          title: __("Minimal List (Pro)", "portfolio-block"),
           type: "iframe",
           url: "https://bblockswp.com/demo/portfolio-block-template-5/",
         },
         {
-          title: "Stacked Cards (Pro)",
+          title: __("Stacked Cards (Pro)", "portfolio-block"),
           type: "iframe",
           url: "https://bblockswp.com/demo/portfolio-block-template-6/",
         },
@@ -370,109 +374,109 @@ export const demoInfo = {
     },
     {
       icon: developerPortfolio,
-      title: "Developer Portfolio (Pro)",
+      title: __("Developer Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/developer-portfolio/",
     },
     {
       icon: fashionPortfolio,
-      title: "Fashion Portfolio (Pro)",
+      title: __("Fashion Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/fashion-portfolio/",
     },
     {
       icon: marketingPortfolio,
-      title: "Marketing Portfolio (Pro)",
+      title: __("Marketing Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/marketing-portfolio/",
     },
     {
       icon: photographyPortfolio,
-      title: "Photography Portfolio (Pro)",
+      title: __("Photography Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/photography-portfolio/",
     },
     {
       icon: resumeBuilder,
-      title: "Resume Builder (Pro)",
+      title: __("Resume Builder (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/resume-builder/",
     },
     {
       icon: developerPortfolio,
-      title: "Dynamic Portfolio (Pro)",
+      title: __("Dynamic Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/dynamic-portfolio-block/",
     },
     {
       icon: marketingPortfolio,
-      title: "Case Study (Pro)",
+      title: __("Case Study (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/case-study-portfolio-block/",
     },
     {
       icon: fashionPortfolio,
-      title: "3D Carousel Portfolio (Pro)",
+      title: __("3D Carousel Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/3d-carousel-portfolio-block/",
     },
     {
-      title: "Before After (Pro)",
+      title: __("Before After (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/before-after-portfolio-block/",
     },
     {
-      title: "Interactive Portfolio (Pro)",
+      title: __("Interactive Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/interactive-portfolio/",
     },
     {
-      title: "Horizontal Portfolio (Pro)",
+      title: __("Horizontal Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/horizontal-portfolio/",
     },
     {
-      title: "Pinterest Portfolio (Pro)",
+      title: __("Pinterest Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/pinterest-portfolio/",
     },
     {
-      title: "Slide Portfolio (Pro)",
+      title: __("Slide Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/slide-portfolio/",
     },
     {
-      title: "Case File (Pro)",
+      title: __("Case File (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/case-file-split-portfolio-template/",
     },
     {
-      title: "Client Proofing (Pro)",
+      title: __("Client Proofing (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/client-proofing-portfolio-block/",
     },
     {
-      title: "Portfolio Studio (Pro)",
+      title: __("Portfolio Studio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/portfolio-studio/",
     },
     {
-      title: "Video Showreel (Pro)",
+      title: __("Video Showreel (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/video-showreel-portfolio-block/",
     },
     {
-      title: "Video Portfolio (Pro)",
+      title: __("Video Portfolio (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/video-portfolio-block/",
     },
     {
-      title: "Lead Form (Pro)",
+      title: __("Lead Form (Pro)", "portfolio-block"),
       type: "iframe",
       url: "https://bblockswp.com/demo/lead-form-portfolio-block/",
     },
     {
-      title: "Project Showcase (Pro)",
+      title: __("Project Showcase (Pro)", "portfolio-block"),
       type: "iframe", 
       url: "https://bblockswp.com/demo/portfolio-block-project-showcase/",
     }
@@ -484,7 +488,7 @@ export const pricingInfo = {
   planId: 35588,
   licenses: [1, 3, null],
   button: {
-    label: "Buy Now ➜",
+    label: __("Buy Now ➜", "portfolio-block"),
   },
   featured: {
     selected: 3,
@@ -515,14 +519,14 @@ export const productInfo = {
     {
       id: "35587",
       name: "free",
-      title: "Free",
+      title: __("Free", "portfolio-block"),
       description: null,
       features: freeFeatures,
     },
     {
       id: "35588",
       name: "pro",
-      title: "Pro",
+      title: __("Pro", "portfolio-block"),
       description: null,
       pricing: [
         { licenses: 1, lifetime: 29 },
@@ -543,9 +547,9 @@ export const productInfo = {
 };
 
 // Settings page: the "Delete plugin data on uninstall" card (bpl-tools Admin/Settings).
-// Saved by PFB\Options::saveUninstallOption(); what it lists is what uninstall.php removes.
+// Saved by PortfolioBlock\Options::saveUninstallOption(); what it lists is what uninstall.php removes.
 export const settingsInfo = {
-  ajaxAction: "pfb_save_uninstall_option",
+  ajaxAction: "portfolio_block_save_uninstall_option",
   cleanupItems: [
     __("All portfolios (the Portfolio post type)", "portfolio-block"),
     __("Plugin settings: Google Fonts, Template Library connection and disabled blocks", "portfolio-block"),

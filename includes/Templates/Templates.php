@@ -11,14 +11,14 @@
  * @package Portfolio_Block
  */
 
-namespace PFB\Templates;
+namespace PortfolioBlock\Templates;
 
 if (!defined('ABSPATH')) {
 	exit;
 }
 
-require_once PFB_DIR_PATH . 'includes/Templates/Image.php';
-require_once PFB_DIR_PATH . 'includes/Templates/BuiltIn.php';
+require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/Templates/Image.php';
+require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/Templates/BuiltIn.php';
 
 class Templates {
 
@@ -49,12 +49,12 @@ class Templates {
 
 	public function __construct() {
 		add_action('enqueue_block_editor_assets', [$this, 'enqueue']);
-		add_action('wp_ajax_pfb_templates_main', [$this, 'templates_main']);
-		add_action('wp_ajax_pfb_templates', [$this, 'templates']);
-		add_action('wp_ajax_pfb_template_import', [$this, 'template_import']);
-		add_action('wp_ajax_pfb_template_counts', [$this, 'template_counts']);
-		add_action('wp_ajax_pfb_template_favorites', [$this, 'template_favorites']);
-		add_action('wp_ajax_pfb_template_consent', [$this, 'template_consent']);
+		add_action('wp_ajax_portfolio_block_templates_main', [$this, 'templates_main']);
+		add_action('wp_ajax_portfolio_block_templates', [$this, 'templates']);
+		add_action('wp_ajax_portfolio_block_template_import', [$this, 'template_import']);
+		add_action('wp_ajax_portfolio_block_template_counts', [$this, 'template_counts']);
+		add_action('wp_ajax_portfolio_block_template_favorites', [$this, 'template_favorites']);
+		add_action('wp_ajax_portfolio_block_template_consent', [$this, 'template_consent']);
 	}
 
 	/**
@@ -105,7 +105,7 @@ class Templates {
 			return;
 		}
 
-		$asset_path = PFB_DIR_PATH . 'build/template-library.asset.php';
+		$asset_path = PORTFOLIO_BLOCK_DIR_PATH . 'build/template-library.asset.php';
 
 		if (!file_exists($asset_path)) {
 			return;
@@ -114,8 +114,8 @@ class Templates {
 		$asset = include $asset_path;
 
 		wp_enqueue_script(
-			'pfb-template-library',
-			PFB_DIR_URL . 'build/template-library.js',
+			'portfolio-block-template-library',
+			PORTFOLIO_BLOCK_DIR_URL . 'build/template-library.js',
 			// wp-util is added by hand: the library talks to these endpoints
 			// through wp.ajax, and @wordpress/scripts only detects @wordpress/*
 			// imports when it writes the dependency list. Without it the shared
@@ -125,10 +125,10 @@ class Templates {
 			true
 		);
 
-		if (file_exists(PFB_DIR_PATH . 'build/template-library.css')) {
+		if (file_exists(PORTFOLIO_BLOCK_DIR_PATH . 'build/template-library.css')) {
 			wp_enqueue_style(
-				'pfb-template-library',
-				PFB_DIR_URL . 'build/template-library.css',
+				'portfolio-block-template-library',
+				PORTFOLIO_BLOCK_DIR_URL . 'build/template-library.css',
 				[],
 				$asset['version']
 			);
@@ -137,7 +137,7 @@ class Templates {
 		// One object on `window`: a property assignment cannot collide with
 		// another script's global and cannot throw.
 		wp_add_inline_script(
-			'pfb-template-library',
+			'portfolio-block-template-library',
 			'window.pfbTemplateLibrary = ' . wp_json_encode(
 				[
 					'nonce'   => wp_create_nonce(self::NONCE),
@@ -150,7 +150,7 @@ class Templates {
 			'before'
 		);
 
-		wp_set_script_translations('pfb-template-library', 'portfolio-block', PFB_DIR_PATH . 'languages');
+		wp_set_script_translations('portfolio-block-template-library', 'portfolio-block', PORTFOLIO_BLOCK_DIR_PATH . 'languages');
 	}
 
 	/**
@@ -220,7 +220,7 @@ class Templates {
 			$url,
 			[
 				'timeout'    => 12,
-				'user-agent' => 'PortfolioBlock/' . PFB_PLUGIN_VERSION,
+				'user-agent' => 'PortfolioBlock/' . PORTFOLIO_BLOCK_PLUGIN_VERSION,
 			]
 		);
 

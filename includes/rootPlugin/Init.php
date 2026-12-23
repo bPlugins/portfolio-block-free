@@ -1,5 +1,5 @@
 <?php
-namespace PFB;
+namespace PortfolioBlock;
 
 if (!defined('ABSPATH')) {
 	exit;
@@ -54,7 +54,7 @@ class Init
 	function register_all_blocks()
 	{
 		// The free build has one block: Portfolio.
-		$block_path = PFB_DIR_PATH . 'build/blocks/portfolio';
+		$block_path = PORTFOLIO_BLOCK_DIR_PATH . 'build/blocks/portfolio';
 
 		if (!file_exists($block_path . '/block.json')) {
 			return;
@@ -72,7 +72,7 @@ class Init
 		// them this plugin's text domain), from the plugin's languages folder.
 		if ($block) {
 			foreach (array_merge($block->editor_script_handles, $block->view_script_handles) as $handle) {
-				wp_set_script_translations($handle, 'portfolio-block', PFB_DIR_PATH . 'languages');
+				wp_set_script_translations($handle, 'portfolio-block', PORTFOLIO_BLOCK_DIR_PATH . 'languages');
 			}
 
 			$this->googleFontsFlags($block);
@@ -90,7 +90,7 @@ class Init
 	 */
 	private function placeholderImage($block)
 	{
-		$script = sprintf('window.pfbPlaceholderImage = %s;', wp_json_encode(PFB_DIR_URL . 'public/images/placeholder-cover.svg'));
+		$script = sprintf('window.pfbPlaceholderImage = %s;', wp_json_encode(PORTFOLIO_BLOCK_DIR_URL . 'public/images/placeholder-cover.svg'));
 
 		foreach (array_merge($block->editor_script_handles, $block->view_script_handles) as $handle) {
 			wp_add_inline_script($handle, $script, 'before');

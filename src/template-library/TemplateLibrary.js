@@ -26,7 +26,7 @@ const prefix = 'pfb';
  * The library opens on the templates that ship with the plugin, which this
  * site answers itself. Nothing is requested from the template server until an
  * administrator clicks "Connect online templates" in the sidebar and confirms
- * on the Connect screen (saved by the pfb_template_consent action); the PHP
+ * on the Connect screen (saved by the portfolio_block_template_consent action); the PHP
  * makes no such request before then either (WordPress.org guideline 7).
  * Disconnect, at the bottom of the sidebar, goes back to the bundled templates.
  *
@@ -44,15 +44,15 @@ const TemplateLibrary = () => {
 			buttonLabel={__('Template Library', 'portfolio-block')}
 			modalTitle={__('Portfolio Templates', 'portfolio-block')}
 			types={['patterns']}
-			ajaxActionMain="pfb_templates_main"
-			ajaxActionTemplates="pfb_templates"
-			ajaxActionImport="pfb_template_import"
-			ajaxActionCounts="pfb_template_counts"
+			ajaxActionMain="portfolio_block_templates_main"
+			ajaxActionTemplates="portfolio_block_templates"
+			ajaxActionImport="portfolio_block_template_import"
+			ajaxActionCounts="portfolio_block_template_counts"
 			nonce={nonce}
 			consent={{
 				granted: !!consent.granted,
 				canGrant: !!consent.canGrant,
-				ajaxAction: 'pfb_template_consent',
+				ajaxAction: 'portfolio_block_template_consent',
 				host: 'templates.bplugins.com',
 				termsUrl: 'https://bplugins.com/terms-of-service/',
 				privacyUrl: 'https://bplugins.com/privacy-policy/',

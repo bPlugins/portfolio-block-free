@@ -14,7 +14,7 @@
 // Matches the old sample address only, to replace it. Nothing is requested from it.
 const LEGACY_PLACEHOLDER = /^https?:\/\/placehold\.co\//i;
 
-/** The local placeholder's URL, printed before the block's scripts by PFB\Init. */
+/** The local placeholder's URL, printed before the block's scripts by PortfolioBlock\Init. */
 export const placeholderUrl = () =>
   "string" === typeof window.pfbPlaceholderImage ? window.pfbPlaceholderImage : "";
 

@@ -3,7 +3,7 @@
   "version": "2.3.1",
   "description": "Display interactive portfolio / project on the web.",
   "author": "Wasek Bellah",
-  "license": "ISC",
+  "license": "GPL-3.0-only",
   "main": "build/index.js",
   "scripts": {
     "packages-update": "wp-scripts packages-update",
@@ -22,8 +22,8 @@
     "bundle": "gulp clean && npm run clean:cache && npm run lint && npm run build && npm run i18n && gulp bundle"
   },
   "dependencies": {
-    "dompurify": "^3.5.1",
-    "immer": "^10.1.1",
+    "dompurify": "^3.5.2",
+    "immer": "^11.2.26",
     "peekbox": "github:bPlugins/peekbox#v1.1.1",
     "react-router-dom": "^7.18.8"
   },

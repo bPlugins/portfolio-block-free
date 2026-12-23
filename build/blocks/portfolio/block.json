@@ -495,13 +495,13 @@
   },
   "editorScript": [
     "file:./index.js",
-    "isotope"
+    "portfolio-block-isotope"
   ],
   "editorStyle": "file:./index.css",
   "style": "file:./view.css",
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
-    "isotope"
+    "portfolio-block-isotope"
   ]
 }

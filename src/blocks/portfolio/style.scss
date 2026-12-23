@@ -413,10 +413,19 @@ $secondaryColor: #8344c5;
 }
 
 .pfbFancyBox {
+  // Hidden until the image is ready, so the caption doesn't jump.
+  .peekbox-item:not(.is-loaded) .peekbox-caption {
+    visibility: hidden;
+  }
+
   .peekbox-caption {
     display: flex;
     justify-content: center;
     align-items: center;
+    // Right under the image, as in the earlier lightbox. The distance is set by
+    // keepCaptionUnderImage() in Portfolio.js; without it nothing moves.
+    position: relative;
+    top: calc(-1 * var(--pfb-caption-lift, 0px));
     max-width: 100%;
     padding: 16px 8px;
     margin: 0 auto;

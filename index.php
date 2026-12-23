@@ -22,13 +22,24 @@ if (function_exists('pfb_fs')) {
 	pfb_fs()->set_basename(true, __FILE__);
 } else {
 
-	// Constant
-	define('PFB_PLUGIN_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.3.1');
-	define('PFB_DIR_URL', plugin_dir_url(__FILE__));
-	define('PFB_DIR_PATH', plugin_dir_path(__FILE__));
-	define('PFB_PLUGIN_BASENAME', plugin_basename(__FILE__));
+	/*
+	 * Names in this plugin start with PORTFOLIO_BLOCK_, Portfolio_Block_,
+	 * portfolio_block_ or the PortfolioBlock namespace. Three older kinds of name
+	 * still start with "pfb" on purpose:
+	 * - pfb_fs(): Portfolio Block Pro calls it to see that this plugin is active.
+	 * - The post type and shortcode (pfb), the block (pfb/portfolio), the options
+	 *   and the post and user meta: they are saved in users' sites, and renaming
+	 *   them would break existing portfolios and settings.
+	 * - The window.pfb* script values: a cached page may still print the old ones.
+	 */
 
-	if (!class_exists('PFB_FS_Handoff')) {
+	// Constant
+	define('PORTFOLIO_BLOCK_PLUGIN_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.3.1');
+	define('PORTFOLIO_BLOCK_DIR_URL', plugin_dir_url(__FILE__));
+	define('PORTFOLIO_BLOCK_DIR_PATH', plugin_dir_path(__FILE__));
+	define('PORTFOLIO_BLOCK_PLUGIN_BASENAME', plugin_basename(__FILE__));
+
+	if (!class_exists('Portfolio_Block_FS_Handoff')) {
 		/**
 		 * Wraps the opt-in SDK object that pfb_fs() returns.
 		 *
@@ -44,7 +55,7 @@ if (function_exists('pfb_fs')) {
 		 * above); it takes over again if Pro is deactivated. Every other call
 		 * goes to the SDK object unchanged.
 		 */
-		class PFB_FS_Handoff
+		class Portfolio_Block_FS_Handoff
 		{
 			/** @var object The opt-in SDK object. */
 			private $fs;
@@ -104,7 +115,7 @@ if (function_exists('pfb_fs')) {
 				);
 
 
-				$pfb_fs = new PFB_FS_Handoff(fs_dynamic_init($pfbConfig));
+				$pfb_fs = new Portfolio_Block_FS_Handoff(fs_dynamic_init($pfbConfig));
 			}
 
 			return $pfb_fs;
@@ -113,7 +124,7 @@ if (function_exists('pfb_fs')) {
 		// Init Freemius.
 		pfb_fs();
 		// Signal that SDK was initiated.
-		do_action('pfb_fs_loaded');
+		do_action('portfolio_block_fs_loaded');
 
 		/*
 		 * The SDK's Upgrade (pricing) and Contact Us pages are hidden in the menu
@@ -140,7 +151,7 @@ if (function_exists('pfb_fs')) {
 
 		add_action('admin_init', function () {
 			$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect.
-			$is_checkout = isset($_GET['checkout']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check.
+			$is_checkout = isset($_GET['checkout']) && 'true' === sanitize_text_field(wp_unslash($_GET['checkout'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check.
 			if ('portfolio-block-contact' === $page || ('portfolio-block-pricing' === $page && ! $is_checkout)) {
 				wp_safe_redirect(admin_url('edit.php?post_type=pfb&page=pfb-dashboard#/pricing'));
 				exit;
@@ -148,7 +159,7 @@ if (function_exists('pfb_fs')) {
 		}, 1);
 	}
 
-	require_once PFB_DIR_PATH . 'includes/utils/functions.php';
-	require_once PFB_DIR_PATH . 'includes/plugin.php';
+	require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/utils/functions.php';
+	require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/plugin.php';
 
 }

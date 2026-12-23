@@ -16,17 +16,17 @@
  * @package Portfolio_Block
  */
 
-namespace PFB\Templates;
+namespace PortfolioBlock\Templates;
 
 if (!defined('ABSPATH')) {
 	exit;
 }
 
-require_once PFB_DIR_PATH . 'includes/Templates/Parts.php';
-require_once PFB_DIR_PATH . 'includes/Templates/Themes.php';
-require_once PFB_DIR_PATH . 'includes/Templates/ProjectSet.php';
-require_once PFB_DIR_PATH . 'includes/Templates/StarterSet.php';
-require_once PFB_DIR_PATH . 'includes/Templates/PreviewUrls.php';
+require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/Templates/Parts.php';
+require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/Templates/Themes.php';
+require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/Templates/ProjectSet.php';
+require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/Templates/StarterSet.php';
+require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/Templates/PreviewUrls.php';
 
 class BuiltIn {
 

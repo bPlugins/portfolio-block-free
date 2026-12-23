@@ -1,3 +1,4 @@
+const path = require("path");
 const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
@@ -65,6 +66,15 @@ module.exports = {
      */
     new MaxLineLengthPlugin({ limit: 100000 }),
   ],
+  resolve: {
+    ...defaultConfig.resolve,
+    alias: {
+      ...defaultConfig.resolve?.alias,
+      // bpl-tools has its own, older Immer. Every import, bpl-tools' included,
+      // gets this plugin's copy, so the bundle holds one up-to-date Immer.
+      immer$: path.resolve(__dirname, "node_modules/immer/dist/immer.mjs"),
+    },
+  },
   module: {
     ...defaultConfig.module,
     rules: [

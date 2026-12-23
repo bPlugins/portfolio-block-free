@@ -2640,13 +2640,12 @@ msgstr ""
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
 msgid ""
-"Load the fonts chosen in the Portfolio block's Typography settings from "
-"Google Fonts (fonts.googleapis.com and fonts.gstatic.com). While this is "
-"on, the browser of everyone who views a page with such a block, in the "
-"editor and on your site, requests the font from Google, which receives "
-"their IP address and browser details. While it is off, nothing is requested "
-"from Google and a chosen font shows only if your theme or the visitor's "
-"device has it."
+"Load fonts saved in a Portfolio block from Google Fonts "
+"(fonts.googleapis.com and fonts.gstatic.com). While this is on, the browser "
+"of everyone who views a page with such a font, in the editor and on your "
+"site, requests the font from Google, which receives their IP address and "
+"browser details. While it is off, nothing is requested from Google and a "
+"chosen font shows only if your theme or the visitor's device has it."
 msgstr ""
 
 #: build/blocks/portfolio/index.js:1
@@ -2682,6 +2681,30 @@ msgstr ""
 #: build/blocks/portfolio/index.js:1
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
+msgid "Demos"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Welcome"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Blocks"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
@@ -2689,6 +2712,346 @@ msgstr ""
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
 msgid "Copied Successfully!"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Portfolio"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid ""
+"Choose between Default, Masonry, or Card Hover layouts, and configure "
+"styles in the settings sidebar."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Publish Portfolio"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Publish your post or page to showcase your portfolio beautifully."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Shortcode"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Create a Portfolio"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid ""
+"Go to <strong>Portfolios -> Add New Portfolio</strong> to create and save a "
+"new portfolio post."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Add Portfolio"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid ""
+"Go to the <strong>Portfolios</strong> list page and copy the generated "
+"shortcode e.g., <code>[pfb id=\"123\"]</code>."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "View Portfolios"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Paste Shortcode"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Paste your copied shortcode into any page, post, or widget text area."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Save Page"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid ""
+"Save or update the page to see the interactive portfolio load on the "
+"frontend."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Elementor"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Copy Shortcode"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid ""
+"Create and configure your portfolio, then copy the shortcode <code>[pfb "
+"id=\"123\"]</code> from the list."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Open Elementor"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Open any page or post with the Elementor Editor."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid ""
+"Search for the <strong>Shortcode</strong> widget in the Elementor panel and "
+"drag it to your section."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Paste and Save"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Paste your portfolio shortcode into the widget settings and save the page."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid ""
+"A lightweight WordPress block plugin that lets you create and showcase your "
+"work portfolio beautifully. It adds a “Portfolio” block to the Gutenberg "
+"editor, supporting all image types for a professional presentation of your "
+"projects."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "See All Demos"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Portfolio block"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Masonry Grid"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Card Hover"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Split Screen (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Slider (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Minimal List (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Stacked Cards (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Developer Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Fashion Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Marketing Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Photography Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Resume Builder (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Dynamic Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Case Study (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "3D Carousel Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Before After (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Interactive Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Horizontal Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Pinterest Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Slide Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Case File (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Client Proofing (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Portfolio Studio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Video Showreel (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Video Portfolio (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Lead Form (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Project Showcase (Pro)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Buy Now ➜"
 msgstr ""
 
 #: build/blocks/portfolio/index.js:1
@@ -2793,6 +3156,62 @@ msgstr ""
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
 msgid "Favorite templates and cached template lists"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Start Now"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Gutenberg Block"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Filterable Gallery"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Features"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Gutenberg"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Add the Block"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid ""
+"Click <strong>+</strong> in the Gutenberg editor and search for "
+"<strong>Portfolio</strong>."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Open Editor"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
+msgid "Choose Template & Customize"
 msgstr ""
 
 #: build/blocks/portfolio/index.js:1
@@ -2920,6 +3339,12 @@ msgstr ""
 #: build/blocks/portfolio/index.js:1
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
+msgid "Margin:"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: build/admin-dashboard.js:1
+#: build/template-library.js:1
 msgid "Button Colors"
 msgstr ""
 
@@ -2980,19 +3405,13 @@ msgstr ""
 #: build/blocks/portfolio/index.js:1
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
-msgid "Portfolio"
+msgid "Filter/Categories"
 msgstr ""
 
 #: build/blocks/portfolio/index.js:1
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
 msgid "Padding:"
-msgstr ""
-
-#: build/blocks/portfolio/index.js:1
-#: build/admin-dashboard.js:1
-#: build/template-library.js:1
-msgid "Filter/Categories"
 msgstr ""
 
 #: build/blocks/portfolio/index.js:1
@@ -3077,18 +3496,6 @@ msgstr ""
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
 msgid "Overlay Bottom"
-msgstr ""
-
-#: build/blocks/portfolio/index.js:1
-#: build/admin-dashboard.js:1
-#: build/template-library.js:1
-msgid "Masonry Grid"
-msgstr ""
-
-#: build/blocks/portfolio/index.js:1
-#: build/admin-dashboard.js:1
-#: build/template-library.js:1
-msgid "Card Hover"
 msgstr ""
 
 #: build/blocks/portfolio/index.js:1

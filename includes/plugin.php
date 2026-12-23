@@ -3,8 +3,8 @@
 if (!defined('ABSPATH'))
 	exit;
 
-if (!class_exists('PFBPlugin')) {
-	class PFBPlugin
+if (!class_exists('Portfolio_Block_Plugin')) {
+	class Portfolio_Block_Plugin
 	{
 		function __construct()
 		{
@@ -13,34 +13,34 @@ if (!class_exists('PFBPlugin')) {
 
 		function loaded_classes()
 		{
-			require_once PFB_DIR_PATH . 'includes/rootPlugin/Options.php';
-			require_once PFB_DIR_PATH . 'includes/rootPlugin/Init.php';
-			require_once PFB_DIR_PATH . 'includes/rootPlugin/Enqueue.php';
-			require_once PFB_DIR_PATH . 'includes/rootPlugin/AdminMenu.php';
-			require_once PFB_DIR_PATH . 'includes/rootPlugin/ShortCode.php';
-			require_once PFB_DIR_PATH . 'includes/rootPlugin/CustomColumn.php';
-			require_once PFB_DIR_PATH . 'includes/rootPlugin/BlockCategory.php';
-			require_once PFB_DIR_PATH . 'includes/rootPlugin/Ajax.php';
+			require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/Options.php';
+			require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/Init.php';
+			require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/Enqueue.php';
+			require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/AdminMenu.php';
+			require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/ShortCode.php';
+			require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/CustomColumn.php';
+			require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/BlockCategory.php';
+			require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/Ajax.php';
 
-			new PFB\Options();
-			new PFB\Init();
-			new PFB\Enqueue();
-			new PFB\AdminMenu();
-			new PFB\ShortCode();
-			new PFB\CustomColumn();
-			new PFB\BlockCategory();
-			new PFB\Ajax();
+			new PortfolioBlock\Options();
+			new PortfolioBlock\Init();
+			new PortfolioBlock\Enqueue();
+			new PortfolioBlock\AdminMenu();
+			new PortfolioBlock\ShortCode();
+			new PortfolioBlock\CustomColumn();
+			new PortfolioBlock\BlockCategory();
+			new PortfolioBlock\Ajax();
 
-			require_once PFB_DIR_PATH . 'includes/rootPlugin/Duplicate.php';
-			new PFB\Duplicate();
+			require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/Duplicate.php';
+			new PortfolioBlock\Duplicate();
 
 			// The template library: the free built-in templates, plus whatever
 			// the template server publishes for this plugin.
-			require_once PFB_DIR_PATH . 'includes/Templates/Templates.php';
-			new PFB\Templates\Templates();
+			require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/Templates/Templates.php';
+			new PortfolioBlock\Templates\Templates();
 
 		}
 
 	}
-	new PFBPlugin();
+	new Portfolio_Block_Plugin();
 }

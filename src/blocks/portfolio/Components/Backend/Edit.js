@@ -11,7 +11,7 @@ import { setGoogleFonts } from "../../../../../../bpl-tools/utils/googleFonts";
 
 /*
  * Google Fonts load only after an administrator turns them on in Portfolio >
- * Help & Demos > Settings. Both values are printed by PFB\Init before this
+ * Help & Demos > Settings. Both values are printed by PortfolioBlock\Init before this
  * script; the settings URL is empty for anyone who cannot change the setting.
  */
 setGoogleFonts({

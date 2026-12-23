@@ -2,18 +2,18 @@
 /**
  * The plugin's settings, kept in one options array: `pfb_options`.
  *
- * - `google_fonts`     Load fonts chosen in the block's Typography settings from
+ * - `google_fonts`     Load fonts saved in a Portfolio block from
  *                      Google Fonts. Off by default: until an administrator turns
  *                      it on, no visitor's browser is sent to Google.
  * - `template_consent` The Template Library is connected to templates.bplugins.com
- *                      (written by PFB\Templates\Templates). Off by default.
+ *                      (written by PortfolioBlock\Templates\Templates). Off by default.
  * - `delete_data`      Delete the portfolios and these settings when the plugin is
  *                      deleted from the Plugins screen (see uninstall.php).
  *
  * @package Portfolio_Block
  */
 
-namespace PFB;
+namespace PortfolioBlock;
 
 if (!defined('ABSPATH')) {
 	exit;
@@ -29,8 +29,8 @@ class Options
 
 	public function __construct()
 	{
-		add_action('wp_ajax_pfb_save_google_fonts', [$this, 'saveGoogleFonts']);
-		add_action('wp_ajax_pfb_save_uninstall_option', [$this, 'saveUninstallOption']);
+		add_action('wp_ajax_portfolio_block_save_google_fonts', [$this, 'saveGoogleFonts']);
+		add_action('wp_ajax_portfolio_block_save_uninstall_option', [$this, 'saveUninstallOption']);
 	}
 
 	/**
