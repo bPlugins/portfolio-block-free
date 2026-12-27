@@ -21,7 +21,7 @@ export default function CardHover({
   useEffect(() => {
     const items = galleryRef.current
       ? galleryRef.current.querySelectorAll(".galleryItem")
-      : document.querySelectorAll(`#gallery-${id} .galleryItem`);
+      : document.querySelectorAll(`#gallery-${CSS.escape(id)} .galleryItem`);
     items.forEach((item) => {
       if (filterKey === "*") {
         item.style.display = "";

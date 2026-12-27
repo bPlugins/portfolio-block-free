@@ -72,7 +72,7 @@ const Portfolio = ({
   // so the caption styles (Style.js) and any custom CSS keep matching.
   useEffect(() => {
     if (!isEditor) {
-      const unbind = Peekbox.bind(`[data-peekbox='pfbGallery-${id}']`, {
+      const unbind = Peekbox.bind(`[data-peekbox='pfbGallery-${CSS.escape(id)}']`, {
         className: `pfbFancyBox pfbFancyBox-${id}`,
         toolbar: {
           start: ["counter"],
@@ -125,6 +125,19 @@ const Portfolio = ({
     };
   }, [columns, columnGap, border]);
 
+  // Whether an item belongs to the chosen category. Compared directly, not with
+  // a CSS selector: a key such as "3DDesign" is not a valid class selector, and
+  // the error it threw removed the whole portfolio from the page.
+  const matchesFilter = (itemEl) => {
+    if (filterKey === "*") {
+      return true;
+    }
+
+    const index = Array.from(itemEl.parentNode?.children || []).indexOf(itemEl);
+
+    return !!portfolios?.[index]?.cats?.some((cat) => camelCase(cat) === filterKey);
+  };
+
   // Isotope init
   useEffect(() => {
     const galleryEl = galleryRef.current;
@@ -141,7 +154,15 @@ const Portfolio = ({
       },
       stagger: 30,
       transitionDuration: "0.5s",
+      // Call the filter function with the item element, with or without jQuery.
+      isJQueryFiltering: false,
     };
+
+    // Isotope starts again when the column width changes (window resize, phone
+    // rotation): keep the category the visitor chose.
+    if (filterKey !== "*") {
+      isoOptions.filter = matchesFilter;
+    }
 
     // Block themes render the editor inside an iframe. Isotope must come from
     // the same window as the gallery element, otherwise its
@@ -186,7 +207,7 @@ const Portfolio = ({
       typeof isotope.current.arrange === "function"
     ) {
       isotope.current.arrange({
-        filter: filterKey === "*" ? "*" : `.${filterKey}`,
+        filter: filterKey === "*" ? "*" : matchesFilter,
       });
       return;
     }
@@ -195,13 +216,12 @@ const Portfolio = ({
     galleryRef.current
       ?.querySelectorAll(".galleryItem")
       .forEach((itemEl) => {
-        const isVisible =
-          filterKey === "*" || itemEl.classList.contains(filterKey);
-        itemEl.style.display = isVisible ? "" : "none";
+        itemEl.style.display = matchesFilter(itemEl) ? "" : "none";
       });
   }, [filterKey, portfolios?.length]);
 
-  const portfolioSl = `#${id} .pfbPortfolio`;
+  // Escaped, so an id typed by hand cannot add CSS (see Style.js).
+  const portfolioSl = `#${CSS.escape(id)} .pfbPortfolio`;
 
   return (
     <>

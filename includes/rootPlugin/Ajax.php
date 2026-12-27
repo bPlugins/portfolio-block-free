@@ -19,12 +19,12 @@ class Ajax {
         $nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
         if ( ! wp_verify_nonce( $nonce, 'pfb_admin_nonce' ) ) {
-            wp_send_json_error( 'Invalid Request' );
+            wp_send_json_error( __( 'Invalid Request', 'portfolio-block' ) );
         }
 
         // The dashboard page itself requires manage_options.
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_send_json_error( 'Insufficient Permissions', 403 );
+            wp_send_json_error( __( 'Insufficient Permissions', 'portfolio-block' ), 403 );
         }
 
         $stored = get_option( 'pfb_disabled_blocks', [] );

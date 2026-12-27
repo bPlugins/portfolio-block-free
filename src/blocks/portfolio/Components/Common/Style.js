@@ -24,7 +24,12 @@ import { sanitizeCSSValue } from "../../../../../../bpl-tools/utils/common";
  */
 const css = (value) => sanitizeCSSValue(value);
 
-const Style = ({ attributes = {}, id, isTitleEdit }) => {
+const Style = ({ attributes = {}, id: rawId, isTitleEdit }) => {
+  // The id is read from the page, where anyone who can write a post could type
+  // the block's wrapper by hand. Escaped, it can only ever match that one id:
+  // it cannot close a rule and add CSS of its own. Normal ids do not change.
+  const id = CSS.escape(rawId);
+
   const {
     columns: rawColumns = {},
     columnGap: rawColumnGap,

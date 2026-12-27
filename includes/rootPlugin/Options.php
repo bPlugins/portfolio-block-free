@@ -1,6 +1,6 @@
 <?php
 /**
- * The plugin's settings, kept in one options array: `pfb_options`.
+ * The plugin's settings, kept in one options array: `portfolio_block_options`.
  *
  * - `google_fonts`     Load fonts saved in a Portfolio block from
  *                      Google Fonts. Off by default: until an administrator turns
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
 class Options
 {
 	/** The options array, shared with the Template Library's consent flag. */
-	const KEY = 'pfb_options';
+	const KEY = 'portfolio_block_options';
 
 	/** Nonce action for the settings saved from the dashboard. */
 	const NONCE = 'pfb_settings';

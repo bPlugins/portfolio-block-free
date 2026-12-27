@@ -16,7 +16,7 @@
 // ABS PATH 
 if (!defined('ABSPATH')) {
 	exit;
-} 
+}  
 
 if (function_exists('pfb_fs')) {
 	pfb_fs()->set_basename(true, __FILE__);

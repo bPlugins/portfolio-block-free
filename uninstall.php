@@ -49,13 +49,15 @@ function portfolio_block_uninstall_site($pro_installed) {
 	global $wpdb;
 
 	/*
-	 * Cached Template Library answers (transients named pfb_tpl_<md5>). They
-	 * are only a cache of what templates.bplugins.com returned, so they are
-	 * always removed, whatever the "Delete plugin data" setting.
+	 * Cached Template Library answers (transients named
+	 * portfolio_block_tpl_<md5>, pfb_tpl_<md5> before 2.3.1). They are only a
+	 * cache of what templates.bplugins.com returned, so they are always removed, whatever the "Delete plugin data" setting.
 	 */
 	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup on uninstall.
 		$wpdb->prepare(
-			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
+			$wpdb->esc_like('_transient_portfolio_block_tpl_') . '%',
+			$wpdb->esc_like('_transient_timeout_portfolio_block_tpl_') . '%',
 			$wpdb->esc_like('_transient_pfb_tpl_') . '%',
 			$wpdb->esc_like('_transient_timeout_pfb_tpl_') . '%'
 		)
@@ -66,7 +68,7 @@ function portfolio_block_uninstall_site($pro_installed) {
 	 * data on uninstall", and never while Portfolio Block Pro is installed,
 	 * which uses the same portfolios, settings and opt-in answers.
 	 */
-	$portfolio_block_options = (array) get_option('pfb_options', []);
+	$portfolio_block_options = (array) get_option('portfolio_block_options', []);
 
 	if (empty($portfolio_block_options['delete_data']) || $pro_installed) {
 		return false;
@@ -91,7 +93,7 @@ function portfolio_block_uninstall_site($pro_installed) {
 		wp_delete_post($portfolio_block_id, true);
 	}
 
-	foreach (['pfb_options', 'pfb_disabled_blocks', 'pfbFavoritesTemplates'] as $portfolio_block_option) {
+	foreach (['portfolio_block_options', 'pfb_disabled_blocks', 'pfbFavoritesTemplates'] as $portfolio_block_option) {
 		delete_option($portfolio_block_option);
 	}
 

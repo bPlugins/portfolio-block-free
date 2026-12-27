@@ -1,6 +1,15 @@
 Portfolio Block - older changelog
 
-Versions before 2.3.0. Newer versions are in the Changelog section of readme.txt.
+Versions before 2.3.1. Newer versions are in the Changelog section of readme.txt.
+
+= 2.3.0 – 02 Dec 26 =
+* Added: Project Showcase block (Pro) - a full-bleed featured work section with Circle (Portal, Orbit and Wipe transitions) and Projects Carousel themes, autoplay, swipe, keyboard navigation and a project popup. Available in the shortcode template chooser and the dashboard.
+* Added: Showcase Rail theme for the 3D Carousel block (Pro), with a new template.
+* Added: Hover Reveal layout for the Interactive Portfolio block (Pro).
+* Added: Portfolio Pigeonhole layout for the Portfolio Studio block (Pro).
+* Added: Client Proofing workflow (Pro) - New / In progress / Done status with bulk actions, gallery filter, CSV export, private notes, a setup checklist, a copy of the selection for the client, one selection per email and closing a gallery after its deadline.
+* Fixed: Pinterest Portfolio (Pro) style preview in the editor.
+* Fixed: Photography Portfolio (Pro) lightbox button now opens links in a new tab correctly.
 
 = 2.2.1 - 17 November 26 =
 * Added: Discount Promo Banner in Dashboard.

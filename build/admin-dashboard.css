@@ -137,6 +137,63 @@
   -o-object-fit: contain;
      object-fit: contain;
 }
+
+#pfbHelpAndDemos .pfbProBlocks {
+  margin-top: 24px !important;
+}
+#pfbHelpAndDemos .pfbProBlocks .pfbProBlocksHead {
+  padding: 20px 30px;
+  border-bottom: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb), 0.2);
+}
+#pfbHelpAndDemos .pfbProBlocks .pfbProBlocksHead h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--bpl-dashboard-title-color);
+}
+#pfbHelpAndDemos .pfbProBlocks .pfbProBlocksHead p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--bpl-dashboard-content-color);
+}
+#pfbHelpAndDemos .pfbProBlocks .dashboardBlocks {
+  padding: 24px 30px;
+}
+@media (max-width: 1100px) {
+  #pfbHelpAndDemos .pfbProBlocks .dashboardBlocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  #pfbHelpAndDemos .pfbProBlocks .dashboardBlocks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#pfbHelpAndDemos .pfbProBlocks .pfbProBlocksFoot {
+  margin: 0;
+  padding: 0 30px 24px;
+  font-size: 14px;
+}
+#pfbHelpAndDemos .pfbProBlocks .pfbProBlocksFoot a {
+  color: var(--bpl-dashboard-primary-color);
+  text-decoration: underline;
+}
+
+#pfbHelpAndDemos .pfbDemosPro {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid #e2e8f0;
+}
+#pfbHelpAndDemos .pfbDemosPro h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: #0f172a;
+}
+#pfbHelpAndDemos .pfbDemosPro > p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #64748b;
+}
 /*!************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/Welcome/style.scss ***!
   \************************************************************************************************************************************************************************************************************************************************************/

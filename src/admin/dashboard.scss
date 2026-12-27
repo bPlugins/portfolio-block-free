@@ -26,3 +26,70 @@
     object-fit: contain;
   }
 }
+
+// Blocks page: the blocks of Portfolio Block Pro, listed for information under
+// the block manager (Components/ProBlocks.js). The cards reuse .dashboardBlocks
+// and .block from the shared block manager.
+#pfbHelpAndDemos .pfbProBlocks {
+  margin-top: 24px !important;
+
+  .pfbProBlocksHead {
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb), 0.2);
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--bpl-dashboard-title-color);
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--bpl-dashboard-content-color);
+    }
+  }
+
+  .dashboardBlocks {
+    padding: 24px 30px;
+
+    @media (max-width: 1100px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 700px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .pfbProBlocksFoot {
+    margin: 0;
+    padding: 0 30px 24px;
+    font-size: 14px;
+
+    a {
+      color: var(--bpl-dashboard-primary-color);
+      text-decoration: underline;
+    }
+  }
+}
+
+// Demos page: the heading over the demos of Portfolio Block Pro.
+#pfbHelpAndDemos .pfbDemosPro {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid #e2e8f0;
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #0f172a;
+  }
+
+  > p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: #64748b;
+  }
+}

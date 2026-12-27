@@ -38,7 +38,7 @@ class Templates {
 	 * The plugin's options array. It holds one flag, `template_consent`: has an
 	 * administrator connected the Template Library to the template server?
 	 */
-	const OPTIONS_KEY = 'pfb_options';
+	const OPTIONS_KEY = 'portfolio_block_options';
 
 	/**
 	 * The bPlugins hosts online templates and their images are published on.
@@ -169,11 +169,11 @@ class Templates {
 	 */
 	private function guard($nonce_ok) {
 		if (!$nonce_ok) {
-			wp_send_json_error('Invalid Request');
+			wp_send_json_error(__('Invalid Request', 'portfolio-block'));
 		}
 
 		if (!current_user_can('edit_posts')) {
-			wp_send_json_error('Insufficient Permissions');
+			wp_send_json_error(__('Insufficient Permissions', 'portfolio-block'));
 		}
 	}
 
@@ -207,7 +207,7 @@ class Templates {
 		}
 
 		$url = add_query_arg($query, self::REMOTE_ROOT . '/' . ltrim($path, '/'));
-		$key = 'pfb_tpl_' . md5($url);
+		$key = 'portfolio_block_tpl_' . md5($url);
 
 		$cached = get_transient($key);
 
@@ -232,11 +232,95 @@ class Templates {
 			return null;
 		}
 
-		$body = json_decode(wp_remote_retrieve_body($response));
+		// Cleaned before it is stored: the cache holds only known, sanitized fields.
+		$body = self::sanitize_remote_body(json_decode(wp_remote_retrieve_body($response)));
 
 		set_transient($key, $body, self::CACHE_TTL);
 
 		return $this->without_pro($body);
+	}
+
+	/**
+	 * Clean an answer from the template server: keep the fields the library
+	 * uses, each sanitized for what it holds, and drop everything else.
+	 *
+	 * @param mixed $body Decoded response body.
+	 * @return object|null Null when the answer is not in a shape the library knows.
+	 */
+	private static function sanitize_remote_body($body) {
+		if (!is_object($body)) {
+			return null;
+		}
+
+		$clean = new \stdClass();
+
+		if (isset($body->count)) {
+			$clean->count = absint($body->count);
+		}
+
+		if (isset($body->patterns) && is_array($body->patterns)) {
+			$clean->patterns = array_map([self::class, 'sanitize_remote_pattern'], array_values(array_filter($body->patterns, 'is_object')));
+		}
+
+		foreach (['patterns-category', 'pages-category'] as $taxonomy) {
+			if (!isset($body->{$taxonomy}) || !is_array($body->{$taxonomy})) {
+				continue;
+			}
+
+			$clean->{$taxonomy} = [];
+
+			foreach ($body->{$taxonomy} as $category) {
+				if (!is_object($category) || !isset($category->name) || !is_string($category->name)) {
+					continue;
+				}
+
+				$clean->{$taxonomy}[] = (object) [
+					'name'  => sanitize_title($category->name),
+					'label' => sanitize_text_field(isset($category->label) && is_string($category->label) ? $category->label : $category->name),
+					'count' => absint($category->count ?? 0),
+				];
+			}
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * Clean one template from the template server. Only the fields the answer
+	 * has are kept: the count requests ask for the ID and categories alone.
+	 *
+	 * @param object $pattern A template, as the server sent it.
+	 * @return object
+	 */
+	private static function sanitize_remote_pattern($pattern) {
+		$clean = new \stdClass();
+
+		if (isset($pattern->ID)) {
+			$clean->ID = absint($pattern->ID);
+		}
+
+		if (isset($pattern->title)) {
+			$clean->title = is_string($pattern->title) ? sanitize_text_field($pattern->title) : '';
+		}
+
+		// Lists of slugs (category, type) and of words (keywords).
+		foreach (['category' => 'sanitize_title', 'type' => 'sanitize_title', 'keywords' => 'sanitize_text_field'] as $field => $sanitize) {
+			if (isset($pattern->{$field})) {
+				$clean->{$field} = array_values(array_map($sanitize, array_filter((array) $pattern->{$field}, 'is_string')));
+			}
+		}
+
+		foreach (['thumbnail', 'url', 'preview_url'] as $field) {
+			if (isset($pattern->{$field})) {
+				$clean->{$field} = is_string($pattern->{$field}) ? esc_url_raw($pattern->{$field}, ['http', 'https']) : '';
+			}
+		}
+
+		if (isset($pattern->original_content)) {
+			$clean->original_content = self::sanitize_template_content($pattern->original_content);
+		}
+
+		return $clean;
 	}
 
 	/**

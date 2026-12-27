@@ -89,122 +89,6 @@ const BlockFree = ({
 
 /***/ }),
 
-/***/ "../bpl-tools/Admin/Blocks/Free.js":
-/*!*****************************************!*\
-  !*** ../bpl-tools/Admin/Blocks/Free.js ***!
-  \*****************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Admin/Blocks/style.scss");
-/* harmony import */ var _Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../Components/Button/Button */ "../bpl-tools/Components/Button/Button.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
-/* harmony import */ var _BlockFree__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./BlockFree */ "../bpl-tools/Admin/Blocks/BlockFree.js");
-/* harmony import */ var _Toast__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Toast */ "../bpl-tools/Admin/Blocks/Toast.js");
-/* harmony import */ var _useBlockToggles__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./useBlockToggles */ "../bpl-tools/Admin/Blocks/useBlockToggles.js");
-
-/**
-	* Blocks Free Component
-	*
-	* The block manager for WordPress.org (free) builds: search, groups and Activate/Deactivate All, with no
-	* premium state, Pro badge, Pro link or Pro modal. Use `Blocks` (index.js) in Pro builds.
-	*
-	* @props allBlocks (required): block definitions; a block with `children` is a group (Array)
-	* @props disabledBlocks (required): names of currently disabled blocks (Array)
-	* @props onChange (required): called with the updated disabled-block names (Function)
-	* @props status (required): 'loading' | 'success' | 'error' save status (String)
-	* @props pageTitle (optional): 'All Blocks' (String)
-	*/
-
-
-
-
-
-
-
-
-
-const isPublished = b => 'published' === b.status || !b.status;
-const BlocksFree = ({
-  disabledBlocks,
-  onChange,
-  allBlocks = [],
-  status,
-  pageTitle = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All Blocks', "portfolio-block")
-}) => {
-  const publishedBlocks = allBlocks.filter(isPublished);
-  const [searchTerm, setSearchTerm] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
-  const {
-    disableBlockName,
-    isSaving,
-    toast,
-    setNames,
-    toggle
-  } = (0,_useBlockToggles__WEBPACK_IMPORTED_MODULE_7__["default"])(disabledBlocks, status, onChange);
-  const isGroup = b => Array.isArray(b.children);
-
-  // Required blocks are never deactivated.
-  const handleDeactivateAll = () => setNames(publishedBlocks.flatMap(b => isGroup(b) ? b.children.filter(child => !child.required).map(child => child.name) : b.required ? [] : b.name));
-  const term = searchTerm.toLowerCase();
-  const matches = b => b.title?.toLowerCase().includes(term) || isGroup(b) && b.children.some(child => child.title?.toLowerCase().includes(term));
-  const groupedBlocks = publishedBlocks.filter(b => isGroup(b) && matches(b));
-  const individualBlocks = publishedBlocks.filter(b => !isGroup(b) && matches(b));
-  const renderBlock = block => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlockFree__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    key: block.name,
-    block: block,
-    disableBlockName: disableBlockName,
-    handleCheckboxChange: toggle,
-    isSaving: isSaving
-  });
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "bPlDashboardBlocks"
-  }, toast && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Toast__WEBPACK_IMPORTED_MODULE_6__["default"], {
-    message: toast.message,
-    type: toast.type
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "blocksTop"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, pageTitle), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "blocksSearch"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_4__.searchIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
-    type: "text",
-    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Search...', "portfolio-block"),
-    value: searchTerm,
-    onChange: e => setSearchTerm(e.target.value),
-    className: "search-input"
-  }), searchTerm && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    onClick: () => setSearchTerm('')
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_4__.closeIcon)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    className: "bBlocksDashboardBtn actionBtn activeAllBtn",
-    onClick: () => setNames([])
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Activate All', "portfolio-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    className: "bBlocksDashboardBtn actionBtn deActiveAllBtn",
-    onClick: handleDeactivateAll
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Deactivate All', "portfolio-block"))), !groupedBlocks.length && !individualBlocks.length ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
-    className: "noBlocksFound"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No blocks found matching your search...', "portfolio-block")) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "blocksContent"
-  }, groupedBlocks.map(group => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    key: group.title,
-    className: "blocksGroup"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
-    className: "groupTitle"
-  }, group.title), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dashboardBlocks"
-  }, group.children.filter(isPublished).map(renderBlock)))), individualBlocks.length > 0 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dashboardBlocks"
-  }, individualBlocks.map(renderBlock))));
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BlocksFree);
-
-/***/ }),
-
 /***/ "../bpl-tools/Admin/Blocks/Toast.js":
 /*!******************************************!*\
   !*** ../bpl-tools/Admin/Blocks/Toast.js ***!
@@ -335,196 +219,6 @@ const useBlockToggles = (disabledBlocks, status, onChange) => {
   };
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (useBlockToggles);
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/Demos/index.js":
-/*!*****************************************!*\
-  !*** ../bpl-tools/Admin/Demos/index.js ***!
-  \*****************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
-/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/icons */ "../bpl-tools/Admin/utils/icons.js");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/common */ "../bpl-tools/utils/common.js");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Admin/Demos/style.scss");
-
-/**
-	* Demos Component
-	*
-	* @props name (required): plugin name shown in the page heading (String)
-	* @props demoInfo (required): {demos, allInOneLabel?, allInOneLink?} demo data (Object)
-	*
-	* Each card opens its demo on the demo site in a new tab. The dashboard never loads the demo site
-	* itself (no preview frame), so opening this page sends nothing to another server.
-	*/
-
-
-
-
-
-
-
-const CATEGORY_COLORS = ['#3b82f6',
-// blue
-'#10b981',
-// emerald
-'#8b5cf6',
-// violet
-'#f59e0b',
-// amber
-'#ec4899',
-// pink
-'#06b6d4',
-// cyan
-'#f43f5e',
-// rose
-'#14b8a6' // teal
-];
-const Demos = ({
-  name,
-  demoInfo
-}) => {
-  const {
-    demos
-  } = demoInfo;
-  const [activeCategory, setActiveCategory] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('All');
-  const [search, setSearch] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
-  const categories = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => ['All', ...demos.filter(d => d.children?.length > 0 || d.url && d.url !== '#').map(d => d.title)], [demos]);
-  const categoryAccents = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
-    const map = {};
-    const activeCats = categories.filter(cat => cat !== 'All');
-    activeCats.forEach((cat, index) => {
-      map[cat] = CATEGORY_COLORS[index % CATEGORY_COLORS.length];
-    });
-    return map;
-  }, [categories]);
-  const allCards = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
-    const cards = [];
-    demos.forEach(demo => {
-      const accent = categoryAccents[demo.title];
-      const processCard = cardData => ({
-        ...cardData,
-        category: demo.title,
-        categoryIcon: demo.icon,
-        accent,
-        _searchTarget: `${cardData.title.toLowerCase()} ${demo.title.toLowerCase()}`
-      });
-      if (demo.children?.length) {
-        demo.children.forEach(child => cards.push(processCard(child)));
-      } else if (demo.url && demo.url !== '#') {
-        cards.push(processCard(demo));
-      }
-    });
-    return cards;
-  }, [demos, categoryAccents]);
-  const filtered = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
-    const q = search.trim().toLowerCase();
-    return allCards.filter(card => {
-      if (activeCategory !== 'All' && card.category !== activeCategory) return false;
-      if (q && !card._searchTarget.includes(q)) return false;
-      return true;
-    });
-  }, [allCards, activeCategory, search]);
-
-  // One whole sentence per filter combination. The search term is user input,
-  // so it goes in as an element rather than into the parsed string.
-  const countText = (() => {
-    const count = filtered.length;
-    const inCategory = activeCategory !== 'All';
-    const isSearching = !!search.trim();
-    if (inCategory && isSearching) {
-      return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term. */
-      (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__._n)('<strong>%1$d</strong> demo in %2$s matching "<search />"', '<strong>%1$d</strong> demos in %2$s matching "<search />"', count, "portfolio-block"), count, activeCategory);
-    }
-    if (inCategory) {
-      return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: 1: Number of demos, 2: Demo category name. */
-      (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__._n)('<strong>%1$d</strong> demo in %2$s', '<strong>%1$d</strong> demos in %2$s', count, "portfolio-block"), count, activeCategory);
-    }
-    if (isSearching) {
-      return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Number of demos. <search /> is replaced with the search term. */
-      (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__._n)('<strong>%d</strong> demo matching "<search />"', '<strong>%d</strong> demos matching "<search />"', count, "portfolio-block"), count);
-    }
-    return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Number of demos. */
-    (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__._n)('<strong>%d</strong> demo', '<strong>%d</strong> demos', count, "portfolio-block"), count);
-  })();
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "bPlDashboardDemos"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("header", {
-    className: "hero"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "eyebrow"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Live Demos', "portfolio-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h1", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Plugin name. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('See the %s in action', "portfolio-block"), name)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Browse ready-made demos - click any card to open the live demo in a new tab.', "portfolio-block"))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "toolbar"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "search"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_3__.searchIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
-    type: "text",
-    value: search,
-    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Search demos…', "portfolio-block"),
-    onChange: e => setSearch(e.target.value)
-  }), search && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    className: "searchClear",
-    onClick: () => setSearch(''),
-    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Clear search', "portfolio-block")
-  }, "\xD7")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "chips",
-    role: "tablist"
-  }, categories.map(cat => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    key: cat,
-    type: "button",
-    role: "tab",
-    "aria-selected": activeCategory === cat,
-    className: `chip ${activeCategory === cat ? 'isActive' : ''}`,
-    style: cat !== 'All' ? {
-      '--accent': categoryAccents[cat]
-    } : undefined,
-    onClick: () => setActiveCategory(cat)
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "chipDot"
-  }), 'All' === cat ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All', "portfolio-block") : cat)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "count"
-  }, (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.createInterpolateElement)(countText, {
-    strong: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null),
-    search: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, search)
-  })), filtered.length === 0 ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "empty"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_3__.searchIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No demos found', "portfolio-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Try a different search or category.', "portfolio-block"))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "grid"
-  }, filtered.map((card, i) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    key: `${card.title}-${i}`,
-    className: "card",
-    style: card.accent ? {
-      '--accent': card.accent
-    } : undefined,
-    href: card.url,
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, card.categoryIcon && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "cardIcon"
-  }, 'string' === typeof card.categoryIcon ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    dangerouslySetInnerHTML: {
-      __html: (0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.sanitizeSVG)(card.categoryIcon)
-    }
-  }) : card.categoryIcon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "cardCat"
-  }, card.category), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
-    className: "cardTitle"
-  }, card.title), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "cardAction"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Open demo', "portfolio-block"), _utils_icons__WEBPACK_IMPORTED_MODULE_3__.externalIcon)))));
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Demos);
 
 /***/ }),
 
@@ -883,47 +577,6 @@ const HeaderBase = props => {
   }, buttons));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (HeaderBase);
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/Header/Free.js":
-/*!*****************************************!*\
-  !*** ../bpl-tools/Admin/Header/Free.js ***!
-  \*****************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _Base__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Base */ "../bpl-tools/Admin/Header/Base.js");
-/* harmony import */ var _Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../Components/Button/Button */ "../bpl-tools/Components/Button/Button.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/icons */ "../bpl-tools/Admin/utils/icons.js");
-
-
-
-
-
-
-/**
- * Dashboard header for a free plugin: an "Our Plugins" link (with displayOurPlugins) and an
- * "Upgrade Pro" button to the Pricing tab. Same props as ./Base without `buttons`.
- */
-const FreeHeader = props => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Base__WEBPACK_IMPORTED_MODULE_2__["default"], {
-  ...props,
-  buttons: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, props.displayOurPlugins && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    className: "linkButton",
-    href: "#our-plugins"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Our Plugins', "portfolio-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    className: "upgrade",
-    href: "#pricing"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_4__.upgradeProIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upgrade Pro', "portfolio-block")))
-});
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FreeHeader);
 
 /***/ }),
 
@@ -3234,69 +2887,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "../bpl-tools/Admin/Welcome/Free.js":
-/*!******************************************!*\
-  !*** ../bpl-tools/Admin/Welcome/Free.js ***!
-  \******************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Admin/Welcome/style.scss");
-/* harmony import */ var _Overview_Free__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Overview/Free */ "../bpl-tools/Admin/Welcome/Overview/Free.js");
-/* harmony import */ var _GettingStarted__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./GettingStarted */ "../bpl-tools/Admin/Welcome/GettingStarted/index.js");
-/* harmony import */ var _Changelog__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Changelog */ "../bpl-tools/Admin/Welcome/Changelog/index.js");
-/* harmony import */ var _Info__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Info */ "../bpl-tools/Admin/Welcome/Info/index.js");
-
-
-
-
-
-
-
-/**
- * Welcome page for a free plugin, with the same props as ./index except the plan flag: the Free Plan
- * overview, getting started, the changelog and the help cards. It has no Pro ad panel and no Pro
- * plan code, so a free plugin's bundle ships neither (WordPress.org guideline 5). See "Free
- * dashboard variants" in the bpl-tools developer guide.
- *
- *	<FreeWelcome {...props} {...welcomeInfo(adminUrl)} />
- */
-const FreeWelcome = props => {
-  const {
-    gettingStarted,
-    pages,
-    changelogsLimit,
-    changelogsReadMoreLabel
-  } = props;
-  const hasTabs = gettingStarted?.tabs?.length > 0;
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "bPlDashboardWelcome"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: `heroRow ${hasTabs ? '' : 'singleCol'}`
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Overview_Free__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    ...props
-  }), hasTabs && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_GettingStarted__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    ...gettingStarted,
-    pages: pages
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "contentRow"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Changelog__WEBPACK_IMPORTED_MODULE_4__["default"], {
-    ...props,
-    limit: changelogsLimit,
-    loadMoreLabel: changelogsReadMoreLabel
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Info__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    ...props
-  })));
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FreeWelcome);
-
-/***/ }),
-
 /***/ "../bpl-tools/Admin/Welcome/GettingStarted/index.js":
 /*!**********************************************************!*\
   !*** ../bpl-tools/Admin/Welcome/GettingStarted/index.js ***!
@@ -3668,46 +3258,6 @@ const OverviewBase = props => {
     currentUser: select('core')?.getCurrentUser?.()
   };
 })(OverviewBase));
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/Welcome/Overview/Free.js":
-/*!***************************************************!*\
-  !*** ../bpl-tools/Admin/Welcome/Overview/Free.js ***!
-  \***************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _Base__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Base */ "../bpl-tools/Admin/Welcome/Overview/Base.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/Admin/utils/icons.js");
-
-
-
-
-
-/**
- * Overview for a free plugin: the Free Plan badge and a link to the dashboard's Pricing tab.
- * Takes the same props as ./Base, without a plan. A free plugin imports this file (or
- * Welcome/Free), so its bundle holds no Pro plan code.
- */
-const FreeOverview = props => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Base__WEBPACK_IMPORTED_MODULE_2__["default"], {
-  ...props,
-  planBadge: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "planBadge isFree"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Free Plan', "portfolio-block")),
-  upgradeLink: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    className: "ghostBtn",
-    href: "#pricing"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_3__.crownIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upgrade to Pro', "portfolio-block"), _utils_icons__WEBPACK_IMPORTED_MODULE_3__.arrowRightIcon)
-});
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FreeOverview);
 
 /***/ }),
 
@@ -17249,9 +16799,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-RDDDY3DX.mjs");
-/* harmony import */ var _bpl_tools_Admin_Welcome_Free__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Welcome/Free */ "../bpl-tools/Admin/Welcome/Free.js");
-/* harmony import */ var _bpl_tools_Admin_Blocks_Free__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Blocks/Free */ "../bpl-tools/Admin/Blocks/Free.js");
-/* harmony import */ var _bpl_tools_Admin_Demos__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Demos */ "../bpl-tools/Admin/Demos/index.js");
+/* harmony import */ var _Welcome__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Welcome */ "./src/admin/Components/Welcome.js");
+/* harmony import */ var _BlocksPage__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./BlocksPage */ "./src/admin/Components/BlocksPage.js");
+/* harmony import */ var _Demos__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Demos */ "./src/admin/Components/Demos.js");
 /* harmony import */ var _bpl_tools_Admin_Pricing_Base__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Pricing/Base */ "../bpl-tools/Admin/Pricing/Base.js");
 /* harmony import */ var _bpl_tools_Admin_FeatureCompare_Base__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/FeatureCompare/Base */ "../bpl-tools/Admin/FeatureCompare/Base.js");
 /* harmony import */ var _bpl_tools_Admin_OurPlugins__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/OurPlugins */ "../bpl-tools/Admin/OurPlugins/index.js");
@@ -17264,8 +16814,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-// The free variants (bpl-tools 2.1.0 and 3.1.0): no plan flag, Pro ad panel,
-// Pro badge or Pro modal in this bundle (WordPress.org guideline 5).
+// No plan flag, Pro ad panel, Pro badge or Pro modal in this bundle
+// (WordPress.org guideline 5).
 
 
 
@@ -17299,19 +16849,19 @@ const App = props => {
     })
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Route, {
     index: true,
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Welcome_Free__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Welcome__WEBPACK_IMPORTED_MODULE_2__["default"], {
       ...props,
       ...(0,_utils_data__WEBPACK_IMPORTED_MODULE_11__.welcomeInfo)(adminUrl)
     })
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Route, {
     path: "welcome",
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Welcome_Free__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Welcome__WEBPACK_IMPORTED_MODULE_2__["default"], {
       ...props,
       ...(0,_utils_data__WEBPACK_IMPORTED_MODULE_11__.welcomeInfo)(adminUrl)
     })
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Route, {
     path: "blocks",
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Blocks_Free__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlocksPage__WEBPACK_IMPORTED_MODULE_3__["default"], {
       disabledBlocks: data,
       onChange: saveToBackend,
       allBlocks: _utils_blocks__WEBPACK_IMPORTED_MODULE_12__["default"],
@@ -17319,7 +16869,7 @@ const App = props => {
     })
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Route, {
     path: "demos",
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Demos__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Demos__WEBPACK_IMPORTED_MODULE_4__["default"], {
       demoInfo: _utils_data__WEBPACK_IMPORTED_MODULE_11__.demoInfo,
       ...props
     })
@@ -17360,6 +16910,326 @@ const App = props => {
   }))));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (App);
+
+/***/ }),
+
+/***/ "./src/admin/Components/BlockList.js":
+/*!*******************************************!*\
+  !*** ./src/admin/Components/BlockList.js ***!
+  \*******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _bpl_tools_Admin_Blocks_style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Blocks/style.scss */ "../bpl-tools/Admin/Blocks/style.scss");
+/* harmony import */ var _bpl_tools_Admin_Blocks_BlockFree__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Blocks/BlockFree */ "../bpl-tools/Admin/Blocks/BlockFree.js");
+/* harmony import */ var _bpl_tools_Admin_Blocks_Toast__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Blocks/Toast */ "../bpl-tools/Admin/Blocks/Toast.js");
+/* harmony import */ var _bpl_tools_Admin_Blocks_useBlockToggles__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Blocks/useBlockToggles */ "../bpl-tools/Admin/Blocks/useBlockToggles.js");
+/* harmony import */ var _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../bpl-tools/utils/icons */ "../bpl-tools/utils/icons.js");
+
+
+
+
+
+
+
+
+
+/**
+ * This plugin's own blocks, with search.
+ *
+ * The layout of bpl-tools/Admin/Blocks/Free without "Activate All" and
+ * "Deactivate All": the only block is required, so they changed nothing.
+ *
+ * A site may still have the block saved as switched off (pfb_disabled_blocks).
+ * Its switch then works, so it can be turned on again; once it is on, it is
+ * required as usual.
+ */
+const BlockList = ({
+  allBlocks = [],
+  disabledBlocks = [],
+  onChange,
+  status
+}) => {
+  const [searchTerm, setSearchTerm] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("");
+  const {
+    disableBlockName,
+    isSaving,
+    toast,
+    toggle
+  } = (0,_bpl_tools_Admin_Blocks_useBlockToggles__WEBPACK_IMPORTED_MODULE_5__["default"])(disabledBlocks, status, onChange);
+  const term = searchTerm.toLowerCase();
+  const blocks = allBlocks.filter(block => block.title.toLowerCase().includes(term));
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bPlDashboardBlocks"
+  }, toast && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Blocks_Toast__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    message: toast.message,
+    type: toast.type
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "blocksTop"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("All Blocks", "portfolio-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "blocksSearch"
+  }, _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_6__.searchIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
+    type: "text",
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Search...", "portfolio-block"),
+    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Search blocks", "portfolio-block"),
+    value: searchTerm,
+    onChange: e => setSearchTerm(e.target.value),
+    className: "search-input"
+  }), searchTerm && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    onClick: () => setSearchTerm("")
+  }, _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_6__.closeIcon))), blocks.length ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "blocksContent"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "dashboardBlocks"
+  }, blocks.map(block => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Blocks_BlockFree__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    key: block.name,
+    block: {
+      ...block,
+      required: block.required && !disableBlockName.includes(block.name)
+    },
+    disableBlockName: disableBlockName,
+    handleCheckboxChange: toggle,
+    isSaving: isSaving
+  })))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "noBlocksFound"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("No blocks found matching your search...", "portfolio-block")));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BlockList);
+
+/***/ }),
+
+/***/ "./src/admin/Components/BlocksPage.js":
+/*!********************************************!*\
+  !*** ./src/admin/Components/BlocksPage.js ***!
+  \********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _BlockList__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BlockList */ "./src/admin/Components/BlockList.js");
+/* harmony import */ var _ProBlocks__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ProBlocks */ "./src/admin/Components/ProBlocks.js");
+
+
+
+
+/**
+ * The dashboard's Blocks page: this plugin's own block first, then, as a
+ * separate section, the blocks of Portfolio Block Pro for information.
+ */
+const BlocksPage = props => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlockList__WEBPACK_IMPORTED_MODULE_1__["default"], {
+  ...props
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ProBlocks__WEBPACK_IMPORTED_MODULE_2__["default"], null));
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BlocksPage);
+
+/***/ }),
+
+/***/ "./src/admin/Components/Demos.js":
+/*!***************************************!*\
+  !*** ./src/admin/Components/Demos.js ***!
+  \***************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/utils/icons */ "../bpl-tools/Admin/utils/icons.js");
+/* harmony import */ var _bpl_tools_utils_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../bpl-tools/utils/common */ "../bpl-tools/utils/common.js");
+/* harmony import */ var _bpl_tools_Admin_Demos_style_scss__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Demos/style.scss */ "../bpl-tools/Admin/Demos/style.scss");
+
+/**
+ * Demos page: the plugin's live demos with search and category filters.
+ *
+ * The plugin's own copy of bpl-tools/Admin/Demos, without the premium-plan prop
+ * (it never changed anything here, and the free plugin has no premium state).
+ * Styles come from the shared component.
+ *
+ * Demos marked `pro: true` in demoInfo show the separate Portfolio Block Pro plugin.
+ * They are listed after this plugin's own demos, under a heading that says so
+ * in plain words, and each name ends with "(Pro)" (no lock or badge), so no Pro demo
+ * reads as part of this plugin (WordPress.org guidelines 5 and 9).
+ */
+
+
+
+
+
+
+const CATEGORY_COLORS = ['#3b82f6',
+// blue
+'#10b981',
+// emerald
+'#8b5cf6',
+// violet
+'#f59e0b',
+// amber
+'#ec4899',
+// pink
+'#06b6d4',
+// cyan
+'#f43f5e',
+// rose
+'#14b8a6' // teal
+];
+const Demos = ({
+  name,
+  demoInfo
+}) => {
+  const {
+    demos
+  } = demoInfo;
+  const [activeCategory, setActiveCategory] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('All');
+  const [search, setSearch] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const categories = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => ['All', ...demos.filter(d => d.children?.length > 0 || d.url && d.url !== '#').map(d => d.title)], [demos]);
+  const categoryAccents = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const map = {};
+    const activeCats = categories.filter(cat => cat !== 'All');
+    activeCats.forEach((cat, index) => {
+      map[cat] = CATEGORY_COLORS[index % CATEGORY_COLORS.length];
+    });
+    return map;
+  }, [categories]);
+  const allCards = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const cards = [];
+    demos.forEach(demo => {
+      const accent = categoryAccents[demo.title];
+      const processCard = cardData => ({
+        ...cardData,
+        category: demo.title,
+        categoryIcon: demo.icon,
+        accent,
+        pro: !!(cardData.pro || demo.pro),
+        _searchTarget: `${cardData.title.toLowerCase()} ${demo.title.toLowerCase()}`
+      });
+      if (demo.children?.length) {
+        demo.children.forEach(child => cards.push(processCard(child)));
+      } else if (demo.url && demo.url !== '#') {
+        cards.push(processCard(demo));
+      }
+    });
+    return cards;
+  }, [demos, categoryAccents]);
+  const filtered = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const q = search.trim().toLowerCase();
+    return allCards.filter(card => {
+      if (activeCategory !== 'All' && card.category !== activeCategory) return false;
+      if (q && !card._searchTarget.includes(q)) return false;
+      return true;
+    });
+  }, [allCards, activeCategory, search]);
+
+  // One whole sentence per filter combination. The search term is user input,
+  // so it goes in as an element rather than into the parsed string.
+  const countText = (() => {
+    const count = filtered.length;
+    const inCategory = activeCategory !== 'All';
+    const isSearching = !!search.trim();
+    if (inCategory && isSearching) {
+      return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term. */
+      (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__._n)('<strong>%1$d</strong> demo in %2$s matching "<search />"', '<strong>%1$d</strong> demos in %2$s matching "<search />"', count, 'portfolio-block'), count, activeCategory);
+    }
+    if (inCategory) {
+      return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: 1: Number of demos, 2: Demo category name. */
+      (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__._n)('<strong>%1$d</strong> demo in %2$s', '<strong>%1$d</strong> demos in %2$s', count, 'portfolio-block'), count, activeCategory);
+    }
+    if (isSearching) {
+      return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Number of demos. <search /> is replaced with the search term. */
+      (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__._n)('<strong>%d</strong> demo matching "<search />"', '<strong>%d</strong> demos matching "<search />"', count, 'portfolio-block'), count);
+    }
+    return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Number of demos. */
+    (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__._n)('<strong>%d</strong> demo', '<strong>%d</strong> demos', count, 'portfolio-block'), count);
+  })();
+  const freeCards = filtered.filter(card => !card.pro);
+  const proCards = filtered.filter(card => card.pro);
+  const renderGrid = cards => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "grid"
+  }, cards.map((card, i) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    key: `${card.title}-${i}`,
+    className: "card",
+    style: card.accent ? {
+      '--accent': card.accent
+    } : undefined,
+    href: card.url,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, card.categoryIcon && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cardIcon"
+  }, 'string' === typeof card.categoryIcon ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    dangerouslySetInnerHTML: {
+      __html: (0,_bpl_tools_utils_common__WEBPACK_IMPORTED_MODULE_4__.sanitizeSVG)(card.categoryIcon)
+    }
+  }) : card.categoryIcon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "cardCat"
+  }, card.category), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "cardTitle"
+  }, card.pro ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Name of a demo of the separate Portfolio Block Pro plugin. */
+  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s (Pro)', 'portfolio-block'), card.title) : card.title), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "cardAction"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Open demo', 'portfolio-block'), _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_3__.externalIcon))));
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bPlDashboardDemos"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("header", {
+    className: "hero"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "eyebrow"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Live Demos', 'portfolio-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h1", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Plugin name. */
+  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('See the %s in action', 'portfolio-block'), name)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Browse ready-made demos - click any card to open the live demo in a new tab.', 'portfolio-block'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "toolbar"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "search"
+  }, _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_3__.searchIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
+    type: "text",
+    value: search,
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Search demos…', 'portfolio-block'),
+    onChange: e => setSearch(e.target.value)
+  }), search && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "searchClear",
+    onClick: () => setSearch(''),
+    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Clear search', 'portfolio-block')
+  }, "\xD7")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chips",
+    role: "tablist"
+  }, categories.map(cat => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    key: cat,
+    type: "button",
+    role: "tab",
+    "aria-selected": activeCategory === cat,
+    className: `chip ${activeCategory === cat ? 'isActive' : ''}`,
+    style: cat !== 'All' ? {
+      '--accent': categoryAccents[cat]
+    } : undefined,
+    onClick: () => setActiveCategory(cat)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "chipDot"
+  }), 'All' === cat ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All', 'portfolio-block') : cat)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "count"
+  }, (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.createInterpolateElement)(countText, {
+    strong: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null),
+    search: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, search)
+  })), filtered.length === 0 ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "empty"
+  }, _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_3__.searchIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No demos found', 'portfolio-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Try a different search or category.', 'portfolio-block'))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, freeCards.length > 0 && renderGrid(freeCards), proCards.length > 0 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("section", {
+    className: "pfbDemosPro"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Demos of Portfolio Block Pro', 'portfolio-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('These demos show themes and blocks of Portfolio Block Pro, a separate plugin. They are not included in this plugin.', 'portfolio-block')), renderGrid(proCards))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Demos);
 
 /***/ }),
 
@@ -17453,6 +17323,49 @@ const GoogleFontsSetting = ({
 
 /***/ }),
 
+/***/ "./src/admin/Components/Header.js":
+/*!****************************************!*\
+  !*** ./src/admin/Components/Header.js ***!
+  \****************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _bpl_tools_Admin_Header_Base__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Header/Base */ "../bpl-tools/Admin/Header/Base.js");
+/* harmony import */ var _bpl_tools_Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../bpl-tools/Components/Button/Button */ "../bpl-tools/Components/Button/Button.js");
+/* harmony import */ var _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/utils/icons */ "../bpl-tools/Admin/utils/icons.js");
+
+
+
+
+
+
+/**
+ * Dashboard header: the shared one, with the buttons of bpl-tools/Admin/Header/Free.
+ *
+ * Free puts a padlock on "Upgrade Pro", which would read as a locked feature
+ * of this plugin; here it is a plain arrow.
+ */
+const Header = props => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Header_Base__WEBPACK_IMPORTED_MODULE_2__["default"], {
+  ...props,
+  buttons: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, props.displayOurPlugins && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    className: "linkButton",
+    href: "#our-plugins"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Our Plugins", "portfolio-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    className: "upgrade",
+    href: "#pricing"
+  }, _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_4__.arrowRightIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Upgrade Pro", "portfolio-block")))
+});
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Header);
+
+/***/ }),
+
 /***/ "./src/admin/Components/Layout.js":
 /*!****************************************!*\
   !*** ./src/admin/Components/Layout.js ***!
@@ -17468,12 +17381,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-RDDDY3DX.mjs");
-/* harmony import */ var _bpl_tools_Admin_Header_Free__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Header/Free */ "../bpl-tools/Admin/Header/Free.js");
+/* harmony import */ var _Header__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Header */ "./src/admin/Components/Header.js");
 
 
 
-
-// The free header (bpl-tools 2.1.0): "Our Plugins" and "Upgrade Pro", no plan flag.
 
 const navigation = [{
   name: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Welcome", "portfolio-block"),
@@ -17498,7 +17409,7 @@ const Layout = props => {
   const location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_2__.useLocation)();
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "bPlDashboard"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Header_Free__WEBPACK_IMPORTED_MODULE_3__["default"], {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Header__WEBPACK_IMPORTED_MODULE_3__["default"], {
     ...props
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("nav", {
     className: "bPlDashboardNav"
@@ -17511,6 +17422,156 @@ const Layout = props => {
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_2__.Outlet, null)));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Layout);
+
+/***/ }),
+
+/***/ "./src/admin/Components/ProBlocks.js":
+/*!*******************************************!*\
+  !*** ./src/admin/Components/ProBlocks.js ***!
+  \*******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-RDDDY3DX.mjs");
+/* harmony import */ var _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../bpl-tools/utils/icons */ "../bpl-tools/utils/icons.js");
+/* harmony import */ var _utils_blocks__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/blocks */ "./src/admin/utils/blocks.js");
+
+
+
+
+
+
+/**
+ * The blocks of Portfolio Block Pro, listed for information.
+ *
+ * Portfolio Block Pro is a separate plugin; none of these blocks is in this
+ * one. So the list has no on/off switch, no lock and no badge, nothing that
+ * would read as a locked feature of this plugin (WordPress.org guideline 5):
+ * each block shows its icon, its name with "(Pro)" after it, as on the Demos
+ * page, and a link to its live demo, and the section ends with one link to the
+ * Pricing page.
+ *
+ * The cards reuse the dashboard's own block card classes (.dashboardBlocks,
+ * .block), so the section looks like the list above it.
+ */
+const ProBlocks = () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("section", {
+  className: "bPlDashboardBlocks pfbProBlocks",
+  "aria-labelledby": "pfbProBlocksTitle"
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  className: "pfbProBlocksHead"
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+  id: "pfbProBlocksTitle"
+}, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Blocks in Portfolio Block Pro", "portfolio-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Portfolio Block Pro is a separate plugin. These blocks come with it and are not part of this plugin.", "portfolio-block"))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  className: "dashboardBlocks"
+}, _utils_blocks__WEBPACK_IMPORTED_MODULE_4__.proBlocks.map(({
+  name,
+  title,
+  icon,
+  demo
+}) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  key: name,
+  className: "block"
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  className: "icon"
+}, icon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  className: "name"
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+  className: "blockTitle"
+}, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Name of a demo of the separate Portfolio Block Pro plugin. */
+(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("%s (Pro)", "portfolio-block"), title))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+  className: "actionBtn",
+  href: demo,
+  target: "_blank",
+  rel: "noopener noreferrer",
+  "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Name of a block of Portfolio Block Pro. */
+  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("%s: live demo (opens in a new tab)", "portfolio-block"), title)
+}, _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_3__.demoIcon)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+  className: "pfbProBlocksFoot"
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_2__.Link, {
+  to: "/pricing"
+}, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("See Pricing", "portfolio-block"))));
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ProBlocks);
+
+/***/ }),
+
+/***/ "./src/admin/Components/Welcome.js":
+/*!*****************************************!*\
+  !*** ./src/admin/Components/Welcome.js ***!
+  \*****************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _bpl_tools_Admin_Welcome_style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Welcome/style.scss */ "../bpl-tools/Admin/Welcome/style.scss");
+/* harmony import */ var _bpl_tools_Admin_Welcome_Overview_Base__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Welcome/Overview/Base */ "../bpl-tools/Admin/Welcome/Overview/Base.js");
+/* harmony import */ var _bpl_tools_Admin_Welcome_GettingStarted__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Welcome/GettingStarted */ "../bpl-tools/Admin/Welcome/GettingStarted/index.js");
+/* harmony import */ var _bpl_tools_Admin_Welcome_Changelog__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Welcome/Changelog */ "../bpl-tools/Admin/Welcome/Changelog/index.js");
+/* harmony import */ var _bpl_tools_Admin_Welcome_Info__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Welcome/Info */ "../bpl-tools/Admin/Welcome/Info/index.js");
+/* harmony import */ var _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/utils/icons */ "../bpl-tools/Admin/utils/icons.js");
+
+
+
+
+
+
+
+
+
+/**
+ * The dashboard's Welcome page: the shared bpl-tools parts in the layout of
+ * bpl-tools/Admin/Welcome/Free.
+ *
+ * Composed here only for the "Upgrade to Pro" link: Free puts a crown on it,
+ * this plugin uses a plain arrow.
+ */
+const Welcome = props => {
+  const {
+    gettingStarted,
+    pages,
+    changelogsLimit,
+    changelogsReadMoreLabel
+  } = props;
+  const hasTabs = gettingStarted?.tabs?.length > 0;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bPlDashboardWelcome"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: `heroRow ${hasTabs ? "" : "singleCol"}`
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Welcome_Overview_Base__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    ...props,
+    planBadge: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+      className: "planBadge isFree"
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Free Plan", "portfolio-block")),
+    upgradeLink: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+      className: "ghostBtn",
+      href: "#pricing"
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Upgrade to Pro", "portfolio-block"), _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_7__.arrowRightIcon)
+  }), hasTabs && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Welcome_GettingStarted__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    ...gettingStarted,
+    pages: pages
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "contentRow"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Welcome_Changelog__WEBPACK_IMPORTED_MODULE_5__["default"], {
+    ...props,
+    limit: changelogsLimit,
+    loadMoreLabel: changelogsReadMoreLabel
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Welcome_Info__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    ...props
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Welcome);
 
 /***/ }),
 
@@ -17534,7 +17595,8 @@ __webpack_require__.r(__webpack_exports__);
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   proBlocks: () => (/* binding */ proBlocks)
 /* harmony export */ });
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
@@ -17556,6 +17618,113 @@ const docsURL = `${siteURL}/docs`;
   required: true,
   status: "published"
 }]);
+
+/**
+ * The blocks of the separate Portfolio Block Pro plugin. This plugin does not
+ * contain or register them; the Blocks page lists them as information only,
+ * with a demo link and no switch, lock or badge (Components/ProBlocks.js).
+ */
+const proBlocks = [{
+  name: "dynamic-portfolio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Dynamic Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.dynamicPortfolio,
+  demo: "https://bblockswp.com/demo/dynamic-portfolio-block/"
+}, {
+  name: "case-study",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Case Study", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.caseStudy,
+  demo: "https://bblockswp.com/demo/case-study-portfolio-block/"
+}, {
+  name: "developer-portfolio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Developer Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.developerPortfolio,
+  demo: "https://bblockswp.com/demo/developer-portfolio/"
+}, {
+  name: "fashion-portfolio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Fashion Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.fashionPortfolio,
+  demo: "https://bblockswp.com/demo/fashion-portfolio/"
+}, {
+  name: "marketing-portfolio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Marketing Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.marketingPortfolio,
+  demo: "https://bblockswp.com/demo/marketing-portfolio/"
+}, {
+  name: "photography-portfolio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Photography Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.photographyPortfolio,
+  demo: "https://bblockswp.com/demo/photography-portfolio/"
+}, {
+  name: "resume-builder",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Resume Builder", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.resumeBuilder,
+  demo: "https://bblockswp.com/demo/resume-builder/"
+}, {
+  name: "before-after",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Before After", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.beforeAfter,
+  demo: "https://bblockswp.com/demo/before-after-portfolio-block/"
+}, {
+  name: "video-showreel",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Video Showreel", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.videoShowreel,
+  demo: "https://bblockswp.com/demo/video-showreel-portfolio-block/"
+}, {
+  name: "carousel-3d",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("3D Carousel Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.carousel3d,
+  demo: "https://bblockswp.com/demo/3d-carousel-portfolio-block/"
+}, {
+  name: "video-portfolio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Video Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.videoPortfolio,
+  demo: "https://bblockswp.com/demo/video-portfolio-block/"
+}, {
+  name: "client-proofing",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Client Proofing", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.clientProofing,
+  demo: "https://bblockswp.com/demo/client-proofing-portfolio-block/"
+}, {
+  name: "interactive-portfolio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Interactive Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.interactivePortfolio,
+  demo: "https://bblockswp.com/demo/interactive-portfolio/"
+}, {
+  name: "horizontal-portfolio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Horizontal Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.horizontalPortfolio,
+  demo: "https://bblockswp.com/demo/horizontal-portfolio/"
+}, {
+  name: "slide-portfolio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Slide Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.slidePortfolio,
+  demo: "https://bblockswp.com/demo/slide-portfolio/"
+}, {
+  name: "pinterest-portfolio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Pinterest Portfolio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.pinterestPortfolio,
+  demo: "https://bblockswp.com/demo/pinterest-portfolio/"
+}, {
+  name: "portfolio-studio",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Portfolio Studio", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.portfolioStudio,
+  demo: "https://bblockswp.com/demo/portfolio-studio/"
+}, {
+  name: "case-file",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Case File", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.caseFile,
+  demo: "https://bblockswp.com/demo/case-file-split-portfolio-template/"
+}, {
+  name: "lead-form",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Lead Form", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.leadForm,
+  demo: "https://bblockswp.com/demo/lead-form-portfolio-block/"
+}, {
+  name: "project-showcase",
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Project Showcase", "portfolio-block"),
+  icon: _icons__WEBPACK_IMPORTED_MODULE_1__.projectShowcase,
+  demo: "https://bblockswp.com/demo/portfolio-block-project-showcase/"
+}];
 
 /***/ }),
 
@@ -17959,6 +18128,12 @@ const welcomeInfo = adminUrl => ({
     list: ["<strong>New:</strong> Initial release"]
   }]
 });
+
+/**
+ * Demos page. The ones marked `pro: true` show themes and blocks of the
+ * separate Portfolio Block Pro plugin; the page lists them under their own
+ * heading with "(Pro)" after the name (Components/Demos.js).
+ */
 const demoInfo = {
   allInOneLabel: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("See All Demos", "portfolio-block"),
   allInOneLink: "https://bblockswp.com/demo/portfolio-block-all-demos/",
@@ -17967,121 +18142,130 @@ const demoInfo = {
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Portfolio block", "portfolio-block"),
     children: [{
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Default", "portfolio-block"),
-      type: "iframe",
       url: "https://bblockswp.com/demo/portfolio-block-default-template/"
     }, {
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Masonry Grid", "portfolio-block"),
-      type: "iframe",
       url: "https://bblockswp.com/demo/portfolio-block-template-1/"
     }, {
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Card Hover", "portfolio-block"),
-      type: "iframe",
       url: "https://bblockswp.com/demo/portfolio-block-template-2/"
     }, {
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Split Screen (Pro)", "portfolio-block"),
-      type: "iframe",
-      url: "https://bblockswp.com/demo/portfolio-block-template-3/"
+      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Split Screen", "portfolio-block"),
+      url: "https://bblockswp.com/demo/portfolio-block-template-3/",
+      pro: true
     }, {
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Slider (Pro)", "portfolio-block"),
-      type: "iframe",
-      url: "https://bblockswp.com/demo/portfolio-block-template-4/"
+      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Slider", "portfolio-block"),
+      url: "https://bblockswp.com/demo/portfolio-block-template-4/",
+      pro: true
     }, {
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Minimal List (Pro)", "portfolio-block"),
-      type: "iframe",
-      url: "https://bblockswp.com/demo/portfolio-block-template-5/"
+      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Minimal List", "portfolio-block"),
+      url: "https://bblockswp.com/demo/portfolio-block-template-5/",
+      pro: true
     }, {
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Stacked Cards (Pro)", "portfolio-block"),
-      type: "iframe",
-      url: "https://bblockswp.com/demo/portfolio-block-template-6/"
+      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Stacked Cards", "portfolio-block"),
+      url: "https://bblockswp.com/demo/portfolio-block-template-6/",
+      pro: true
     }]
   }, {
     icon: _icons__WEBPACK_IMPORTED_MODULE_2__.developerPortfolio,
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Developer Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/developer-portfolio/"
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Developer Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/developer-portfolio/",
+    pro: true
   }, {
     icon: _icons__WEBPACK_IMPORTED_MODULE_2__.fashionPortfolio,
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Fashion Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/fashion-portfolio/"
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Fashion Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/fashion-portfolio/",
+    pro: true
   }, {
     icon: _icons__WEBPACK_IMPORTED_MODULE_2__.marketingPortfolio,
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Marketing Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/marketing-portfolio/"
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Marketing Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/marketing-portfolio/",
+    pro: true
   }, {
     icon: _icons__WEBPACK_IMPORTED_MODULE_2__.photographyPortfolio,
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Photography Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/photography-portfolio/"
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Photography Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/photography-portfolio/",
+    pro: true
   }, {
     icon: _icons__WEBPACK_IMPORTED_MODULE_2__.resumeBuilder,
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Resume Builder (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/resume-builder/"
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Resume Builder", "portfolio-block"),
+    url: "https://bblockswp.com/demo/resume-builder/",
+    pro: true
   }, {
-    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.developerPortfolio,
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Dynamic Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/dynamic-portfolio-block/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.dynamicPortfolio,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Dynamic Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/dynamic-portfolio-block/",
+    pro: true
   }, {
-    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.marketingPortfolio,
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Case Study (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/case-study-portfolio-block/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.caseStudy,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Case Study", "portfolio-block"),
+    url: "https://bblockswp.com/demo/case-study-portfolio-block/",
+    pro: true
   }, {
-    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.fashionPortfolio,
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("3D Carousel Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/3d-carousel-portfolio-block/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.carousel3d,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("3D Carousel Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/3d-carousel-portfolio-block/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Before After (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/before-after-portfolio-block/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.beforeAfter,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Before After", "portfolio-block"),
+    url: "https://bblockswp.com/demo/before-after-portfolio-block/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Interactive Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/interactive-portfolio/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.interactivePortfolio,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Interactive Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/interactive-portfolio/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Horizontal Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/horizontal-portfolio/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.horizontalPortfolio,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Horizontal Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/horizontal-portfolio/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Pinterest Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/pinterest-portfolio/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.pinterestPortfolio,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Pinterest Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/pinterest-portfolio/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Slide Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/slide-portfolio/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.slidePortfolio,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Slide Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/slide-portfolio/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Case File (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/case-file-split-portfolio-template/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.caseFile,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Case File", "portfolio-block"),
+    url: "https://bblockswp.com/demo/case-file-split-portfolio-template/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Client Proofing (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/client-proofing-portfolio-block/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.clientProofing,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Client Proofing", "portfolio-block"),
+    url: "https://bblockswp.com/demo/client-proofing-portfolio-block/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Portfolio Studio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/portfolio-studio/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.portfolioStudio,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Portfolio Studio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/portfolio-studio/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Video Showreel (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/video-showreel-portfolio-block/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.videoShowreel,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Video Showreel", "portfolio-block"),
+    url: "https://bblockswp.com/demo/video-showreel-portfolio-block/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Video Portfolio (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/video-portfolio-block/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.videoPortfolio,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Video Portfolio", "portfolio-block"),
+    url: "https://bblockswp.com/demo/video-portfolio-block/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Lead Form (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/lead-form-portfolio-block/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.leadForm,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Lead Form", "portfolio-block"),
+    url: "https://bblockswp.com/demo/lead-form-portfolio-block/",
+    pro: true
   }, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Project Showcase (Pro)", "portfolio-block"),
-    type: "iframe",
-    url: "https://bblockswp.com/demo/portfolio-block-project-showcase/"
+    icon: _icons__WEBPACK_IMPORTED_MODULE_2__.projectShowcase,
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Project Showcase", "portfolio-block"),
+    url: "https://bblockswp.com/demo/portfolio-block-project-showcase/",
+    pro: true
   }]
 };
 const pricingInfo = {

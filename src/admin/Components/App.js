@@ -5,11 +5,11 @@ import {
   Navigate,
 } from "react-router-dom";
 
-// The free variants (bpl-tools 2.1.0 and 3.1.0): no plan flag, Pro ad panel,
-// Pro badge or Pro modal in this bundle (WordPress.org guideline 5).
-import Welcome from "../../../../bpl-tools/Admin/Welcome/Free";
-import BlocksFree from "../../../../bpl-tools/Admin/Blocks/Free";
-import Demos from "../../../../bpl-tools/Admin/Demos";
+// No plan flag, Pro ad panel, Pro badge or Pro modal in this bundle
+// (WordPress.org guideline 5).
+import Welcome from "./Welcome";
+import BlocksPage from "./BlocksPage";
+import Demos from "./Demos";
 // PricingBase and FeatureCompareBase take the plan data from the plugin
 // (productInfo), so the dashboard makes no request to api.bplugins.com. Our
 // Plugins uses the list bundled in bpl-tools, so it makes no request either.
@@ -45,7 +45,7 @@ const App = (props) => {
           <Route
             path="blocks"
             element={
-              <BlocksFree
+              <BlocksPage
                 disabledBlocks={data}
                 onChange={saveToBackend}
                 allBlocks={blocks}

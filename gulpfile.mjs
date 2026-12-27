@@ -14,6 +14,7 @@ export const bundle = () => gulp.src([
 	// src/ and the build configuration ship with the plugin (WordPress.org
 	// guideline 4): the human-readable source of everything in build/, and
 	// what is needed to build it again (see "Source Code" in readme.txt).
+	// package-lock.json ships too, so a rebuild gets the same library versions.
 	// Local working folders (video renders, docs, marketing): never part of the plugin.
 	'!video-p/**',
 	'!docs-p/**',
@@ -21,7 +22,6 @@ export const bundle = () => gulp.src([
 	'!.bpl-tools-ref',
 	'!languages/portfolio-block-js.pot',
 	'!.gitignore',
-	'!package-lock.json',
 	'!readme.md',
 	'!todo.txt',
 	// Read files as binary: gulp 5 reads them as UTF-8 text by default, which

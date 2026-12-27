@@ -13121,9 +13121,13 @@ __webpack_require__.r(__webpack_exports__);
 const css = value => (0,_bpl_tools_utils_common__WEBPACK_IMPORTED_MODULE_3__.sanitizeCSSValue)(value);
 const Style = ({
   attributes = {},
-  id,
+  id: rawId,
   isTitleEdit
 }) => {
+  // The id is read from the page, where anyone who can write a post could type
+  // the block's wrapper by hand. Escaped, it can only ever match that one id:
+  // it cannot close a rule and add CSS of its own. Normal ids do not change.
+  const id = CSS.escape(rawId);
   const {
     columns: rawColumns = {},
     columnGap: rawColumnGap,
@@ -13450,7 +13454,7 @@ function CardHover({
   const [filterKey, setFilterKey] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("*");
   const galleryRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    const items = galleryRef.current ? galleryRef.current.querySelectorAll(".galleryItem") : document.querySelectorAll(`#gallery-${id} .galleryItem`);
+    const items = galleryRef.current ? galleryRef.current.querySelectorAll(".galleryItem") : document.querySelectorAll(`#gallery-${CSS.escape(id)} .galleryItem`);
     items.forEach(item => {
       if (filterKey === "*") {
         item.style.display = "";
@@ -13556,7 +13560,7 @@ function MasonryGrid({
   const [filterKey, setFilterKey] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("*");
   const galleryRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    const items = galleryRef.current ? galleryRef.current.querySelectorAll(".galleryItem") : document.querySelectorAll(`#gallery-${id} .galleryItem`);
+    const items = galleryRef.current ? galleryRef.current.querySelectorAll(".galleryItem") : document.querySelectorAll(`#gallery-${CSS.escape(id)} .galleryItem`);
     items.forEach(item => {
       if (filterKey === "*") {
         item.style.display = "";
@@ -13711,7 +13715,7 @@ const Portfolio = ({
   // so the caption styles (Style.js) and any custom CSS keep matching.
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (!isEditor) {
-      const unbind = peekbox__WEBPACK_IMPORTED_MODULE_2__["default"].bind(`[data-peekbox='pfbGallery-${id}']`, {
+      const unbind = peekbox__WEBPACK_IMPORTED_MODULE_2__["default"].bind(`[data-peekbox='pfbGallery-${CSS.escape(id)}']`, {
         className: `pfbFancyBox pfbFancyBox-${id}`,
         toolbar: {
           start: ["counter"],
@@ -13766,6 +13770,17 @@ const Portfolio = ({
     };
   }, [columns, columnGap, border]);
 
+  // Whether an item belongs to the chosen category. Compared directly, not with
+  // a CSS selector: a key such as "3DDesign" is not a valid class selector, and
+  // the error it threw removed the whole portfolio from the page.
+  const matchesFilter = itemEl => {
+    if (filterKey === "*") {
+      return true;
+    }
+    const index = Array.from(itemEl.parentNode?.children || []).indexOf(itemEl);
+    return !!portfolios?.[index]?.cats?.some(cat => (0,_utils_camelCase__WEBPACK_IMPORTED_MODULE_1__["default"])(cat) === filterKey);
+  };
+
   // Isotope init
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     const galleryEl = galleryRef.current;
@@ -13780,8 +13795,16 @@ const Portfolio = ({
         gutter: columnGap
       },
       stagger: 30,
-      transitionDuration: "0.5s"
+      transitionDuration: "0.5s",
+      // Call the filter function with the item element, with or without jQuery.
+      isJQueryFiltering: false
     };
+
+    // Isotope starts again when the column width changes (window resize, phone
+    // rotation): keep the category the visitor chose.
+    if (filterKey !== "*") {
+      isoOptions.filter = matchesFilter;
+    }
 
     // Block themes render the editor inside an iframe. Isotope must come from
     // the same window as the gallery element, otherwise its
@@ -13816,18 +13839,19 @@ const Portfolio = ({
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (isotope.current && isotope.current.options && typeof isotope.current.arrange === "function") {
       isotope.current.arrange({
-        filter: filterKey === "*" ? "*" : `.${filterKey}`
+        filter: filterKey === "*" ? "*" : matchesFilter
       });
       return;
     }
 
     // Fallback when Isotope is unavailable: show/hide items directly
     galleryRef.current?.querySelectorAll(".galleryItem").forEach(itemEl => {
-      const isVisible = filterKey === "*" || itemEl.classList.contains(filterKey);
-      itemEl.style.display = isVisible ? "" : "none";
+      itemEl.style.display = matchesFilter(itemEl) ? "" : "none";
     });
   }, [filterKey, portfolios?.length]);
-  const portfolioSl = `#${id} .pfbPortfolio`;
+
+  // Escaped, so an id typed by hand cannot add CSS (see Style.js).
+  const portfolioSl = `#${CSS.escape(id)} .pfbPortfolio`;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("style", {
     dangerouslySetInnerHTML: {
       __html: `

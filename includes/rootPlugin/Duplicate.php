@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 class Duplicate
 {
 	const POST_TYPE = 'pfb';
-	const ACTION    = 'pfb_duplicate';
+	const ACTION    = 'portfolio_block_duplicate';
 
 	/** Meta that belongs to the original post only. */
 	const SKIP_META = ['_edit_lock', '_edit_last', '_wp_old_slug', '_wp_old_date', '_wp_trash_meta_status', '_wp_trash_meta_time'];
@@ -44,13 +44,13 @@ class Duplicate
 			$out[$key] = $html;
 
 			if ('inline hide-if-no-js' === $key) {
-				$out['pfb_duplicate'] = $link;
+				$out['portfolio_block_duplicate'] = $link;
 			}
 		}
 
 		// No Quick Edit (e.g. a draft in a filtered view): add it at the end.
-		if (!isset($out['pfb_duplicate'])) {
-			$out['pfb_duplicate'] = $link;
+		if (!isset($out['portfolio_block_duplicate'])) {
+			$out['portfolio_block_duplicate'] = $link;
 		}
 
 		return $out;
@@ -112,9 +112,9 @@ class Duplicate
 
 		// Signed, so notice() only trusts a redirect that came from here.
 		wp_safe_redirect(add_query_arg([
-			'post_type'      => self::POST_TYPE,
-			'pfb_duplicated' => $new_id,
-			'pfb_nonce'      => wp_create_nonce(self::ACTION . '_done'),
+			'post_type'                  => self::POST_TYPE,
+			'portfolio_block_duplicated' => $new_id,
+			'portfolio_block_nonce'      => wp_create_nonce(self::ACTION . '_done'),
 		], admin_url('edit.php')));
 		exit;
 	}
@@ -122,8 +122,8 @@ class Duplicate
 	/** Strips the notice args from the address bar, so a reload does not show it again. */
 	function removableArgs($args)
 	{
-		$args[] = 'pfb_duplicated';
-		$args[] = 'pfb_nonce';
+		$args[] = 'portfolio_block_duplicated';
+		$args[] = 'portfolio_block_nonce';
 
 		return $args;
 	}
@@ -136,13 +136,13 @@ class Duplicate
 			return;
 		}
 
-		$nonce = isset($_GET['pfb_nonce']) ? sanitize_key(wp_unslash($_GET['pfb_nonce'])) : '';
+		$nonce = isset($_GET['portfolio_block_nonce']) ? sanitize_key(wp_unslash($_GET['portfolio_block_nonce'])) : '';
 
-		if (!wp_verify_nonce($nonce, self::ACTION . '_done') || empty($_GET['pfb_duplicated'])) {
+		if (!wp_verify_nonce($nonce, self::ACTION . '_done') || empty($_GET['portfolio_block_duplicated'])) {
 			return;
 		}
 
-		$new_id = absint(wp_unslash($_GET['pfb_duplicated']));
+		$new_id = absint(wp_unslash($_GET['portfolio_block_duplicated']));
 
 		if (!$new_id || !current_user_can('edit_post', $new_id)) {
 			return;

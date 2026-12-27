@@ -11,7 +11,7 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
 Create responsive portfolios in Gutenberg with grid, masonry and card hover layouts, category filters, lightbox, and shortcodes.
  
-== Description == 
+== Description ==  
 
 **Showcase your projects like a pro – build clean, modern, filterable portfolios right inside the WordPress block editor, no page builder required.**
 
@@ -27,7 +27,7 @@ The free version includes responsive grid, masonry, and card hover layouts, cate
 
 ### Why Use Portfolio Block?
 
-Build a portfolio with the Gutenberg block, or generate a shortcode and display it anywhere on your site – pages, posts, widgets, footers, or page builders. Native Gutenberg, fast loading, lightweight, SEO friendly, and fully responsive, with unlimited projects and categories.
+Build a portfolio with the Gutenberg block, or generate a shortcode and display it anywhere on your site – pages, posts, widgets, footers, or page builders. Built for the block editor and fully responsive, with unlimited projects and categories.
 
 ### Key Features – Free Version
 
@@ -57,15 +57,7 @@ Create a filterable portfolio in WordPress by organizing projects into categorie
 
 Visitors can select a category to quickly find relevant projects, making the portfolio easier to browse.
 
-Use category filtering for:
-
-- Web design projects
-- Photography collections
-- Client projects
-- Product categories
-- Marketing campaigns
-- Design work
-- Case studies
+Use it for web design, photography, client projects, products, marketing campaigns, design work and case studies.
 
 ### Portfolio Lightbox and Project Links
 
@@ -90,18 +82,7 @@ Make client photo selection and approval easier without relying on separate proo
 
 ### Common Use Cases
 
-Portfolio Block can be used for many types of WordPress websites.
-
-- **Personal Portfolio:** Showcase your skills, experience, and creative work.
-- **Freelancer Portfolio:** Present client projects and attract new customers.
-- **Developer Portfolio:** Display websites, apps, plugins, and software projects.
-- **Photography Portfolio:** Create a visual photography gallery with lightbox support.
-- **Agency Portfolio:** Showcase services, client work, and successful projects.
-- **Design Portfolio:** Present graphic design, UI/UX, branding, and creative projects.
-- **Marketing Portfolio:** Display campaigns, case studies, and marketing projects.
-- **Product Showcase:** Present products, product designs, and featured work.
-- **Creative Portfolio:** Build a visually engaging portfolio for creative professionals.
-- **Resume Portfolio:** Combine professional experience, projects, and skills into a portfolio page.
+Personal, freelancer, developer, photography, agency, design, marketing, product, creative and resume portfolios.
 
 ## Happy User of Portfolio Block? ## 
 
@@ -136,21 +117,9 @@ Getting started with Portfolio Block is quick and easy!
 Have a suggestion or question?  
 Email us: support@bplugins.com
 
-### Check out our other WordPress Plugins-
+### Our other WordPress plugins
 
-[**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) – Display videos as single and playlist in multiple skins.
-
-[**PDF Poster**](https://bplugins.com/products/pdf-poster/) – Display/Embed PDF files with different styles.
-
-[**Html5 Audio Player**](https://bplugins.com/products/html5-audio-player/) – Listen audios with awesome visuals.
-
-[**StreamCast**](https://bplugins.com/products/streamcast-radio-player/) – Customizable radio player with different skins.
-
-[**3D Viewer**](https://bplugins.com/products/3d-viewer/) – Embed 3D models and 3D products with interaction.
-
-[**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
-
-[**bBlocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
+[Html5 Video Player](https://bplugins.com/products/html5-video-player/) | [PDF Poster](https://bplugins.com/products/pdf-poster/) | [Html5 Audio Player](https://bplugins.com/products/html5-audio-player/) | [StreamCast](https://bplugins.com/products/streamcast-radio-player/) | [3D Viewer](https://bplugins.com/products/3d-viewer/) | [Advanced Post Block](https://bplugins.com/products/advanced-post-block/) | [bBlocks](https://bblockswp.com)
 
 == Installation ==
 
@@ -208,13 +177,18 @@ Please report security bugs found in the source code of the Portfolio Block plug
 
 == Source Code ==
 
-The JavaScript and CSS in the `build/` folder are compiled from the plugin's `src/` folder, which ships with the plugin together with its build configuration (`package.json`, which also holds the ESLint configuration, `webpack.config.js`, `babel.config.js` and `build-tools/`). The shared components it imports are public on GitHub:
+The JavaScript and CSS in the `build/` folder are compiled from the plugin's `src/` folder, which ships with the plugin together with its build configuration (`package.json` and `package-lock.json`, the first of which also holds the ESLint configuration, `webpack.config.js`, `babel.config.js` and `build-tools/`). The shared components it imports are public on GitHub:
 
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
 * **Sample images:** the pictures in `public/images/samples/` and the template thumbnails in `public/images/templates/` were drawn for this plugin by bPlugins and are released under the plugin's license (GPLv3). The samples are generated by `build-tools/generate-sample-images.js`.
 * **Lightbox:** [Peekbox](https://github.com/bPlugins/peekbox), version [1.1.1](https://github.com/bPlugins/peekbox/tree/v1.1.1), Copyright (c) 2026 bPlugins, MIT License. `npm install` fetches it from that tag.
+* **HTML sanitizing:** [DOMPurify](https://github.com/cure53/DOMPurify), version [3.5.2](https://github.com/cure53/DOMPurify/tree/3.5.2), Copyright Cure53 and other contributors, Apache License 2.0 or MPL 2.0. Compiled into `build/`.
+* **Editor state:** [Immer](https://github.com/immerjs/immer), version [11.2.26](https://github.com/immerjs/immer/tree/v11.2.26), Copyright (c) 2017 Michel Weststrate, MIT License. Compiled into `build/`.
+* **Dashboard pages:** [React Router](https://github.com/remix-run/react-router), version [7.18.8](https://github.com/remix-run/react-router/tree/react-router%407.18.8), Copyright React Training LLC, Remix Software Inc. and Shopify Inc., MIT License. Compiled into `build/`.
 * **Filtering and layout:** [Isotope](https://github.com/metafizzy/isotope), version [3.0.6](https://github.com/metafizzy/isotope/tree/v3.0.6), Copyright Metafizzy, GPLv3. Shipped unchanged as `public/js/isotope.pkgd.min.js`; the readable source is at that link.
 * **Opt-in screen:** [Freemius Lite SDK](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.3](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.3), Copyright bPlugins, GPLv2 or later. Shipped unchanged in `vendor/freemius-lite/`; the readable source of its `build/` files is at that link.
+
+The license texts of the libraries compiled into `build/` are in `third-party-licenses.txt`.
 
 To build it yourself (Node.js 18 or later):
 
@@ -300,15 +274,8 @@ The dashboard's Blocks and Demos pages link to live demos of the portfolio layou
 * Fixed: Uninstall cleanup follows WordPress coding standards.
 * Security: Imported templates are sanitized block by block (kses) before they reach the editor, and template images are downloaded only from the bPlugins template servers, checked to be real images and limited to 10 MB.
 * Changed: The built-in templates use sample images that ship with the plugin, so they no longer load photos from Pexels. Pages made from a template before 2.3.1 keep their images until you replace them.
+* Security: The block's ID is escaped before it is used in the page's CSS, so a hand-typed ID cannot add styles to the page.
+* Security: Answers from the template server are sanitized before they are cached.
 * Fixed: Feature lists in the readme and dashboard now match the free version, and Pro-only features are labelled (Pro).
-
-= 2.3.0 – 02 Dec 26 =
-* Added: Project Showcase block (Pro) - a full-bleed featured work section with Circle (Portal, Orbit and Wipe transitions) and Projects Carousel themes, autoplay, swipe, keyboard navigation and a project popup. Available in the shortcode template chooser and the dashboard.
-* Added: Showcase Rail theme for the 3D Carousel block (Pro), with a new template.
-* Added: Hover Reveal layout for the Interactive Portfolio block (Pro).
-* Added: Portfolio Pigeonhole layout for the Portfolio Studio block (Pro).
-* Added: Client Proofing workflow (Pro) - New / In progress / Done status with bulk actions, gallery filter, CSV export, private notes, a setup checklist, a copy of the selection for the client, one selection per email and closing a gallery after its deadline.
-* Fixed: Pinterest Portfolio (Pro) style preview in the editor.
-* Fixed: Photography Portfolio (Pro) lightbox button now opens links in a new tab correctly.
 
 Older versions are listed in `changelog.txt`, which ships with the plugin.

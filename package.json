@@ -14,7 +14,7 @@
     "start": "wp-scripts start --webpack-copy-php",
     "build": "wp-scripts build --webpack-copy-php",
     "clean:cache": "node -e \"['node_modules/.cache/babel-loader','languages/portfolio-block-js.pot'].forEach(p=>require('fs').rmSync(p,{recursive:true,force:true}))\"",
-    "i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js portfolio-block build/blocks/portfolio/index.js build/admin-dashboard.js build/template-library.js && node build-tools/translator-comments.js portfolio-block && wp i18n make-pot . languages/portfolio-block.pot --exclude=\"src\" --merge=languages/portfolio-block-js.pot && cp ./languages/portfolio-block.pot ./languages/portfolio-block-en_US.po",
+    "i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js portfolio-block build/blocks/portfolio/index.js build/admin-dashboard.js build/template-library.js && node build-tools/translator-comments.js portfolio-block && wp i18n make-pot . languages/portfolio-block.pot --slug=portfolio-block --exclude=\"src\" --merge=languages/portfolio-block-js.pot && cp ./languages/portfolio-block.pot ./languages/portfolio-block-en_US.po",
     "i18n-json": "wp i18n make-json languages/ --no-purge",
     "i18n-mo": "wp i18n make-mo languages/",
     "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
