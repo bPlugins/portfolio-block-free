@@ -41,7 +41,14 @@ class Enqueue
 
 			// Help & Demos dashboard
 			if ('pfb_page_pfb-dashboard' === $screen) {
-				wp_enqueue_script('portfolio-block-admin-dashboard', PORTFOLIO_BLOCK_DIR_URL . 'build/admin-dashboard.js', ['react', 'react-dom', 'wp-data', "wp-api", "wp-util", "wp-i18n"], PORTFOLIO_BLOCK_PLUGIN_VERSION, true);
+				$asset_file = PORTFOLIO_BLOCK_DIR_PATH . 'build/admin-dashboard.asset.php';
+				$asset      = file_exists($asset_file) ? require $asset_file : ['dependencies' => ['react', 'react-dom', 'wp-components', 'wp-data', 'wp-element', 'wp-i18n']];
+
+				// The build lists what the script imports. Two more are used without an
+				// import: the "core" data store (wp-core-data) and wp.ajax (wp-util).
+				$dependencies = array_values(array_unique(array_merge($asset['dependencies'], ['wp-core-data', 'wp-util'])));
+
+				wp_enqueue_script('portfolio-block-admin-dashboard', PORTFOLIO_BLOCK_DIR_URL . 'build/admin-dashboard.js', $dependencies, PORTFOLIO_BLOCK_PLUGIN_VERSION, true);
 				wp_set_script_translations('portfolio-block-admin-dashboard', 'portfolio-block', PORTFOLIO_BLOCK_DIR_PATH . 'languages');
 				wp_enqueue_style('portfolio-block-admin-dashboard', PORTFOLIO_BLOCK_DIR_URL . 'build/admin-dashboard.css', [], PORTFOLIO_BLOCK_PLUGIN_VERSION);
 			}

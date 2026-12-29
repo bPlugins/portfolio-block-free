@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import camelCase from "../../../utils/camelCase";
 import Filter from "../Filter";
 import { imageUrl } from "../../../utils/placeholder";
+import { defaultLinkText } from "../../../utils/linkText";
 import { ExternalLinkIcon } from "../../../utils/icons";
 
 export default function MasonryGrid({
@@ -86,7 +87,7 @@ export default function MasonryGrid({
                         rel="noopener noreferrer"
                         className="button"
                       >
-                        {linkSettings?.text || "View Project"}
+                        {linkSettings?.text || defaultLinkText("viewProject")}
                         <ExternalLinkIcon />
                       </a>
                     )}

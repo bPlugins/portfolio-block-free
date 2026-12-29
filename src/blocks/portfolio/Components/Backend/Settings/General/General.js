@@ -1,3 +1,4 @@
+import { useState } from "@wordpress/element";
 import { __, sprintf } from "@wordpress/i18n";
 import {
   PanelBody,
@@ -10,11 +11,17 @@ import {
   CheckboxControl,
   PanelRow,
   ToggleControl,
+  __experimentalNumberControl as NumberControl,
 } from "@wordpress/components";
 import { heightOptions, themeOptions } from "../../../../utils/options";
 import { themeSwitch } from "../../../../utils/functions";
 import { produce } from "immer";
 import { isLegacyPlaceholder } from "../../../../utils/placeholder";
+import {
+  isNameTaken,
+  renameCategory,
+  startRename,
+} from "../../../../utils/renameCategory";
 import {
   Label,
   Device,
@@ -23,6 +30,9 @@ import {
 } from "../../../../../../../../bpl-tools/Components";
 import { gearIcon } from "../../../../../../../../bpl-tools/utils/icons";
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
+
+// The gaps are saved as numbers; an emptied field means no gap.
+const toGap = (value) => Math.max(0, parseInt(value, 10) || 0);
 
 const General = ({
   attributes,
@@ -37,9 +47,41 @@ const General = ({
     categories,
     portfolios,
     columns,
+    columnGap,
+    rowGap,
   } = attributes;
   const { linkSettings, filter } =
     portfolioBlock;
+
+  // The category being renamed, as it was when its field got focus.
+  const [renaming, setRenaming] = useState(null);
+
+  const changeCategoryName = (index, name) => {
+    const start =
+      renaming?.index === index
+        ? renaming
+        : startRename(index, categories, portfolios);
+
+    setRenaming(start);
+    setAttributes(renameCategory(start, name, categories, portfolios));
+  };
+
+  const finishCategoryName = (index) => {
+    const name = categories[index];
+
+    // An empty name, or one another category has, goes back to the old name.
+    if (
+      renaming?.index === index &&
+      name !== renaming.name &&
+      ("" === name.trim() || isNameTaken(categories, index, name))
+    ) {
+      setAttributes(
+        renameCategory(renaming, renaming.name, categories, portfolios),
+      );
+    }
+
+    setRenaming(null);
+  };
 
   const addPortfolio = () => {
     setAttributes({
@@ -52,7 +94,11 @@ const General = ({
             alt: "",
             title: "",
           },
-          title: `Portfolio ${portfolios.length + 1}`,
+          title: sprintf(
+            /* translators: %d: Number of the new portfolio item. */
+            __("Portfolio %d", "portfolio-block"),
+            portfolios.length + 1
+          ),
           link: "#",
           cats: [],
           height: "medium",
@@ -116,7 +162,7 @@ const General = ({
     <>
       <HelpPanel
         slug="portfolio-block"
-        docsLink="https://bblockswp.com/docs/portfolio-block"
+        docsLink="https://bplugins.com/docs/portfolio-block/"
       />
 
       <PanelBody className="bPlPanelBody">
@@ -168,11 +214,22 @@ const General = ({
             </Label>
             <TextControl
               value={category}
-              onChange={(val) => {
-                const newCategories = [...categories];
-                newCategories[index] = val;
-                setAttributes({ categories: newCategories });
-              }}
+              onFocus={() =>
+                setRenaming(startRename(index, categories, portfolios))
+              }
+              onChange={(val) => changeCategoryName(index, val)}
+              onBlur={() => finishCategoryName(index)}
+              help={
+                renaming?.index === index &&
+                category !== renaming.name &&
+                "" !== category.trim() &&
+                isNameTaken(categories, index, category)
+                  ? __(
+                      "Another category already has this name.",
+                      "portfolio-block",
+                    )
+                  : undefined
+              }
             />
 
             <Tooltip
@@ -343,6 +400,24 @@ const General = ({
           max={6}
           step={1}
           beforeIcon="grid-view"
+        />
+
+        <NumberControl
+          className="mt15"
+          label={__("Column Gap (px):", "portfolio-block")}
+          labelPosition="left"
+          min={0}
+          value={columnGap}
+          onChange={(val) => setAttributes({ columnGap: toGap(val) })}
+        />
+
+        <NumberControl
+          className="mt15"
+          label={__("Row Gap (px):", "portfolio-block")}
+          labelPosition="left"
+          min={0}
+          value={rowGap}
+          onChange={(val) => setAttributes({ rowGap: toGap(val) })}
         />
       </PanelBody>
       <PanelBody

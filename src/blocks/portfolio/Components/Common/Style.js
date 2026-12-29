@@ -20,9 +20,32 @@ import { sanitizeCSSValue } from "../../../../../../bpl-tools/utils/common";
  * straight into the <style> below goes through css(): a valid value comes out
  * unchanged, while braces, semicolons, angle brackets, comments, url() and
  * @import are removed, so a value cannot close the rule and add CSS of its own.
- * The bpl-tools helpers (getBoxCSS, getColorsCSS, …) already clean their input.
+ * The bpl-tools helpers clean their input, except getBoxCSS: it prints a saved
+ * padding or margin as it is, so those go through box().
  */
 const css = (value) => sanitizeCSSValue(value);
+
+// A saved box ({ top, right, bottom, left }, or a string), each side cleaned.
+// An empty side stays empty, so getBoxCSS prints the same as before.
+const box = (value) => {
+  if ("string" === typeof value) {
+    return css(value);
+  }
+
+  return Object.fromEntries(
+    ["top", "right", "bottom", "left"].map((side) => [
+      side,
+      value?.[side] ? css(value[side]) : "",
+    ]),
+  );
+};
+
+// The same for the three devices.
+const boxes = (value) => ({
+  desktop: box(value?.desktop),
+  tablet: box(value?.tablet),
+  mobile: box(value?.mobile),
+});
 
 const Style = ({ attributes = {}, id: rawId, isTitleEdit }) => {
   // The id is read from the page, where anyone who can write a post could type
@@ -72,6 +95,9 @@ const Style = ({ attributes = {}, id: rawId, isTitleEdit }) => {
       tablet: css(rawFilter?.gap?.tablet),
       mobile: css(rawFilter?.gap?.mobile),
     },
+    padding: boxes(rawFilter?.padding),
+    margin: boxes(rawFilter?.margin),
+    btnPadding: boxes(rawFilter?.btnPadding),
   };
   const item = { ...rawItem, borderRadius: css(rawItem?.borderRadius) };
   const categoryText = { ...rawCategoryText, color: css(rawCategoryText?.color) };

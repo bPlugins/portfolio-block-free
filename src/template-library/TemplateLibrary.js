@@ -5,11 +5,13 @@ import Library from './Library';
 import { portfolioIcon } from '../admin/utils/icons';
 
 /**
- * `prefix` has to stay "pfb": the library builds the favourites
- * action from it as `${prefix}_template_favorites`, which is the endpoint
- * registered in includes/Templates/Templates.php.
+ * The library builds the favourites action from this as
+ * `${prefix}_template_favorites`, so it has to match the
+ * wp_ajax_portfolio_block_template_favorites handler registered in
+ * includes/Templates/Templates.php. It does not choose where favourites are
+ * saved: the PHP always uses its own key.
  */
-const prefix = 'pfb';
+const prefix = 'portfolio_block';
 
 /**
  * Portfolio Block's Template Library button and modal.

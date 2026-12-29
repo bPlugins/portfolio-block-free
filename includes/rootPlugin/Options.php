@@ -25,7 +25,7 @@ class Options
 	const KEY = 'portfolio_block_options';
 
 	/** Nonce action for the settings saved from the dashboard. */
-	const NONCE = 'pfb_settings';
+	const NONCE = 'portfolio_block_settings';
 
 	public function __construct()
 	{

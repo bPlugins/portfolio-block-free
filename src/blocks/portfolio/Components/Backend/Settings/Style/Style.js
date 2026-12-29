@@ -6,6 +6,8 @@ import {
   SelectControl,
   __experimentalUnitControl as UnitControl,
   ToggleControl,
+  BorderBoxControl as StableBorderBoxControl,
+  __experimentalBorderBoxControl as ExperimentalBorderBoxControl,
 } from "@wordpress/components";
 import {
   Label,
@@ -14,6 +16,9 @@ import {
   ColorsControl,
   Device,
   BoxControl,
+  BButtonGroup,
+  ShadowControl,
+  Typography,
 } from "../../../../../../../../bpl-tools/Components";
 import {
   BorderControl,
@@ -26,20 +31,33 @@ import {
   remUnit,
 } from "../../../../../../../../bpl-tools/utils/options";
 
-import { titleStyles } from "../../../../utils/options";
+import {
+  filterPositions,
+  filterTypes,
+  itemHoverEffects,
+  titleStyles,
+} from "../../../../utils/options";
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
+
+// WordPress versions differ in which of the two names they have.
+const BorderBoxControl = StableBorderBoxControl || ExperimentalBorderBoxControl;
+
+const radiusUnits = [pxUnit(), perUnit(), emUnit(), remUnit()];
 
 const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
   const {
     background,
     padding,
     border,
+    filterBtnTypo,
     filterBtnColors,
     filterBtnHoverColors,
     itemHeight,
+    itemHoverEffect,
     isLink,
     titleStyle,
     titleBG,
+    titleTypo,
     titleColor,
     theme,
     portfolioStyles,
@@ -47,6 +65,12 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
 
   const { filter, item, content } = portfolioStyles;
   const { categoryText, linkText = {}, icon = {} } = content;
+
+  // Saves one value of portfolioStyles, found by its path.
+  const setStyle = (value, ...path) =>
+    setAttributes({
+      portfolioStyles: updateData(portfolioStyles, value, ...path),
+    });
 
   return (
     <>
@@ -82,6 +106,37 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
         initialOpen={false}
       >
         <PanelRow>
+          <Label className="m0">{__("Type:", "portfolio-block")}</Label>
+          <Device className="mb0" />
+        </PanelRow>
+        <SelectControl
+          aria-label={__("Filter type", "portfolio-block")}
+          value={filter?.type?.[device] || "button"}
+          options={filterTypes}
+          onChange={(v) => setStyle(v, "filter", "type", device)}
+        />
+
+        <BButtonGroup
+          label={__("Position:", "portfolio-block")}
+          options={filterPositions}
+          value={filter?.position}
+          onChange={(v) => setStyle(v, "filter", "position")}
+          inactiveColor="#555"
+          fontWeight={500}
+        />
+
+        <PanelRow className="mt10">
+          <Label className="m0">{__("Gap:", "portfolio-block")}</Label>
+          <Device className="mb0" />
+        </PanelRow>
+        <UnitControl
+          aria-label={__("Filter gap", "portfolio-block")}
+          value={filter?.gap?.[device]}
+          onChange={(v) => setStyle(v, "filter", "gap", device)}
+          units={radiusUnits}
+        />
+
+        <PanelRow className="mt10">
           <Label className="m0">{__("Padding:", "portfolio-block")}</Label>
           <Device className="mb0" />
         </PanelRow>
@@ -120,6 +175,38 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
           }
         />
 
+        <div className="mt10">
+          <BorderBoxControl
+            label={__("Border:", "portfolio-block")}
+            value={filter?.borders}
+            onChange={(v) => setStyle(v, "filter", "borders")}
+          />
+        </div>
+
+        <PanelRow className="mt10">
+          <Label className="m0">{__("Button Padding:", "portfolio-block")}</Label>
+          <Device />
+        </PanelRow>
+        <BoxControl
+          values={filter?.btnPadding?.[device]}
+          onChange={(v) => setStyle(v, "filter", "btnPadding", device)}
+        />
+
+        <UnitControl
+          className="mt15"
+          label={__("Button Radius:", "portfolio-block")}
+          labelPosition="left"
+          value={filter?.btnRadius}
+          onChange={(v) => setStyle(v, "filter", "btnRadius")}
+          units={radiusUnits}
+        />
+
+        <Typography
+          label={__("Button Typography:", "portfolio-block")}
+          value={filterBtnTypo || {}}
+          onChange={(val) => setAttributes({ filterBtnTypo: val })}
+        />
+
         <ColorsControl
           label={__("Button Colors", "portfolio-block")}
           value={filterBtnColors}
@@ -156,6 +243,15 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
           />
         )}
 
+        {theme === "cardHover" && (
+          <ShadowControl
+            className="mt10"
+            label={__("Shadow:", "portfolio-block")}
+            value={item?.shadow}
+            onChange={(v) => setStyle(v, "item", "shadow")}
+          />
+        )}
+
         {theme !== "masonryGrid" && theme !== "cardHover" && (
           <>
             <UnitControl
@@ -167,6 +263,15 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
               units={[pxUnit(), perUnit(), emUnit(), remUnit()]}
             />
 
+            <SelectControl
+              className="mt15"
+              label={__("Hover Effect:", "portfolio-block")}
+              labelPosition="left"
+              value={itemHoverEffect}
+              options={itemHoverEffects}
+              onChange={(val) => setAttributes({ itemHoverEffect: val })}
+            />
+
             <ToggleControl
               className="mt15"
               label={__("Enable Link in preview", "portfolio-block")}
@@ -175,6 +280,15 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
             />
           </>
         )}
+
+        <UnitControl
+          className="mt15"
+          label={__("Border Radius:", "portfolio-block")}
+          labelPosition="left"
+          value={item?.borderRadius}
+          onChange={(v) => setStyle(v, "item", "borderRadius")}
+          units={radiusUnits}
+        />
       </PanelBody>
 
       <PanelBody
@@ -224,6 +338,12 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
           </>
         )}
 
+        <Typography
+          label={__("Typography:", "portfolio-block")}
+          value={titleTypo || {}}
+          onChange={(val) => setAttributes({ titleTypo: val })}
+        />
+
         <ColorControl
           label={__("Color:", "portfolio-block")}
           value={titleColor}
@@ -239,9 +359,15 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
             initialOpen={false}
             onToggle={(e) => setIsTitleEdit(e)}
           >
+            <Typography
+              label={__("Typography:", "portfolio-block")}
+              value={categoryText?.typo || {}}
+              onChange={(v) => setStyle(v, "content", "categoryText", "typo")}
+            />
+
             <ColorControl
               label={__("Color:", "portfolio-block")}
-              value={categoryText.color}
+              value={categoryText?.color}
               onChange={(v) =>
                 setAttributes({
                   portfolioStyles: updateData(
@@ -262,6 +388,12 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
             initialOpen={false}
             onToggle={(e) => setIsTitleEdit(e)}
           >
+            <Typography
+              label={__("Typography:", "portfolio-block")}
+              value={linkText?.typo || {}}
+              onChange={(v) => setStyle(v, "content", "linkText", "typo")}
+            />
+
             <ColorControl
               label={__("Color:", "portfolio-block")}
               value={linkText.color}
@@ -285,6 +417,21 @@ const Style = ({ attributes, setAttributes, device, setIsTitleEdit }) => {
               title={__("Icon", "portfolio-block")}
               initialOpen={false}
             >
+              <BorderBoxControl
+                label={__("Border:", "portfolio-block")}
+                value={icon?.border}
+                onChange={(v) => setStyle(v, "content", "icon", "border")}
+              />
+
+              <UnitControl
+                className="mt15"
+                label={__("Border Radius:", "portfolio-block")}
+                labelPosition="left"
+                value={icon?.radius}
+                onChange={(v) => setStyle(v, "content", "icon", "radius")}
+                units={radiusUnits}
+              />
+
               <ColorsControl
                 label={__("Colors:", "portfolio-block")}
                 value={icon.colors}

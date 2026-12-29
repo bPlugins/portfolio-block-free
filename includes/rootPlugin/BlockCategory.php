@@ -13,10 +13,10 @@ class BlockCategory {
 
     public function register_category( $categories, $post ) {
 
-        array_unshift( $categories, [
-            'slug'  => 'portfolio',
+        $categories[] = [
+            'slug'  => 'portfolio-block',
             'title' => __( 'Portfolio', 'portfolio-block' ),
-        ]);
+        ];
 
         return $categories;
     }

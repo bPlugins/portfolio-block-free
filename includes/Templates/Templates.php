@@ -29,10 +29,18 @@ class Templates {
 	const REMOTE_ROOT = 'https://templates.bplugins.com/wp-json/gutenberg-templates/v1';
 
 	/** Nonce action shared by every endpoint here. */
-	const NONCE = 'pfb_template';
+	const NONCE = 'portfolio_block_template';
 
 	/** How long a remote answer is reused before it is asked for again. */
 	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
+
+	/** Limits for one list request, all above what the library asks for. */
+	const MAX_PAGE     = 100;
+	const MAX_PER_PAGE = 100;
+	const MAX_SEARCH   = 50;
+
+	/** Page sizes whose answers are kept: the library's grid, the default, the favorites. */
+	const CACHED_PAGE_SIZES = [9, 12, 100];
 
 	/**
 	 * The plugin's options array. It holds one flag, `template_consent`: has an
@@ -195,13 +203,16 @@ class Templates {
 	 *
 	 * @param string $path  Path under REMOTE_ROOT.
 	 * @param array  $query Query arguments.
+	 * @param bool  $store Whether to keep the answer. False for a search or an
+	 *                     unusual page, so requests cannot fill the options table.
+	 *
 	 * Nothing is requested until an administrator has connected the library:
 	 * until then this answers null, as if the server could not be reached, and
 	 * the endpoints answer with the built-in templates alone.
 	 *
 	 * @return object|array|null Decoded body, or null when the server could not be reached.
 	 */
-	private function remote($path, array $query = []) {
+	private function remote($path, array $query = [], $store = true) {
 		if (!self::has_consent()) {
 			return null;
 		}
@@ -209,10 +220,17 @@ class Templates {
 		$url = add_query_arg($query, self::REMOTE_ROOT . '/' . ltrim($path, '/'));
 		$key = 'portfolio_block_tpl_' . md5($url);
 
-		$cached = get_transient($key);
+		$cached = $store ? get_transient($key) : false;
 
 		if (false !== $cached) {
 			return $this->without_pro($cached);
+		}
+
+		// An answer that is not kept cannot remember a failure under its own key,
+		// so one shared flag stops a server that is down from being asked again
+		// on every keystroke of a search.
+		if (!$store && false !== get_transient('portfolio_block_tpl_down')) {
+			return null;
 		}
 
 		// Our own user-agent: WordPress puts the site URL in its default one.
@@ -227,7 +245,11 @@ class Templates {
 		if (is_wp_error($response) || 200 !== (int) wp_remote_retrieve_response_code($response)) {
 			// Remembered briefly so a server that is down is not asked again on
 			// every keystroke, but not so long that a fix goes unnoticed.
-			set_transient($key, null, MINUTE_IN_SECONDS * 5);
+			if ($store) {
+				set_transient($key, null, MINUTE_IN_SECONDS * 5);
+			} elseif (is_wp_error($response) || 500 <= (int) wp_remote_retrieve_response_code($response)) {
+				set_transient('portfolio_block_tpl_down', 1, MINUTE_IN_SECONDS * 5);
+			}
 
 			return null;
 		}
@@ -235,7 +257,9 @@ class Templates {
 		// Cleaned before it is stored: the cache holds only known, sanitized fields.
 		$body = self::sanitize_remote_body(json_decode(wp_remote_retrieve_body($response)));
 
-		set_transient($key, $body, self::CACHE_TTL);
+		if ($store) {
+			set_transient($key, $body, self::CACHE_TTL);
+		}
 
 		return $this->without_pro($body);
 	}
@@ -445,9 +469,9 @@ class Templates {
 
 		$type     = $this->requested_type();
 		$category = sanitize_text_field(wp_unslash($_POST['category'] ?? 'all'));
-		$page     = max(1, absint(wp_unslash($_POST['pageNumber'] ?? 1)));
-		$per_page = max(1, absint(wp_unslash($_POST['perPage'] ?? 12)));
-		$search   = sanitize_text_field(wp_unslash($_POST['search'] ?? ''));
+		$page     = min(self::MAX_PAGE, max(1, absint(wp_unslash($_POST['pageNumber'] ?? 1))));
+		$per_page = min(self::MAX_PER_PAGE, max(1, absint(wp_unslash($_POST['perPage'] ?? 12))));
+		$search   = mb_substr(sanitize_text_field(wp_unslash($_POST['search'] ?? '')), 0, self::MAX_SEARCH);
 
 		$all_builtin = BuiltIn::query($type, $category, $search);
 		$offset      = ($page - 1) * $per_page;
@@ -464,7 +488,8 @@ class Templates {
 				'category' => $category,
 				'keywords' => $search,
 				'fields'   => 'ID,category,keywords,original_content,thumbnail,title,type,url,preview_url',
-			]
+			],
+			$this->is_cacheable($type, $category, $search, $per_page)
 		);
 
 		if ($body && isset($body->patterns) && is_array($body->patterns)) {
@@ -488,6 +513,32 @@ class Templates {
 				'count'    => $total,
 			]
 		);
+	}
+
+	/**
+	 * Whether the answer to a list request is kept.
+	 *
+	 * Only what the library itself asks for: its own page sizes, a category that
+	 * exists, no search. Anyone who can write posts can send these requests, and
+	 * each different one kept would add a row to the options table.
+	 *
+	 * @param string $type
+	 * @param string $category
+	 * @param string $search
+	 * @param int    $per_page
+	 * @return bool
+	 */
+	private function is_cacheable($type, $category, $search, $per_page) {
+		if ('' !== $search || !in_array($per_page, self::CACHED_PAGE_SIZES, true)) {
+			return false;
+		}
+
+		if (in_array($category, ['', 'all', 'free', 'pro'], true)) {
+			return true;
+		}
+
+		return in_array($category, wp_list_pluck(BuiltIn::categories(), 'name'), true)
+			|| in_array($category, $this->remote_category_slugs($type), true);
 	}
 
 	/**
@@ -614,12 +665,13 @@ class Templates {
 			/*
 			 * Sideloading downloads the template's images from the bPlugins
 			 * template servers (Image::is_valid_image()) into the media library,
-			 * so it needs the connection and a user who may upload. Otherwise the
-			 * markup is returned with its image URLs as they are, which still
-			 * render. The built-in templates use the plugin's own images, so they
-			 * import the same either way.
+			 * so it needs the connection and a user who may upload. An image that
+			 * is not copied is then replaced by the plugin's sample image, so the
+			 * page never loads images from those servers. The built-in templates
+			 * use the plugin's own images, so they import the same either way.
 			 */
 			$data = self::has_consent() && current_user_can('upload_files') ? Image::instance()->maybe_import_images($content) : $content;
+			$data = Image::instance()->replace_remote_images($data);
 
 			wp_send_json_success($data);
 		} catch (\Throwable $th) {
@@ -769,7 +821,7 @@ class Templates {
 	public function template_favorites() {
 		$this->guard(check_ajax_referer(self::NONCE, '_wpnonce', false));
 
-		// Always this plugin's own key. The library sends prefix "pfb", and
+		// Always this plugin's own key. The library also sends a prefix, but
 		// taking the name from the request would let any editor create keys
 		// of their choosing.
 		$meta_key = 'pfbFavoritesTemplates';

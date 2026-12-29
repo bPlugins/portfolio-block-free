@@ -67,11 +67,12 @@ const Edit = (props) => {
   );
 };
 export default withSelect((select) => {
-  const { getDeviceType, getCurrentPostId, getCurrentPostType } =
-    select("core/editor");
+  // The Widgets screen has no "core/editor" store: no post, no device preview.
+  const editor = select("core/editor");
+
   return {
-    device: getDeviceType()?.toLowerCase(),
-    postType: getCurrentPostType(),
-    postId: getCurrentPostId(),
+    device: editor?.getDeviceType?.()?.toLowerCase() || "desktop",
+    postType: editor?.getCurrentPostType?.(),
+    postId: editor?.getCurrentPostId?.(),
   };
 })(Edit);

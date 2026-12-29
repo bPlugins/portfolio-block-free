@@ -188,7 +188,7 @@ export const welcomeInfo = (adminUrl) => ({
   changelogsReadMoreLabel: __("View More Changelogs", "portfolio-block"),
   changelogs: [
     {
-      version: "2.3.1 – 21 Dec 26",
+      version: "2.3.1 – 28 Dec 26",
       type: "update",
       list: [
         "<strong>Added:</strong> Keyboard and screen reader support for the Copy shortcode button in the editor",
@@ -201,7 +201,12 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fixed:</strong> Double arrow on the Getting Started links and uninstall cleanup coding standards",
         "<strong>Security:</strong> Imported templates are sanitized, and template images are downloaded only from the bPlugins template servers and checked to be real images",
         "<strong>Changed:</strong> Built-in templates use sample images that ship with the plugin instead of photos from Pexels",
-        "<strong>Fixed:</strong> Feature lists now match the free version, and Pro-only features are labelled (Pro)"
+        "<strong>Fixed:</strong> Feature lists now match the free version, and Pro-only features are labelled (Pro)",
+        "<strong>Added:</strong> Blocks and Demos pages in the dashboard",
+        "<strong>Improved:</strong> Freemius Lite SDK updated to 2.3.5; opting out is saved even when the server cannot be reached",
+        "<strong>Improved:</strong> The default link button text and the name of a new portfolio item can now be translated",
+        "<strong>Fixed:</strong> Category filters also work with category names that contain special characters",
+        "<strong>Added:</strong> Free controls for typography, hover effect, column and row gap, filter type, position, borders and buttons, item radius and shadow, and icon border"
       ]
     },
     {
@@ -531,6 +536,7 @@ const freeFeatures = [
   { title: __("Add, Duplicate & Delete Items", "portfolio-block") },
   { title: __("Responsive Columns & Spacing", "portfolio-block") },
   { title: __("Colors, Borders & Overlay Styles", "portfolio-block") },
+  { title: __("Typography, Hover Effects & Button Styles", "portfolio-block") },
   { title: __("Lightbox Gallery with Zoom & Slideshow", "portfolio-block") },
   { title: __("ShortCode to use Portfolio Block anywhere", "portfolio-block") },
 ];
@@ -565,10 +571,9 @@ export const productInfo = {
       features: [
         ...freeFeatures,
         { title: __("Split, Slider & Stacked Layouts", "portfolio-block") },
-        { title: __("Advanced Typography Controls", "portfolio-block") },
-        { title: __("Premium Hover Animations", "portfolio-block") },
         { title: __("Autoplay & Loop Slider Options", "portfolio-block") },
-        { title: __("Advanced Button & Overlay Styles", "portfolio-block") },
+        { title: __("20 Specialized Portfolio Blocks", "portfolio-block") },
+        { title: __("Image Protection & Age Verification", "portfolio-block") },
         { title: __("Priority Pro Support", "portfolio-block") },
       ],
     },

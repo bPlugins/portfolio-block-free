@@ -6,7 +6,9 @@
  * Templates are keyed by their thumbnail file name (without ".webp") rather
  * than their title, because titles are translated and thumbnails are not.
  *
- * A template missing from the list, or set to '', falls back to DEFAULT_URL.
+ * A template missing from the list falls back to DEFAULT_URL. One set to '' has
+ * no demo of its own yet: the library shows it without a preview link, rather
+ * than linking to a different design.
  *
  * @package Portfolio_Block
  */
@@ -24,7 +26,7 @@ class PreviewUrls {
 	const URLS = [
 		/* Project Pages — ProjectSet.php */
 		'recent-work-cards'        => 'https://bblockswp.com/demo/recent-work-cards-portfolio-block-template/', // Recent Work Cards
-		'featured-project-split'   => 'https://bblockswp.com/demo/featured-projects-slider-portfolio-template/', // Featured Project
+		'featured-project-split'   => '', // Featured Project
 
 		/* Free Starters — StarterSet.php */
 		'starter-clean-grid'       => 'https://bblockswp.com/demo/clean-project-grid-portfolio-block-template/', // Clean Project Grid
@@ -37,11 +39,11 @@ class PreviewUrls {
 	 * The demo URL for a template.
 	 *
 	 * @param string $thumbnail The template's thumbnail file, e.g. "starter-clean-grid.webp".
-	 * @return string
+	 * @return string The URL, or '' when the template has no demo.
 	 */
 	public static function get($thumbnail) {
 		$key = preg_replace('/\.webp$/', '', (string) $thumbnail);
 
-		return !empty(self::URLS[$key]) ? self::URLS[$key] : self::DEFAULT_URL;
+		return isset(self::URLS[$key]) ? self::URLS[$key] : self::DEFAULT_URL;
 	}
 }

@@ -82,10 +82,12 @@ msgid "Feature"
 msgstr ""
 
 #: ../bpl-tools/Admin/FeatureCompare/Base.js:211
+#: src/admin/utils/data.js:557
 msgid "Free"
 msgstr ""
 
 #: ../bpl-tools/Admin/FeatureCompare/Base.js:211
+#: src/admin/utils/data.js:564
 msgid "Pro"
 msgstr ""
 
@@ -245,6 +247,7 @@ msgid "Search plugins…"
 msgstr ""
 
 #: ../bpl-tools/Admin/OurPlugins/index.js:159
+#: src/admin/Components/Demos.js:176
 msgid "Clear search"
 msgstr ""
 
@@ -309,6 +312,7 @@ msgid "Active"
 msgstr ""
 
 #: ../bpl-tools/Admin/Pricing/Base.js:114
+#: src/admin/Components/Layout.js:10
 msgid "Pricing"
 msgstr ""
 
@@ -598,6 +602,7 @@ msgid "All tracking and analytics data"
 msgstr ""
 
 #: ../bpl-tools/Admin/Settings/index.js:75
+#: src/admin/Components/Layout.js:12
 msgid "Settings"
 msgstr ""
 
@@ -893,7 +898,9 @@ msgstr ""
 #: ../bpl-tools/Components/Background/options.js:26
 #: ../bpl-tools/Components/Typography/options.js:17
 #: ../bpl-tools/utils/options.js:82
-#: src/blocks/portfolio/utils/options.js:54
+#: src/admin/utils/data.js:364
+#: src/admin/utils/data.js:363
+#: src/blocks/portfolio/utils/options.js:73
 msgid "Default"
 msgstr ""
 
@@ -969,6 +976,7 @@ msgstr ""
 
 #: ../bpl-tools/Components/Background/Background.js:61
 #: ../bpl-tools/Components/SolidBackground/SolidBackground.js:53
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:109
 msgid "Type:"
 msgstr ""
 
@@ -980,7 +988,7 @@ msgstr ""
 #: ../bpl-tools/Components/SeparatorControl/SeparatorControl.js:51
 #: ../bpl-tools/Components/ShadowControl/ShadowControl.js:94
 #: ../bpl-tools/Components/SolidBackground/SolidBackground.js:58
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:266
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:398
 msgid "Color:"
 msgstr ""
 
@@ -1039,12 +1047,12 @@ msgid "Theme Colors"
 msgstr ""
 
 #: ../bpl-tools/Components/ColorsControl/ColorsControl.js:27
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:289
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:436
 msgid "Colors:"
 msgstr ""
 
 #: ../bpl-tools/Components/ColorsControl/ColorsControl.js:69
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:144
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:231
 msgid "Background:"
 msgstr ""
 
@@ -1053,7 +1061,7 @@ msgid "Background Color:"
 msgstr ""
 
 #: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:20
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:73
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:421
 msgid "Border:"
 msgstr ""
 
@@ -1092,7 +1100,7 @@ msgid "Radius:"
 msgstr ""
 
 #: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:22
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:241
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:298
 msgid "Image:"
 msgstr ""
 
@@ -1109,7 +1117,7 @@ msgstr ""
 #: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:112
 #: ../bpl-tools/Components/ItemsPanel/Sortable.js:165
 #: ../bpl-tools/Components/ShadowControl/ShadowControl.js:99
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:302
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:359
 msgid "Remove"
 msgstr ""
 
@@ -1304,12 +1312,12 @@ msgstr ""
 #: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:107
 #: ../bpl-tools/Components/ItemsPanel/Sortable.js:163
 #: ../bpl-tools/Components/ShadowControl/ShadowControl.js:101
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:312
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:369
 msgid "Duplicate"
 msgstr ""
 
 #: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:31
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:138
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:225
 msgid "Item"
 msgstr ""
 
@@ -1458,7 +1466,7 @@ msgid "Separator"
 msgstr ""
 
 #: ../bpl-tools/Components/SeparatorControl/SeparatorControl.js:41
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:163
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:259
 msgid "Height:"
 msgstr ""
 
@@ -1467,6 +1475,7 @@ msgid "Add New Shadow"
 msgstr ""
 
 #: ../bpl-tools/Components/ShadowControl/ShadowControl.js:68
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:249
 msgid "Shadow:"
 msgstr ""
 
@@ -1527,6 +1536,7 @@ msgid "Letter Spacing:"
 msgstr ""
 
 #: ../bpl-tools/Components/Typography/Typography.js:28
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:392
 msgid "Typography:"
 msgstr ""
 
@@ -1591,6 +1601,7 @@ msgid "Flip Down"
 msgstr ""
 
 #: ../bpl-tools/utils/options.js:103
+#: src/blocks/portfolio/utils/options.js:10
 msgid "Zoom In"
 msgstr ""
 
@@ -1611,6 +1622,7 @@ msgid "Zoom In Right"
 msgstr ""
 
 #: ../bpl-tools/utils/options.js:108
+#: src/blocks/portfolio/utils/options.js:11
 msgid "Zoom Out"
 msgstr ""
 
@@ -1663,6 +1675,7 @@ msgid "Top"
 msgstr ""
 
 #: ../bpl-tools/utils/options.js:29
+#: src/blocks/portfolio/utils/options.js:25
 msgid "Right"
 msgstr ""
 
@@ -1671,6 +1684,7 @@ msgid "Bottom"
 msgstr ""
 
 #: ../bpl-tools/utils/options.js:31
+#: src/blocks/portfolio/utils/options.js:23
 msgid "Left"
 msgstr ""
 
@@ -1774,6 +1788,100 @@ msgstr ""
 msgid "Flip Left"
 msgstr ""
 
+#: src/admin/Components/BlockList.js:37
+msgid "All Blocks"
+msgstr ""
+
+#: src/admin/Components/BlockList.js:44
+msgid "Search..."
+msgstr ""
+
+#: src/admin/Components/BlockList.js:45
+msgid "Search blocks"
+msgstr ""
+
+#: src/admin/Components/BlockList.js:74
+msgid "No blocks found matching your search..."
+msgstr ""
+
+#: src/admin/Components/Demos.js:103
+#. 1: Number of demos, 2: Demo category name.
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/Components/Demos.js:112
+#. %d: Number of demos. <search /> is replaced with the search term.
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/Components/Demos.js:119
+#. %d: Number of demos.
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/Components/Demos.js:146
+#: src/admin/Components/ProBlocks.js:42
+#. %s: Name of a demo of the separate Portfolio Block Pro plugin.
+msgid "%s (Pro)"
+msgstr ""
+
+#: src/admin/Components/Demos.js:150
+msgid "Open demo"
+msgstr ""
+
+#: src/admin/Components/Demos.js:158
+msgid "Live Demos"
+msgstr ""
+
+#: src/admin/Components/Demos.js:161
+#. %s: Plugin name.
+msgid "See the %s in action"
+msgstr ""
+
+#: src/admin/Components/Demos.js:164
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: src/admin/Components/Demos.js:173
+msgid "Search demos…"
+msgstr ""
+
+#: src/admin/Components/Demos.js:190
+#: src/template-library/Library/Sidebar.js:49
+msgid "All"
+msgstr ""
+
+#: src/admin/Components/Demos.js:202
+msgid "No demos found"
+msgstr ""
+
+#: src/admin/Components/Demos.js:203
+msgid "Try a different search or category."
+msgstr ""
+
+#: src/admin/Components/Demos.js:209
+msgid "Demos of Portfolio Block Pro"
+msgstr ""
+
+#: src/admin/Components/Demos.js:210
+msgid ""
+"These demos show themes and blocks of Portfolio Block Pro, a separate "
+"plugin. They are not included in this plugin."
+msgstr ""
+
+#: src/admin/Components/Demos.js:94
+#. 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/admin/Components/GoogleFontsSetting.js:52
 msgid ""
 "Load fonts saved in a Portfolio block from Google Fonts "
@@ -1804,204 +1912,692 @@ msgstr ""
 msgid "Nothing is loaded from Google."
 msgstr ""
 
-#: src/admin/post.js:11
-#: src/shortcode/FrontShortCode.js:70
-msgid "Copy To Clipboard"
+#: src/admin/Components/Header.js:20
+msgid "Our Plugins"
 msgstr ""
 
+#: src/admin/Components/Header.js:26
+msgid "Upgrade Pro"
+msgstr ""
+
+#: src/admin/Components/Layout.js:11
+msgid "Feature Comparison"
+msgstr ""
+
+#: src/admin/Components/Layout.js:7
+msgid "Welcome"
+msgstr ""
+
+#: src/admin/Components/Layout.js:8
+msgid "Blocks"
+msgstr ""
+
+#: src/admin/Components/Layout.js:9
+msgid "Demos"
+msgstr ""
+
+#: src/admin/Components/ProBlocks.js:23
+msgid "Blocks in Portfolio Block Pro"
+msgstr ""
+
+#: src/admin/Components/ProBlocks.js:26
+msgid ""
+"Portfolio Block Pro is a separate plugin. These blocks come with it and are "
+"not part of this plugin."
+msgstr ""
+
+#: src/admin/Components/ProBlocks.js:55
+#. %s: Name of a block of Portfolio Block Pro.
+msgid "%s: live demo (opens in a new tab)"
+msgstr ""
+
+#: src/admin/Components/ProBlocks.js:66
+msgid "See Pricing"
+msgstr ""
+
+#: src/admin/Components/Welcome.js:51
+msgid "Free Plan"
+msgstr ""
+
+#: src/admin/Components/Welcome.js:55
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: src/admin/post.js:16
 #: src/admin/post.js:9
 #: src/shortcode/FrontShortCode.js:25
 msgid "Copied Successfully!"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:124
+#: src/admin/post.js:19
+#: src/admin/post.js:11
+#: src/shortcode/FrontShortCode.js:70
+msgid "Copy To Clipboard"
+msgstr ""
+
+#: src/admin/utils/blocks.js:101
+#: src/admin/utils/data.js:495
+msgid "Video Showreel"
+msgstr ""
+
+#: src/admin/utils/blocks.js:107
+#: src/admin/utils/data.js:441
+msgid "3D Carousel Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:113
+#: src/admin/utils/data.js:501
+msgid "Video Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:119
+#: src/admin/utils/data.js:483
+msgid "Client Proofing"
+msgstr ""
+
+#: src/admin/utils/blocks.js:125
+#: src/admin/utils/data.js:453
+msgid "Interactive Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:131
+#: src/admin/utils/data.js:459
+msgid "Horizontal Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:137
+#: src/admin/utils/data.js:471
+msgid "Slide Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:143
+#: src/admin/utils/data.js:465
+msgid "Pinterest Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:149
+#: src/admin/utils/data.js:489
+msgid "Portfolio Studio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:155
+#: src/admin/utils/data.js:477
+msgid "Case File"
+msgstr ""
+
+#: src/admin/utils/blocks.js:161
+#: src/admin/utils/data.js:507
+msgid "Lead Form"
+msgstr ""
+
+#: src/admin/utils/blocks.js:167
+#: src/admin/utils/data.js:513
+msgid "Project Showcase"
+msgstr ""
+
+#: src/admin/utils/blocks.js:36
+#: src/admin/utils/data.js:89
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:80
+msgid "Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:53
+#: src/admin/utils/data.js:429
+msgid "Dynamic Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:59
+#: src/admin/utils/data.js:435
+msgid "Case Study"
+msgstr ""
+
+#: src/admin/utils/blocks.js:65
+#: src/admin/utils/data.js:399
+msgid "Developer Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:71
+#: src/admin/utils/data.js:405
+msgid "Fashion Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:77
+#: src/admin/utils/data.js:411
+msgid "Marketing Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:83
+#: src/admin/utils/data.js:417
+msgid "Photography Portfolio"
+msgstr ""
+
+#: src/admin/utils/blocks.js:89
+#: src/admin/utils/data.js:423
+msgid "Resume Builder"
+msgstr ""
+
+#: src/admin/utils/blocks.js:95
+#: src/admin/utils/data.js:447
+msgid "Before After"
+msgstr ""
+
+#: src/admin/utils/data.js:108
+msgid "Add the Block"
+msgstr ""
+
+#: src/admin/utils/data.js:109
+msgid ""
+"Click <strong>+</strong> in the Gutenberg editor and search for "
+"<strong>Portfolio</strong>."
+msgstr ""
+
+#: src/admin/utils/data.js:110
+msgid "Open Editor"
+msgstr ""
+
+#: src/admin/utils/data.js:114
+msgid "Choose Template & Customize"
+msgstr ""
+
+#: src/admin/utils/data.js:115
+msgid ""
+"Choose between Default, Masonry, or Card Hover layouts, and configure "
+"styles in the settings sidebar."
+msgstr ""
+
+#: src/admin/utils/data.js:119
+msgid "Publish Portfolio"
+msgstr ""
+
+#: src/admin/utils/data.js:120
+msgid "Publish your post or page to showcase your portfolio beautifully."
+msgstr ""
+
+#: src/admin/utils/data.js:126
+msgid "Shortcode"
+msgstr ""
+
+#: src/admin/utils/data.js:136
+msgid "Create a Portfolio"
+msgstr ""
+
+#: src/admin/utils/data.js:137
+msgid ""
+"Go to <strong>Portfolios -> Add New Portfolio</strong> to create and save a "
+"new portfolio post."
+msgstr ""
+
+#: src/admin/utils/data.js:138
+msgid "Add Portfolio"
+msgstr ""
+
+#: src/admin/utils/data.js:143
+msgid ""
+"Go to the <strong>Portfolios</strong> list page and copy the generated "
+"shortcode e.g., <code>[pfb id=\"123\"]</code>."
+msgstr ""
+
+#: src/admin/utils/data.js:144
+msgid "View Portfolios"
+msgstr ""
+
+#: src/admin/utils/data.js:148
+msgid "Paste Shortcode"
+msgstr ""
+
+#: src/admin/utils/data.js:149
+msgid "Paste your copied shortcode into any page, post, or widget text area."
+msgstr ""
+
+#: src/admin/utils/data.js:153
+msgid "Save Page"
+msgstr ""
+
+#: src/admin/utils/data.js:154
+msgid ""
+"Save or update the page to see the interactive portfolio load on the "
+"frontend."
+msgstr ""
+
+#: src/admin/utils/data.js:160
+msgid "Elementor"
+msgstr ""
+
+#: src/admin/utils/data.js:164
+msgid "Copy Shortcode"
+msgstr ""
+
+#: src/admin/utils/data.js:165
+msgid ""
+"Create and configure your portfolio, then copy the shortcode <code>[pfb "
+"id=\"123\"]</code> from the list."
+msgstr ""
+
+#: src/admin/utils/data.js:169
+msgid "Open Elementor"
+msgstr ""
+
+#: src/admin/utils/data.js:170
+msgid "Open any page or post with the Elementor Editor."
+msgstr ""
+
+#: src/admin/utils/data.js:174
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: src/admin/utils/data.js:175
+msgid ""
+"Search for the <strong>Shortcode</strong> widget in the Elementor panel and "
+"drag it to your section."
+msgstr ""
+
+#: src/admin/utils/data.js:179
+msgid "Paste and Save"
+msgstr ""
+
+#: src/admin/utils/data.js:180
+msgid "Paste your portfolio shortcode into the widget settings and save the page."
+msgstr ""
+
+#: src/admin/utils/data.js:188
+msgid "View More Changelogs"
+msgstr ""
+
+#: src/admin/utils/data.js:356
+msgid "See All Demos"
+msgstr ""
+
+#: src/admin/utils/data.js:361
+msgid "Portfolio block"
+msgstr ""
+
+#: src/admin/utils/data.js:368
+#: src/admin/utils/data.js:367
+#: src/blocks/portfolio/utils/options.js:80
+msgid "Masonry Grid"
+msgstr ""
+
+#: src/admin/utils/data.js:372
+#: src/admin/utils/data.js:371
+#: src/blocks/portfolio/utils/options.js:87
+msgid "Card Hover"
+msgstr ""
+
+#: src/admin/utils/data.js:376
+msgid "Split Screen"
+msgstr ""
+
+#: src/admin/utils/data.js:381
+msgid "Slider"
+msgstr ""
+
+#: src/admin/utils/data.js:386
+msgid "Minimal List"
+msgstr ""
+
+#: src/admin/utils/data.js:391
+msgid "Stacked Cards"
+msgstr ""
+
+#: src/admin/utils/data.js:47
+msgid ""
+"A lightweight WordPress block plugin that lets you create and showcase your "
+"work portfolio beautifully. It adds a “Portfolio” block to the Gutenberg "
+"editor, supporting all image types for a professional presentation of your "
+"projects."
+msgstr ""
+
+#: src/admin/utils/data.js:525
+msgid "Buy Now ➜"
+msgstr ""
+
+#: src/admin/utils/data.js:533
+msgid "Grid, Masonry & Hover Layouts"
+msgstr ""
+
+#: src/admin/utils/data.js:534
+msgid "Unlimited Filter Categories"
+msgstr ""
+
+#: src/admin/utils/data.js:535
+msgid "Images, Titles & Links per Item"
+msgstr ""
+
+#: src/admin/utils/data.js:536
+msgid "Add, Duplicate & Delete Items"
+msgstr ""
+
+#: src/admin/utils/data.js:537
+msgid "Responsive Columns & Spacing"
+msgstr ""
+
+#: src/admin/utils/data.js:538
+msgid "Colors, Borders & Overlay Styles"
+msgstr ""
+
+#: src/admin/utils/data.js:539
+msgid "Typography, Hover Effects & Button Styles"
+msgstr ""
+
+#: src/admin/utils/data.js:540
+msgid "Lightbox Gallery with Zoom & Slideshow"
+msgstr ""
+
+#: src/admin/utils/data.js:541
+msgid "ShortCode to use Portfolio Block anywhere"
+msgstr ""
+
+#: src/admin/utils/data.js:573
+msgid "Split, Slider & Stacked Layouts"
+msgstr ""
+
+#: src/admin/utils/data.js:574
+msgid "Autoplay & Loop Slider Options"
+msgstr ""
+
+#: src/admin/utils/data.js:575
+msgid "20 Specialized Portfolio Blocks"
+msgstr ""
+
+#: src/admin/utils/data.js:576
+msgid "Image Protection & Age Verification"
+msgstr ""
+
+#: src/admin/utils/data.js:577
+msgid "Priority Pro Support"
+msgstr ""
+
+#: src/admin/utils/data.js:588
+msgid "All portfolios (the Portfolio post type)"
+msgstr ""
+
+#: src/admin/utils/data.js:589
+msgid ""
+"Plugin settings: Google Fonts, Template Library connection and disabled "
+"blocks"
+msgstr ""
+
+#: src/admin/utils/data.js:590
+msgid "Favorite templates and cached template lists"
+msgstr ""
+
+#: src/admin/utils/data.js:80
+msgid "Start Now"
+msgstr ""
+
+#: src/admin/utils/data.js:88
+msgid "Gutenberg Block"
+msgstr ""
+
+#: src/admin/utils/data.js:90
+msgid "Filterable Gallery"
+msgstr ""
+
+#: src/admin/utils/data.js:92
+msgid "Features"
+msgstr ""
+
+#: src/admin/utils/data.js:98
+msgid "Gutenberg"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:170
 msgid "Themes:"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:129
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:175
 msgid "Changing the theme also changes some settings."
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:138
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:184
 msgid "Add or Remove Categories"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:155
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:201
 msgid "Leave this field empty to hide the 'All Category' button."
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:165
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:211
 #. %d: Category number.
 msgid "Cat %d:"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:179
-msgid "Remove this category"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:220
-msgid "Add New Category"
-msgstr ""
-
 #: src/blocks/portfolio/Components/Backend/Settings/General/General.js:227
-msgid "Add or Remove Portfolio"
+msgid "Another category already has this name."
 msgstr ""
 
 #: src/blocks/portfolio/Components/Backend/Settings/General/General.js:236
+msgid "Remove this category"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:277
+msgid "Add New Category"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:284
+msgid "Add or Remove Portfolio"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:293
 #. %d: Portfolio item number.
 msgid "Portfolio No %d:"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:247
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:304
 msgid "Enter Image URL"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:253
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:310
 msgid "Image Height:"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:261
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:318
 msgid "Title:"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:268
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:325
 msgid "Link:"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:274
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:331
 msgid "Select Categories:"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:324
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:381
 msgid "Add New Portfolio"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:330
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:387
 msgid "Layout Settings"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:334
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:391
 msgid "Columns:"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:350
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:407
+msgid "Column Gap (px):"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:416
+msgid "Row Gap (px):"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:425
 msgid "Link Settings"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:357
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:432
 msgid "Text:"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:373
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:448
 msgid "Open links in new tab"
 msgstr ""
 
+#: src/blocks/portfolio/Components/Backend/Settings/General/General.js:99
+#. %d: Number of the new portfolio item.
+msgid "Portfolio %d"
+msgstr ""
+
 #: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:105
-msgid "Margin:"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:124
-msgid "Button Colors"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:130
-msgid "Button Hover/Active Colors"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:172
-msgid "Enable Link in preview"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:182
-msgid "Title"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:190
-msgid "Title Styles:"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:219
-msgid "Background Overlay:"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:238
-msgid "Category Text"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:261
-msgid "Link"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:285
-msgid "Icon"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:304
-msgid "Hover Colors:"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:56
-msgid "Portfolio"
-msgstr ""
-
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:81
 msgid "Filter/Categories"
 msgstr ""
 
-#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:85
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:113
+msgid "Filter type"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:120
+msgid "Position:"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:129
+msgid "Gap:"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:133
+msgid "Filter gap"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:140
 msgid "Padding:"
 msgstr ""
 
-#: src/blocks/portfolio/utils/options.js:10
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:160
+msgid "Margin:"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:187
+msgid "Button Padding:"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:197
+msgid "Button Radius:"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:205
+msgid "Button Typography:"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:211
+msgid "Button Colors"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:217
+msgid "Button Hover/Active Colors"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:268
+msgid "Hover Effect:"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:277
+msgid "Enable Link in preview"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:296
+msgid "Title"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:304
+msgid "Title Styles:"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:333
+msgid "Background Overlay:"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:358
+msgid "Category Text"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:387
+msgid "Link"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:417
+msgid "Icon"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:428
+msgid "Border Radius:"
+msgstr ""
+
+#: src/blocks/portfolio/Components/Backend/Settings/Style/Style.js:451
+msgid "Hover Colors:"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:12
+msgid "Rotate In"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:13
+msgid "Rotate Out"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:14
+msgid "Shine"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:18
+msgid "Buttons"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:19
+msgid "Dropdown"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:24
+msgid "Center"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:29
 msgid "General"
 msgstr ""
 
-#: src/blocks/portfolio/utils/options.js:11
+#: src/blocks/portfolio/utils/options.js:30
 msgid "Style"
 msgstr ""
 
-#: src/blocks/portfolio/utils/options.js:15
+#: src/blocks/portfolio/utils/options.js:34
 msgid "Short"
 msgstr ""
 
-#: src/blocks/portfolio/utils/options.js:16
+#: src/blocks/portfolio/utils/options.js:35
 msgid "Medium"
 msgstr ""
 
-#: src/blocks/portfolio/utils/options.js:17
+#: src/blocks/portfolio/utils/options.js:36
 msgid "Tall"
-msgstr ""
-
-#: src/blocks/portfolio/utils/options.js:22
-msgid "Blue to Cyan"
-msgstr ""
-
-#: src/blocks/portfolio/utils/options.js:26
-msgid "Amber to Orange"
-msgstr ""
-
-#: src/blocks/portfolio/utils/options.js:30
-msgid "Green to Emerald"
-msgstr ""
-
-#: src/blocks/portfolio/utils/options.js:34
-msgid "Violet to Fuchsia"
-msgstr ""
-
-#: src/blocks/portfolio/utils/options.js:38
-msgid "Rose to Pink"
 msgstr ""
 
 #: src/blocks/portfolio/utils/options.js:4
 msgid "Overlay Top"
 msgstr ""
 
-#: src/blocks/portfolio/utils/options.js:42
-msgid "Slate to Zinc"
+#: src/blocks/portfolio/utils/options.js:41
+msgid "Blue to Cyan"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:45
+msgid "Amber to Orange"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:49
+msgid "Green to Emerald"
 msgstr ""
 
 #: src/blocks/portfolio/utils/options.js:5
 msgid "Overlay Center"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:53
+msgid "Violet to Fuchsia"
+msgstr ""
+
+#: src/blocks/portfolio/utils/options.js:57
+msgid "Rose to Pink"
 msgstr ""
 
 #: src/blocks/portfolio/utils/options.js:6
@@ -2009,11 +2605,7 @@ msgid "Overlay Bottom"
 msgstr ""
 
 #: src/blocks/portfolio/utils/options.js:61
-msgid "Masonry Grid"
-msgstr ""
-
-#: src/blocks/portfolio/utils/options.js:68
-msgid "Card Hover"
+msgid "Slate to Zinc"
 msgstr ""
 
 #: src/shortcode/FrontShortCode.js:114
@@ -2138,10 +2730,6 @@ msgstr ""
 msgid "An administrator can connect them."
 msgstr ""
 
-#: src/template-library/Library/Sidebar.js:49
-msgid "All"
-msgstr ""
-
 #: src/template-library/Library/Sidebar.js:65
 msgid "Search templates…"
 msgstr ""
@@ -2191,10 +2779,10 @@ msgstr ""
 msgid "Could not save your choice. Please try again."
 msgstr ""
 
-#: src/template-library/TemplateLibrary.js:44
+#: src/template-library/TemplateLibrary.js:46
 msgid "Template Library"
 msgstr ""
 
-#: src/template-library/TemplateLibrary.js:45
+#: src/template-library/TemplateLibrary.js:47
 msgid "Portfolio Templates"
 msgstr ""

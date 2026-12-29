@@ -21,7 +21,7 @@ class CustomColumn {
 	function managePFBPostsCustomColumns($column_name, $post_ID){
 		if ('shortcode' === $column_name) {
 			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-				<input value="[pfb id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')">
+				<input value="[pfb id=' . esc_attr($post_ID) . ']" aria-label="' . esc_attr__('Shortcode', 'portfolio-block') . '" readonly>
 				<span class="tooltip">' . esc_html__('Copy To Clipboard', 'portfolio-block') . '</span>
 			</div>';
 		}

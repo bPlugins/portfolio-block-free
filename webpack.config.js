@@ -3,6 +3,7 @@ const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const MaxLineLengthPlugin = require("./build-tools/max-line-length-plugin");
+const TidyCssPlugin = require("./build-tools/tidy-css-plugin");
 
 /**
  * Minified output, but wrapped instead of one endless line.
@@ -59,6 +60,8 @@ module.exports = {
   plugins: [
     ...plugins,
     new ESLintPlugin(),
+    // Removes unused shared styles and limits general ones to this plugin.
+    new TidyCssPlugin(),
     /*
      * Guards the Terser max_line_len setting that keeps the bundle
      * reviewable. Losing it still gives a working build; the release would
@@ -68,6 +71,13 @@ module.exports = {
   ],
   resolve: {
     ...defaultConfig.resolve,
+    // The packages bpl-tools imports are this plugin's devDependencies. bpl-tools
+    // sits next to the plugin, where Node would not look into the plugin's
+    // node_modules, so it is named here as the last place to look.
+    modules: [
+      ...(defaultConfig.resolve?.modules || ["node_modules"]),
+      path.resolve(__dirname, "node_modules"),
+    ],
     alias: {
       ...defaultConfig.resolve?.alias,
       // bpl-tools has its own, older Immer. Every import, bpl-tools' included,
@@ -92,6 +102,18 @@ module.exports = {
         // src/blocks/portfolio/index.js imports that stylesheet directly.
         test: /[\\/]bpl-tools[\\/]Components[\\/]index\.js$/,
         sideEffects: false,
+      },
+      {
+        // Limits Peekbox's `.peekbox` rules to its own <dialog>.
+        test: /[\\/]peekbox[\\/]dist[\\/]peekbox\.css$/,
+        enforce: "pre",
+        use: path.resolve(__dirname, "build-tools/scope-peekbox-css.js"),
+      },
+      {
+        // Leaves out two dashboard icons this plugin does not use.
+        test: /[\\/]bpl-tools[\\/]Admin[\\/]utils[\\/]icons\.js$/,
+        enforce: "pre",
+        use: path.resolve(__dirname, "build-tools/drop-unused-icons.js"),
       },
     ],
   },

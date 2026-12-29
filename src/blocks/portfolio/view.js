@@ -14,7 +14,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const portfolioEls = document.querySelectorAll(".wp-block-pfb-portfolio");
 
   portfolioEls.forEach((portfolioEl) => {
-    const attributes = JSON.parse(portfolioEl.dataset.attributes);
+    let attributes;
+
+    // A wrapper with missing or damaged data is skipped, so the other
+    // portfolios on the page are still drawn.
+    try {
+      attributes = JSON.parse(portfolioEl.dataset.attributes);
+    } catch {
+      return;
+    }
 
     createRoot(portfolioEl).render(
       <>

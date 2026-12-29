@@ -99,13 +99,24 @@ function portfolio_block_uninstall_site($pro_installed) {
 
 	/*
 	 * Options the opt-in SDK (Freemius Lite), or an older version of it, keeps
-	 * for this plugin only. The shared options of that SDK and of the full
-	 * Freemius SDK (fs_lite_accounts, fs_lite_unique_id, unique_id, fs_accounts
-	 * and the other fs_* options) belong to every plugin that uses them and are
-	 * never touched.
+	 * for this plugin only. The options of the full Freemius SDK (unique_id,
+	 * fs_accounts and the other fs_* options) belong to every plugin that uses
+	 * them and are never touched.
 	 */
 	foreach (['portfolio-block-redirect', 'portfolio-block-opt_in', 'portfolio-block-info-check', 'portfolio-block-marketing-allowed'] as $portfolio_block_option) {
 		delete_option($portfolio_block_option);
+	}
+
+	/*
+	 * This plugin's own entries in the option Freemius Lite shares between
+	 * plugins (fs_lite_accounts). Other plugins' entries are kept; the shared
+	 * options go only when no plugin has an entry left. Nothing is sent.
+	 */
+	$portfolio_block_fs_uninstall = __DIR__ . '/vendor/freemius-lite/inc/Uninstall.php';
+
+	if (file_exists($portfolio_block_fs_uninstall)) {
+		require_once $portfolio_block_fs_uninstall;
+		fs_lite_uninstall('portfolio-block');
 	}
 
 	/*

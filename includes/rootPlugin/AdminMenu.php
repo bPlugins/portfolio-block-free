@@ -57,13 +57,13 @@ class AdminMenu  {
         // Bundled with the plugin, so the dashboard loads no image from another server.
         'logo' => PORTFOLIO_BLOCK_DIR_URL . 'public/images/banner-icon.svg',
         'adminUrl' => admin_url() ,
-        'nonce' => wp_create_nonce( 'pfb_admin_nonce' ),
+        'nonce' => wp_create_nonce( 'portfolio_block_admin' ),
         'action' => 'portfolio_block_get_blocks',
         // Settings page (see includes/rootPlugin/Options.php).
         'googleFonts' => Options::googleFonts(),
         'deleteDataOnUninstall' => Options::get( 'delete_data' ),
         'settingsNonce' => wp_create_nonce( Options::NONCE ),
-    ])); ?>'>
+    ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)); ?>'>
 </div>
 <?php
         }

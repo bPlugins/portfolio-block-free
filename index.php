@@ -7,7 +7,7 @@
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.txt 
  * Text Domain: portfolio-block
  * Requires at least: 6.5
  * Requires PHP: 7.4
@@ -16,7 +16,7 @@
 // ABS PATH 
 if (!defined('ABSPATH')) {
 	exit;
-}  
+}   
 
 if (function_exists('pfb_fs')) {
 	pfb_fs()->set_basename(true, __FILE__);
@@ -34,63 +34,61 @@ if (function_exists('pfb_fs')) {
 	 */
 
 	// Constant
-	define('PORTFOLIO_BLOCK_PLUGIN_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.3.1');
+	define('PORTFOLIO_BLOCK_PLUGIN_VERSION', '2.3.1');
 	define('PORTFOLIO_BLOCK_DIR_URL', plugin_dir_url(__FILE__));
 	define('PORTFOLIO_BLOCK_DIR_PATH', plugin_dir_path(__FILE__));
 	define('PORTFOLIO_BLOCK_PLUGIN_BASENAME', plugin_basename(__FILE__));
 
-	if (!class_exists('Portfolio_Block_FS_Handoff')) {
-		/**
-		 * Wraps the opt-in SDK object that pfb_fs() returns.
-		 *
-		 * Portfolio Block Pro's main file starts with
-		 *   if (function_exists('pfb_fs')) { pfb_fs()->set_basename(true, __FILE__); } else { ...load Pro... }
-		 * In the request that activates Pro while this plugin is active, that
-		 * call reaches this object. The SDK's own set_basename() deactivated
-		 * both copies, Pro included, so Pro switched itself off again.
-		 *
-		 * Here set_basename() does nothing: this plugin deactivates no plugin,
-		 * itself included. From the next page load Pro is loaded first and
-		 * this plugin stays idle (see the function_exists('pfb_fs') check
-		 * above); it takes over again if Pro is deactivated. Every other call
-		 * goes to the SDK object unchanged.
-		 */
-		class Portfolio_Block_FS_Handoff
+	/**
+	 * Wraps the opt-in SDK object that pfb_fs() returns.
+	 *
+	 * Portfolio Block Pro's main file starts with
+	 *   if (function_exists('pfb_fs')) { pfb_fs()->set_basename(true, __FILE__); } else { ...load Pro... }
+	 * In the request that activates Pro while this plugin is active, that
+	 * call reaches this object. The SDK's own set_basename() deactivated
+	 * both copies, Pro included, so Pro switched itself off again.
+	 *
+	 * Here set_basename() does nothing: this plugin deactivates no plugin,
+	 * itself included. From the next page load Pro is loaded first and
+	 * this plugin stays idle (see the function_exists('pfb_fs') check
+	 * above); it takes over again if Pro is deactivated. Every other call
+	 * goes to the SDK object unchanged.
+	 */
+	class Portfolio_Block_FS_Handoff
+	{
+		/** @var object The opt-in SDK object. */
+		private $fs;
+
+		public function __construct($fs)
 		{
-			/** @var object The opt-in SDK object. */
-			private $fs;
+			$this->fs = $fs;
+		}
 
-			public function __construct($fs)
-			{
-				$this->fs = $fs;
-			}
+		/**
+		 * Does nothing; see the class comment.
+		 *
+		 * @param bool   $is_premium Unused.
+		 * @param string $file       Unused; Pro's main plugin file.
+		 * @return void
+		 */
+		public function set_basename($is_premium, $file) // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Signature Pro calls.
+		{
+		}
 
-			/**
-			 * Does nothing; see the class comment.
-			 *
-			 * @param bool   $is_premium Unused.
-			 * @param string $file       Unused; Pro's main plugin file.
-			 * @return void
-			 */
-			public function set_basename($is_premium, $file) // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Signature Pro calls.
-			{
-			}
+		/**
+		 * Whether the full Freemius SDK answers these calls instead of Freemius
+		 * Lite, because another active plugin loaded it first.
+		 *
+		 * @return bool
+		 */
+		public function is_full_sdk()
+		{
+			return $this->fs instanceof \Freemius;
+		}
 
-			/**
-			 * Whether the full Freemius SDK answers these calls instead of Freemius
-			 * Lite, because another active plugin loaded it first.
-			 *
-			 * @return bool
-			 */
-			public function is_full_sdk()
-			{
-				return $this->fs instanceof \Freemius;
-			}
-
-			public function __call($name, $arguments)
-			{
-				return $this->fs->$name(...$arguments);
-			}
+		public function __call($name, $arguments)
+		{
+			return $this->fs->$name(...$arguments);
 		}
 	}
 
@@ -181,7 +179,6 @@ if (function_exists('pfb_fs')) {
 		}
 	}
 
-	require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/utils/functions.php';
 	require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/plugin.php';
 
 }

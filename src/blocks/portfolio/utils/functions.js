@@ -1,5 +1,7 @@
 import { produce } from "immer";
 
+import { defaultLinkText } from "./linkText";
+
 export const themeSwitch = (theme = "", attributes) =>
   produce(attributes, (draft) => {
     draft["theme"] = theme;
@@ -26,7 +28,7 @@ export const themeSwitch = (theme = "", attributes) =>
         draft["titleColor"] = "#fff";
         draft["portfolioBlock"]["linkSettings"] = {
           openInNewTab: true,
-          text: "View Project",
+          text: defaultLinkText("viewProject"),
         };
 
         draft["portfolioStyles"]["item"] = {
@@ -100,7 +102,7 @@ export const themeSwitch = (theme = "", attributes) =>
         draft["titleColor"] = "#111827";
         draft["portfolioBlock"]["linkSettings"] = {
           openInNewTab: true,
-          text: "Explore",
+          text: defaultLinkText("explore"),
         };
 
         draft["portfolioStyles"]["item"] = {
@@ -222,7 +224,7 @@ export const themeSwitch = (theme = "", attributes) =>
         draft["titleColor"] = "#fff";
         draft["portfolioBlock"]["linkSettings"] = {
           openInNewTab: true,
-          text: "View Project",
+          text: defaultLinkText("viewProject"),
         };
 
         draft["portfolioStyles"]["item"] = {

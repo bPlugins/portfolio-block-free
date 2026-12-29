@@ -5,7 +5,9 @@
  * A template that keeps pointing at the template server renders until that
  * server moves, so on import every image on a bPlugins template host is
  * downloaded once, checked to be a real image, and swapped for the local copy.
- * Images anywhere else keep their URL. The hash meta is what stops the same picture
+ * One that is not copied is replaced by the plugin's own sample image, so an
+ * imported page never loads images from those hosts. Images anywhere else keep
+ * their URL. The hash meta is what stops the same picture
  * being downloaded again on the second import.
  *
  * @package Portfolio_Block
@@ -43,7 +45,8 @@ class Image {
 	 * @return string
 	 */
 	public function maybe_import_images($content) {
-		preg_match_all('#\bhttps?://[^,\s()<>]+(?:\([\w\d]+\)|([^,[:punct:]\s]|/))#', $content, $match);
+		// Quotes end a URL, so src="….jpg"/> is read without its closing "/.
+		preg_match_all('#\bhttps?://[^,\s()<>"\']+(?:\([\w\d]+\)|([^,[:punct:]\s]|/))#', $content, $match);
 
 		$all_links = array_unique($match[0]);
 
@@ -53,6 +56,7 @@ class Image {
 
 		$link_mapping = [];
 		$image_links  = [];
+		$sized_links  = [];
 
 		foreach ($all_links as $link) {
 			if (!$this->is_valid_image($link)) {
@@ -68,6 +72,8 @@ class Image {
 				false === strpos($link, '-1024x')
 			) {
 				$image_links[] = $link;
+			} else {
+				$sized_links[] = $link;
 			}
 		}
 
@@ -75,6 +81,16 @@ class Image {
 			$downloaded = $this->import(['url' => $image_url, 'id' => 0]);
 
 			$link_mapping[$image_url] = $downloaded['url'];
+		}
+
+		// A generated size shows the local copy of its full file, when the
+		// template has that one too.
+		foreach ($sized_links as $sized_url) {
+			$full_url = preg_replace('/-\d+x\d+(?=\.\w+$)/', '', $sized_url);
+
+			if (isset($link_mapping[$full_url])) {
+				$link_mapping[$sized_url] = $link_mapping[$full_url];
+			}
 		}
 
 		foreach ($link_mapping as $old_url => $new_url) {
@@ -94,6 +110,77 @@ class Image {
 	}
 
 	/**
+	 * Swap every image still on a bPlugins template host for the sample image
+	 * that ships with the plugin.
+	 *
+	 * Run after the import step, for every user: some may not upload files, a
+	 * download can fail, and the generated sizes are not downloaded. Without it
+	 * the visitors of the page would load those images from the template server.
+	 *
+	 * @param string $content Serialised block markup.
+	 * @return string The same markup, untouched when it names none of the hosts.
+	 */
+	public function replace_remote_images($content) {
+		if (!preg_match($this->remote_host_pattern(), $content)) {
+			return $content;
+		}
+
+		return serialize_blocks($this->replace_in_blocks(parse_blocks($content)));
+	}
+
+	/**
+	 * Works on parsed blocks, because the block comments write some characters
+	 * of a URL ("--", "&") as JSON escapes.
+	 *
+	 * @param array[] $blocks Parsed blocks.
+	 * @return array[]
+	 */
+	private function replace_in_blocks($blocks) {
+		foreach ($blocks as $i => $block) {
+			$blocks[$i]['attrs']        = $this->replace_in_value($block['attrs']);
+			$blocks[$i]['innerHTML']    = $this->replace_in_value($block['innerHTML']);
+			$blocks[$i]['innerContent'] = $this->replace_in_value($block['innerContent']);
+			$blocks[$i]['innerBlocks']  = $this->replace_in_blocks($block['innerBlocks']);
+		}
+
+		return $blocks;
+	}
+
+	/**
+	 * @param mixed $value An attribute value, some HTML, or a list of either.
+	 * @return mixed
+	 */
+	private function replace_in_value($value) {
+		if (is_array($value)) {
+			return array_map([$this, 'replace_in_value'], $value);
+		}
+
+		if (!is_string($value)) {
+			return $value;
+		}
+
+		// An image file name, up to the quote, space or bracket that ends it.
+		$end     = '(?=$|[\s"\'<>()\\\\,]|&(?:quot|apos|\#0?39);)';
+		$pattern = substr($this->remote_host_pattern(), 0, -2)
+			. '[^\s"\'<>\\\\]*?\.(?:jpe?g|png|gif|webp|avif|svg|bmp|ico)'
+			. '(?:[?\#](?:(?!&(?:quot|apos|\#0?39);)[^\s"\'<>()\\\\])*)?' . $end . '#i';
+		$sample  = PORTFOLIO_BLOCK_DIR_URL . 'public/images/placeholder-cover.svg';
+
+		return (string) preg_replace($pattern, $sample, $value);
+	}
+
+	/**
+	 * Matches the start of an address on a template host, with any scheme.
+	 *
+	 * @return string
+	 */
+	private function remote_host_pattern() {
+		$hosts = array_map('preg_quote', Templates::THUMBNAIL_HOSTS);
+
+		return '#(?:https?:)?//(?:' . implode('|', $hosts) . ')(?::\d+)?/#i';
+	}
+
+	/**
 	 * An attachment this site already has for that URL, if there is one.
 	 *
 	 * @param array $attachment
@@ -102,15 +189,10 @@ class Image {
 	private function get_saved_image($attachment) {
 		global $wpdb;
 
+		// Matched by the URL's hash alone: a file that only has the same name can
+		// be a different picture, one of the site's own.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- meta_value lookup on a hash; there is no core API for it.
 		$post_id = $wpdb->get_var($wpdb->prepare("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_pfb_templates_image_hash' AND meta_value = %s", $this->get_hash_image($attachment['url'])));
-
-		if (empty($post_id)) {
-			$filename = basename($attachment['url']);
-
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- same picture imported before this meta key existed, or by another plugin.
-			$post_id = $wpdb->get_var($wpdb->prepare("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s", '%/' . $wpdb->esc_like($filename)));
-		}
 
 		// An image imported before and later deleted is fetched again.
 		if ($post_id && !wp_get_attachment_url($post_id)) {
@@ -139,8 +221,8 @@ class Image {
 	 * Download one image into the media library.
 	 *
 	 * Returns the attachment it was given, untouched, when anything goes wrong
-	 * — a failed download should leave the template rendering from the remote
-	 * URL rather than with a broken image.
+	 * — replace_remote_images() then puts the sample image in its place, so a
+	 * failed download never leaves a broken image.
 	 *
 	 * @param array $attachment {url, id}
 	 * @return array

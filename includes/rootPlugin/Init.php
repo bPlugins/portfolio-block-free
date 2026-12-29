@@ -77,6 +77,28 @@ class Init
 
 			$this->googleFontsFlags($block);
 			$this->placeholderImage($block);
+			$this->linkTexts($block);
+		}
+	}
+
+	/**
+	 * Gives the block's scripts the translated text of the link button, shown
+	 * when a block has no button text of its own. Printed from PHP so the
+	 * front end does not load wp-i18n only for these two strings.
+	 *
+	 * @param \WP_Block_Type $block The registered Portfolio block.
+	 * @return void
+	 */
+	private function linkTexts($block)
+	{
+		$texts = [
+			'explore' => __('Explore', 'portfolio-block'),
+			'viewProject' => __('View Project', 'portfolio-block'),
+		];
+		$script = sprintf('window.pfbLinkTexts = %s;', wp_json_encode($texts, JSON_HEX_TAG | JSON_HEX_AMP));
+
+		foreach (array_merge($block->editor_script_handles, $block->view_script_handles) as $handle) {
+			wp_add_inline_script($handle, $script, 'before');
 		}
 	}
 

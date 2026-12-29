@@ -81,7 +81,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" vi
   <text x="80" y="46" font-family="${FONT}" font-size="22" font-weight="700" fill="#ffffff">Portfolio Block</text>
   <text x="80" y="68" font-family="${FONT}" font-size="12" font-weight="500" fill="#E2DEFF">WordPress Portfolio Suite</text>
   <rect x="490" y="30" width="86" height="26" rx="13" fill="#ffffff" fill-opacity="0.18"/>
-  <text x="533" y="47" font-family="${FONT}" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">FREE + PRO</text>
+  <text x="533" y="47" font-family="${FONT}" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">FREE</text>
 
   <!-- Browser / portfolio grid mock-up -->
   <rect x="24" y="104" width="340" height="210" rx="12" fill="#ffffff" stroke="#ECE7FF" stroke-width="1.5"/>
@@ -103,7 +103,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" vi
 
   <!-- Feature highlights -->
   <text x="386" y="118" font-family="${FONT}" font-size="11" font-weight="700" fill="#9A95C8" letter-spacing="1.2">KEY FEATURES</text>
-  ${chip(384, 130, "7 Pro Layouts")}
+  ${chip(384, 130, "3 Layouts")}
   ${chip(384, 172, "Lightbox Gallery")}
   ${chip(384, 214, "Shortcode Ready")}
   ${chip(384, 256, "Category Filter")}

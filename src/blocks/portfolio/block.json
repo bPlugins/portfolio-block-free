@@ -4,12 +4,13 @@
   "title": "Portfolio",
   "version": "2.3.1",
   "description": "Display interactive portfolio / project on the web.",
-  "category": "portfolio",
+  "category": "portfolio-block",
   "keywords": ["portfolio", "projects show", "showcase"],
   "textdomain": "portfolio-block",
   "attributes": {
     "align": {
       "type": "string",
+      "enum": ["left", "center", "right", "wide", "full", ""],
       "default": ""
     },
     "categories": {
@@ -460,12 +461,7 @@
     "align": ["wide", "full"],
     "html": false
   },
-  "example": {
-    "attributes": {
-      "preview": true,
-      "link": "https://www.youtube.com/watch?v=UMlZbV0dYjw"
-    }
-  },
+  "example": {},
   "editorScript": ["file:./index.js", "portfolio-block-isotope"],
   "editorStyle": "file:./index.css",
   "style": "file:./view.css",

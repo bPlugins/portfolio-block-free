@@ -18,7 +18,7 @@ class Ajax {
     public function portfolio_block_get_blocks() {
         $nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
-        if ( ! wp_verify_nonce( $nonce, 'pfb_admin_nonce' ) ) {
+        if ( ! wp_verify_nonce( $nonce, 'portfolio_block_admin' ) ) {
             wp_send_json_error( __( 'Invalid Request', 'portfolio-block' ) );
         }
 

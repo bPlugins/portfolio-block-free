@@ -1,4 +1,6 @@
 import { __ } from "@wordpress/i18n";
+import { useMemo } from "@wordpress/element";
+import DOMPurify from "dompurify";
 
 import "../../../../bpl-tools/Admin/Welcome/style.scss";
 
@@ -7,6 +9,26 @@ import GettingStarted from "../../../../bpl-tools/Admin/Welcome/GettingStarted";
 import Changelog from "../../../../bpl-tools/Admin/Welcome/Changelog";
 import Info from "../../../../bpl-tools/Admin/Welcome/Info";
 import { arrowRightIcon } from "../../../../bpl-tools/Admin/utils/icons";
+
+/**
+ * The Getting Started tabs with each step's text reduced to plain formatting.
+ *
+ * bpl-tools prints a step's `body` as HTML and the texts are translatable, so
+ * a translation could otherwise put any HTML on this page.
+ */
+const safeTabs = (tabs = []) =>
+  tabs.map((tab) => ({
+    ...tab,
+    steps: (tab.steps || []).map((step) => ({
+      ...step,
+      body: DOMPurify.sanitize(step.body || "", {
+        ALLOWED_TAGS: ["strong", "b", "em", "i", "code", "br"],
+        ALLOWED_ATTR: [],
+        ALLOW_DATA_ATTR: false,
+        ALLOW_ARIA_ATTR: false,
+      }),
+    })),
+  }));
 
 /**
  * The dashboard's Welcome page: the shared bpl-tools parts in the layout of
@@ -18,6 +40,7 @@ import { arrowRightIcon } from "../../../../bpl-tools/Admin/utils/icons";
 const Welcome = (props) => {
   const { gettingStarted, pages, changelogsLimit, changelogsReadMoreLabel } = props;
   const hasTabs = gettingStarted?.tabs?.length > 0;
+  const tabs = useMemo(() => safeTabs(gettingStarted?.tabs), [gettingStarted]);
 
   return (
     <div className="bPlDashboardWelcome">
@@ -35,7 +58,7 @@ const Welcome = (props) => {
           }
         />
 
-        {hasTabs && <GettingStarted {...gettingStarted} pages={pages} />}
+        {hasTabs && <GettingStarted {...gettingStarted} tabs={tabs} pages={pages} />}
       </div>
 
       <div className="contentRow">

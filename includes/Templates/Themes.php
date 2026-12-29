@@ -68,7 +68,7 @@ class Themes {
 				$attrs['titleTypo']  = ['fontSize' => ['desktop' => '1.5rem', 'tablet' => '', 'mobile' => ''], 'fontWeight' => 700];
 				$attrs['titleColor'] = '#fff';
 
-				$block['linkSettings'] = ['openInNewTab' => true, 'text' => 'View Project'];
+				$block['linkSettings'] = ['openInNewTab' => true, 'text' => __('View Project', 'portfolio-block')];
 
 				$styles['item']          = ['background' => ['color' => ''], 'borderRadius' => '1rem'];
 				$content['categoryText'] = [
@@ -90,7 +90,7 @@ class Themes {
 				$attrs['titleTypo']  = ['fontSize' => ['desktop' => '1.5rem', 'tablet' => '', 'mobile' => ''], 'fontWeight' => 700];
 				$attrs['titleColor'] = '#111827';
 
-				$block['linkSettings'] = ['openInNewTab' => true, 'text' => 'Explore'];
+				$block['linkSettings'] = ['openInNewTab' => true, 'text' => __('Explore', 'portfolio-block')];
 
 				$styles['item']          = [
 					'background'   => ['color' => '#fff'],
@@ -132,7 +132,7 @@ class Themes {
 				$attrs['titleTypo']  = ['fontSize' => ['desktop' => 22, 'tablet' => 20, 'mobile' => 18]];
 				$attrs['titleColor'] = '#fff';
 
-				$block['linkSettings'] = ['openInNewTab' => true, 'text' => 'View Project'];
+				$block['linkSettings'] = ['openInNewTab' => true, 'text' => __('View Project', 'portfolio-block')];
 
 				$styles['item']          = ['background' => ['color' => ''], 'borderRadius' => '0px'];
 				$content['categoryText'] = [

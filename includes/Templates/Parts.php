@@ -605,22 +605,6 @@ class Parts {
 		);
 	}
 
-	/**
-	 * A full-width hairline.
-	 *
-	 * @param string $colour Hex colour.
-	 * @return string
-	 */
-	public static function separator($colour = '#e5e7eb') {
-		$attrs = ['style' => ['color' => ['background' => $colour]], 'className' => 'is-style-wide'];
-
-		return self::wrap(
-			'separator',
-			$attrs,
-			'<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background is-style-wide" style="background-color:' . esc_attr($colour) . ';color:' . esc_attr($colour) . '"/>'
-		);
-	}
-
 	/* ------------------------------------------------------------ assets */
 
 	/**

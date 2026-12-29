@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import camelCase from "../../../utils/camelCase";
 import Filter from "../Filter";
 import { imageUrl } from "../../../utils/placeholder";
+import { defaultLinkText } from "../../../utils/linkText";
 import { ArrowUpRightIcon } from "../../../utils/icons";
 
 export default function CardHover({
@@ -84,7 +85,7 @@ export default function CardHover({
                     rel="noopener noreferrer"
                     className="button"
                   >
-                    {linkSettings?.text || "Explore"}
+                    {linkSettings?.text || defaultLinkText("explore")}
 
                     <div className="button-icon">
                       <ArrowUpRightIcon />

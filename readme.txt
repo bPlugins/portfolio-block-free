@@ -1,5 +1,5 @@
 === Portfolio Block – show off your work with stunning layouts ===
-Contributors: bplugins, abuhayat, prosanta10, freemius
+Contributors: bplugins, abuhayat, prosanta10
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: portfolio, portfolio gallery, filterable portfolio, gutenberg, project showcase
 Requires at least: 6.5
@@ -19,11 +19,9 @@ Create responsive portfolios in Gutenberg with grid, masonry and card hover layo
 
 Portfolio Block is a powerful WordPress portfolio plugin that helps you create beautiful, responsive, and interactive portfolio galleries directly inside the Gutenberg Block Editor.
 
-Whether you are a freelancer, web developer, designer, photographer, creative agency, or business owner, Portfolio Block makes it easy to showcase your projects, client work, photography, case studies, and professional achievements.
+Whether you are a freelancer, web developer, designer, photographer, creative agency, or business owner, Portfolio Block makes it easy to showcase your projects, client work, photography, design and marketing work, products, case studies, and resume.
 
 Create a filterable portfolio gallery, masonry portfolio, portfolio grid, or card hover portfolio without relying on an external page builder. Developer, photography, video and other specialized portfolio blocks are available in Portfolio Block Pro.
-
-The free version includes responsive grid, masonry, and card hover layouts, category filtering, customizable styling, unlimited portfolio categories, and shortcode support.
 
 ### Why Use Portfolio Block?
 
@@ -32,57 +30,30 @@ Build a portfolio with the Gutenberg block, or generate a shortcode and display 
 ### Key Features – Free Version
 
 - **Multiple Layouts** – Grid, Masonry, and Card Hover layouts for flexible portfolio design.
-- **Unlimited Categories** – Organize projects with as many categories as you need and allow users to filter by category.
+- **Filterable Portfolio Gallery** – Organize projects with unlimited categories, and let visitors filter by category to find relevant projects.
 - **Portfolio Items** – Add images, titles, and external or internal links. Assign multiple categories per item.
 - **Item Management** – Add, duplicate, or delete items with simple controls.
 - **Responsive Controls** – Adjust columns, spacing, and layout settings for desktop, tablet, and mobile.
-- **Styling Options** – Customize colors, borders, spacing, and overlay settings to match your theme.
-- **Lightbox Gallery** – Open portfolio images in a lightbox with zoom, slideshow, full screen, and thumbnails.
+- **Styling Options** – Typography, colors, borders, spacing, hover effects, filter buttons, and overlay settings to match your theme.
+- **Portfolio Lightbox and Project Links** – In the Default layout, clicking an item opens a lightbox of all items, with zoom, slideshow, full screen, and thumbnails. The caption shows the item title and a link to the project page.
+- **Template Library** – Ready-made portfolio sections to preview, import in one click, and save as favorites.
 - **Shortcode Support** – Use your portfolio anywhere with the shortcode format: [pfb id="123"].
   
-### Portfolio Block Pro – Unlock Advanced Features
+### Portfolio Block Pro
 
-**Pro Features Include:**
+A separate plugin that adds:
 
 - **Advanced Layouts** – Split Screen, Slider, Minimal List and Stacked Cards.
-- **Typography and Styling** – Fonts, sizes, colors and alignment, plus buttons, badges, icons and overlays.
-- **Animations and Slider Options** – Hover transitions, autoplay, loop, navigation and speed.
-- **Full Template Library** – 44 ready-made sections. Preview, import in one click, save favorites.
+- **Slider Options** – Autoplay, loop, navigation and speed.
+- **More Templates** – 44 ready-made sections built with the Pro blocks and layouts.
 - **Image Protection & Age Verification** – Stop photo saving and put sensitive galleries behind an age gate.
 - **20 Specialized Blocks** – Dynamic Portfolio, Portfolio Studio, Case Study, Case File, Developer, Fashion, Marketing and Photography Portfolios, Resume Builder, Lead Form, Video Portfolio, Video Showreel, Slide, Horizontal, Pinterest and Interactive Portfolios, 3D Carousel, Project Showcase, Before / After Slider and Client Proofing.
 
-### Filterable Portfolio Gallery
-
-Create a filterable portfolio in WordPress by organizing projects into categories.
-
-Visitors can select a category to quickly find relevant projects, making the portfolio easier to browse.
-
-Use it for web design, photography, client projects, products, marketing campaigns, design work and case studies.
-
-### Portfolio Lightbox and Project Links
-
-In the free Default layout, clicking a portfolio item opens a gallery lightbox of all items, with zoom, slideshow, full screen, and thumbnails. The caption shows the item title and a link to the project page.
-
-Use the lightbox to let visitors explore visual projects without leaving the portfolio page.
-
-### Client Proofing – Photo Selection and Feedback (Pro)
+### Client Proofing (Pro)
 
 https://youtu.be/BCV-ACc1Nsk?si=bD09XG4N0iSDnsnB
 
-A specialized client proofing solution for photographers, designers, and creative agencies.
-
- - Share photo galleries with clients.
- - Let clients select their favorite photos.
- - Allow comments and notes on individual images.
- - Collect client selections and feedback.
- - Manage submissions from the Proofing Submissions dashboard.
- - Send submission notifications through email.
-
-Make client photo selection and approval easier without relying on separate proofing tools.
-
-### Common Use Cases
-
-Personal, freelancer, developer, photography, agency, design, marketing, product, creative and resume portfolios.
+Share photo galleries with clients, who pick favorites and leave notes on each image. You get their selections in the dashboard and by email.
 
 ## Happy User of Portfolio Block? ## 
 
@@ -123,15 +94,8 @@ Email us: support@bplugins.com
 
 == Installation ==
 
-= From the Block Editor (Gutenberg) =
-1. Open any page or post in the WordPress Block Editor.
-2. Click the “+” Add Block icon.
-3. Search for **Portfolio**.
-4. Look for the block labeled “Portfolio” and insert it.
-5. Customize the block settings from the right sidebar and publish your page.
-
 = From WordPress Plugin Directory =
-1. Go to **Plugins <span aria-hidden="true" class="wp-exclude-emoji">→</span> Add New** in your WordPress dashboard.
+1. Go to **Plugins → Add New** in your WordPress dashboard.
 2. Search for **Portfolio Block**.
 3. Find the plugin developed by **bPlugins**.
 4. Click **Install Now**, then click **Activate**.
@@ -139,7 +103,7 @@ Email us: support@bplugins.com
 
 = Upload via Plugin Installer =
 1. Download the **portfolio-block.zip** file.
-2. Go to **Plugins <span aria-hidden="true" class="wp-exclude-emoji">→</span> Add New <span aria-hidden="true" class="wp-exclude-emoji">→</span> Upload Plugin**.
+2. Go to **Plugins → Add New → Upload Plugin**.
 3. Select the `portfolio-block.zip` file and click **Install Now**.
 4. After installation, click **Activate**.
 
@@ -173,12 +137,13 @@ Yes, you can use it as many times as you want.
 https://wordpress.org/support/plugin/portfolio-block/
 
 = Where do I report security bugs found in this plugin? =
-Please report security bugs found in the source code of the Portfolio Block plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb645-ef15-4628-91b6-de61c8ef0e78). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+Please report security bugs found in the source code of the Portfolio Block plugin by email to support@bplugins.com. Please do not post security bugs in the public support forum.
 
 == Source Code ==
 
 The JavaScript and CSS in the `build/` folder are compiled from the plugin's `src/` folder, which ships with the plugin together with its build configuration (`package.json` and `package-lock.json`, the first of which also holds the ESLint configuration, `webpack.config.js`, `babel.config.js` and `build-tools/`). The shared components it imports are public on GitHub:
 
+* **This plugin:** [github.com/bPlugins/portfolio-block-free](https://github.com/bPlugins/portfolio-block-free), version [2.3.1](https://github.com/bPlugins/portfolio-block-free/tree/2.3.1)
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
 * **Sample images:** the pictures in `public/images/samples/` and the template thumbnails in `public/images/templates/` were drawn for this plugin by bPlugins and are released under the plugin's license (GPLv3). The samples are generated by `build-tools/generate-sample-images.js`.
 * **Lightbox:** [Peekbox](https://github.com/bPlugins/peekbox), version [1.1.1](https://github.com/bPlugins/peekbox/tree/v1.1.1), Copyright (c) 2026 bPlugins, MIT License. `npm install` fetches it from that tag.
@@ -186,11 +151,11 @@ The JavaScript and CSS in the `build/` folder are compiled from the plugin's `sr
 * **Editor state:** [Immer](https://github.com/immerjs/immer), version [11.2.26](https://github.com/immerjs/immer/tree/v11.2.26), Copyright (c) 2017 Michel Weststrate, MIT License. Compiled into `build/`.
 * **Dashboard pages:** [React Router](https://github.com/remix-run/react-router), version [7.18.8](https://github.com/remix-run/react-router/tree/react-router%407.18.8), Copyright React Training LLC, Remix Software Inc. and Shopify Inc., MIT License. Compiled into `build/`.
 * **Filtering and layout:** [Isotope](https://github.com/metafizzy/isotope), version [3.0.6](https://github.com/metafizzy/isotope/tree/v3.0.6), Copyright Metafizzy, GPLv3. Shipped unchanged as `public/js/isotope.pkgd.min.js`; the readable source is at that link.
-* **Opt-in screen:** [Freemius Lite SDK](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.3](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.3), Copyright bPlugins, GPLv2 or later. Shipped unchanged in `vendor/freemius-lite/`; the readable source of its `build/` files is at that link.
+* **Opt-in screen:** [Freemius Lite SDK](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.5](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5), Copyright bPlugins, GPLv2 or later. Shipped unchanged in `vendor/freemius-lite/`; the readable source of its `build/` files is at that link.
 
 The license texts of the libraries compiled into `build/` are in `third-party-licenses.txt`.
 
-To build it yourself (Node.js 18 or later):
+To build it yourself (Node.js 20 or later):
 
 1. Put the plugin folder and bpl-tools side by side, as `wp-content/plugins/portfolio-block` and `wp-content/plugins/bpl-tools`: `git clone --branch v3.1.2 https://github.com/bPlugins/bpl-tools.git`
 2. In the plugin folder, run `npm install`.
@@ -204,7 +169,7 @@ This plugin can connect to the services below. Each one is contacted only after 
 Adds online portfolio layouts to the "Template Library" in the block editor. The templates included with the plugin are always available and load from your own site. The online templates are off by default: nothing is requested from the server until an administrator clicks **Connect online templates** at the bottom of the library's sidebar and confirms with **Connect**. Other users see that an administrator can connect them. An administrator can disconnect again from the same place.
 
 * **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it, or imports a template.
-* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails of the templates that ship with the plugin load from your own site. Thumbnails of online templates load in your browser, without a referrer, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com; a thumbnail on any other host is not shown. When an online template is imported by a user who may upload files, your site downloads its images into your Media Library, only from those three hosts, at most 10 MB each, and only files that are real images.
+* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails of the templates that ship with the plugin load from your own site. Thumbnails of online templates load in your browser, without a referrer, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com; a thumbnail on any other host is not shown. When an online template is imported by a user who may upload files, your site downloads its images into your Media Library, only from those three hosts, at most 10 MB each, and only files that are real images. An image that is not copied is replaced by a sample image that ships with the plugin, so your pages never load images from those hosts.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
@@ -221,13 +186,13 @@ The plugin uses the Freemius Lite SDK by bPlugins. After activation it asks an a
 
 * **When:** When the administrator clicks **Allow & Continue** and returns from Freemius; when they change a permission; and, only while the site is opted in, when the plugin is activated or deactivated.
 * **Where it goes:** The opt-in form goes to wp.freemius.com. Everything after that goes to api.bplugins.com, which passes it on to Freemius together with the site's Freemius ID and keys.
-* **Data sent:** Profile: the administrator's name and email address. Website: homepage URL and title, WordPress and PHP versions, site language and a random site ID. Plugin: plugin and SDK versions, and whether it is active. The opt-in also asks for permission to see your plugins and themes; the plugin itself does not send that list.
+* **Data sent:** Profile: the administrator's name and email address. Website: homepage URL and title, WordPress and PHP versions, site language and a random site ID. Plugin: plugin and SDK versions, and whether it is active. The list of your plugins and themes is not asked for or sent.
 * **How the email address is used:** To send security and feature updates, educational content and occasional offers, as the opt-in screen says.
 * **Terms of service:** https://freemius.com/terms/ and https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://freemius.com/privacy/ and https://bplugins.com/privacy-policy/
 
 = Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
-Loads a font saved in a Portfolio block's typography from Google Fonts. The free plugin has no font picker, so this only concerns blocks that already carry a font, for example one chosen with an earlier version of the plugin or a block made with Portfolio Block Pro. **Off by default:** nothing is requested from Google until an administrator turns on **Load Google Fonts** in Portfolios > Help & Demos > Settings. While it is off, a chosen font shows only if your theme or the visitor's device has it.
+Loads the font chosen in a Portfolio block's typography settings from Google Fonts. **Off by default:** nothing is requested from Google until an administrator turns on **Load Google Fonts** in Portfolios > Help & Demos > Settings. While it is off, a chosen font shows only if your theme or the visitor's device has it.
 
 * **When:** Only while that setting is on, whenever the editor or a page shows a Portfolio block that uses such a font.
 * **Data sent:** The font name and style. The browser of the person viewing the page requests the font from Google, which receives their IP address and browser details.
@@ -235,16 +200,16 @@ Loads a font saved in a Portfolio block's typography from Google Fonts. The free
 * **Privacy policy:** https://policies.google.com/privacy (for Google Fonts in particular: https://developers.google.com/fonts/faq/privacy)
 
 = bPlugins demo site (bblockswp.com) =
-The dashboard's Blocks and Demos pages link to live demos of the portfolio layouts. Nothing from the demo site is loaded or embedded in your dashboard; it is only linked.
+The dashboard's Blocks and Demos pages, and the preview links of the templates included with the plugin (in the Template Library of the block editor), open live demos of the portfolio layouts. Nothing from the demo site is loaded or embedded in your dashboard or editor; it is only linked.
 
-* **When:** Only when a user clicks a demo, which opens it in a new tab.
+* **When:** Only when a user clicks a demo or preview link, which opens it in a new tab.
 * **Data sent:** The page request, so the demo site receives that user's IP address and browser details.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
 == Screenshots ==
 1. Admin Dashboard 
-2. Add New Item (ShortCode)
+2. Add New Item (ShortCode), shown with Pro layouts
 3. Preview with Lightbox
 4. Masonry Grid Layout
 5. Card Hover Effects
@@ -255,27 +220,114 @@ The dashboard's Blocks and Demos pages link to live demos of the portfolio layou
 10. Fashion Portfolio (Pro)
 11. Marketing Portfolio (Pro)	
 12. Photography Portfolio (Pro)
-13. Gutenberg Block Settings 1
-14. Gutenberg Block Settings 2	
-15. Gutenberg Block Settings 3
+13. Gutenberg Block Settings 1 (Pro)
+14. Gutenberg Block Settings 2 (Pro)	
+15. Gutenberg Block Settings 3 (Pro)
 
 == Changelog ==
 
-= 2.3.1 – 21 Dec 26 =
-* Changed: The portfolio lightbox now uses Peekbox (MIT licensed) in place of Fancybox. Galleries, captions with the project link, zoom, slideshow, full screen, thumbnails, keyboard and swipe work as before.
-* Added: Copy shortcode button in the editor can now be used with the keyboard (Tab and Enter) and is announced by screen readers.
-* Improved: Portfolio block now uses Block API version 3, ready for the iframed editor in WordPress 7.0 and later. Existing portfolios keep working as before.
-* Improved: Tested up to WordPress 7.2.
-* Improved: Shortcode copy box, the "Open links in new tab" option and the Shortcode column on the Portfolios list can now be translated.
-* Improved: Card Hover theme images now load lazily, so pages with large portfolios open faster.
-* Improved: Shared library updated for safer handling of saved style values.
-* Improved: Freemius Lite SDK updated to 2.3.3. The opt-in screen loads no images from other sites and opens once, right after activation.
-* Fixed: Double arrow on the Getting Started links in the dashboard.
-* Fixed: Uninstall cleanup follows WordPress coding standards.
-* Security: Imported templates are sanitized block by block (kses) before they reach the editor, and template images are downloaded only from the bPlugins template servers, checked to be real images and limited to 10 MB.
-* Changed: The built-in templates use sample images that ship with the plugin, so they no longer load photos from Pexels. Pages made from a template before 2.3.1 keep their images until you replace them.
-* Security: The block's ID is escaped before it is used in the page's CSS, so a hand-typed ID cannot add styles to the page.
-* Security: Answers from the template server are sanitized before they are cached.
-* Fixed: Feature lists in the readme and dashboard now match the free version, and Pro-only features are labelled (Pro).
+= 2.3.1 – 30 Dec 26 =
+* Added: Settings for typography, hover effect, column and row gap, filter, item radius and shadow, and icon border.
+* Added: Blocks and Demos pages in the dashboard.
+* Changed: The lightbox now uses Peekbox (MIT licensed) in place of Fancybox.
+* Changed: Built-in templates use sample images that ship with the plugin. Existing pages keep their images.
+* Improved: Block API version 3, and tested up to WordPress 7.2.
+* Improved: Card Hover images load lazily, more texts can be translated, and the Copy shortcode button works with the keyboard.
+* Improved: Freemius Lite SDK updated to 2.3.5.
+* Fixed: Category renaming, category names with special characters, and template import images.
+* Fixed: Block error on the Widgets screen, and one damaged portfolio no longer stops the others.
+* Fixed: The block's styles no longer affect other plugins.
+* Security: Safer handling of imported templates, template server data and saved style values.
 
-Older versions are listed in `changelog.txt`, which ships with the plugin.
+= 2.3.0 – 02 Dec 26 =
+* Added: Project Showcase block (Pro) - a full-bleed featured work section with Circle (Portal, Orbit and Wipe transitions) and Projects Carousel themes, autoplay, swipe, keyboard navigation and a project popup. Available in the shortcode template chooser and the dashboard.
+* Added: Showcase Rail theme for the 3D Carousel block, with a new template.
+* Added: Hover Reveal layout for the Interactive Portfolio block.
+* Added: Portfolio Pigeonhole layout for the Portfolio Studio block.
+* Added: Client Proofing workflow - New / In progress / Done status with bulk actions, gallery filter, CSV export, private notes, a setup checklist, a copy of the selection for the client, one selection per email and closing a gallery after its deadline.
+* Fixed: Pinterest Portfolio style preview in the editor.
+* Fixed: Photography Portfolio lightbox button now opens links in a new tab correctly.
+
+
+= 2.2.1 - 17 November 26 =
+* Added: Discount Promo Banner in Dashboard.
+
+= 2.2.0 – 18 Oct 26 =
+* Added: Client Proofing block - clients pick and comment on their photos, selections are saved to a Proofing Submissions screen and emailed, with privacy export and erase.
+* Added: Before After, 3D Carousel, Interactive Portfolio, Horizontal Portfolio, Video Portfolio and Video Showreel blocks.
+* Added: Password and age protection for portfolio blocks, verified on the server so locked content never reaches the page.
+* Added: Duplicate action on the Portfolios list, to copy a portfolio into a new draft.
+* Added: Template library with ready-made portfolio templates.
+* Added: Dynamic Portfolio block - query any post type, AJAX category filter, sorting, offset, Load More / Infinite Scroll / numbered pagination, grid, masonry and list layouts, per device columns and gap.
+* Added: Dynamic Portfolio renders on the server, so its items appear in the page source and its view script ships without React.
+* Added: Case Study block - hero, project meta, result metrics, challenge/solution/outcome, process, gallery, services, client quote and CTA, each section toggleable with per device columns, spacing and type sizes.
+* Added: Case Study to the portfolio template chooser and the dashboard block list.
+* Added: Slide Portfolio block - six slider designs with per device slides per view and gap, swipe, loop, autoplay, arrows or pagination and an image and video lightbox. Available in the shortcode template chooser and the dashboard.
+* Added: Pinterest Portfolio block - masonry pins in their real proportions with no layout jump, category filters, load more, a pin detail view with shareable links and "More like this", Save to Pinterest, bulk image adding and four themes. Rendered on the server, with a small script and no React on the page.
+* Added: Portfolio Studio block - six layouts (Aurora, Low Light, Index, Carousel, Brutalist, Collector) sharing one set of projects, with category filters, a project detail view, per device columns and gap, and system fonts for fast loading.
+* Added: Case File block - hero with project facts, accessible tabbed sections, metric tiles and process steps in three layouts (Split, Spotlight, Editorial), responsive for laptop, tablet and phone.
+* Added: Lead Form block - Hire Me / Get a Quote enquiries saved to a Leads screen and emailed, with project context, service / budget / timeline fields, consent checkbox, auto-reply, CSV export, privacy export and erase, and captcha-free spam protection (honeypot, signed timing, rate limit).
+* Fixed: Shortcode now renders reliably when the portfolio post content parses into more than one block.
+* Improved: Much smaller editor scripts - the icon library now loads only when an icon picker is opened.
+* Improved: Proofing Submissions and Leads screens are available with an active Pro license only.
+
+= 2.1.5 – 30 June 26 =   
+* Updated Admin Dashboard   
+* Fixed: Added root plugin functionality.
+
+= 2.1.3 – 06 June 26 =   
+* Fixed: resume builder style issue. 
+* Added: portfolio Click Behavior: Open Single image lightbox, gallery lightbox or Custom URL
+
+= 2.1.1 – 09 Mar 26 =  
+* Reduced file size.
+
+= 2.1.0 – 08 Mar 26 =  
+* Fixed dashboard issue.
+
+= 2.0.9 – 07 Mar 26 =  
+*  Fixed toast issue.
+
+= 2.0.8 – 05 Mar 26 =  
+* Improved design and customization.
+
+= 2.0.7 – 25 Feb 26 =  
+* Updated Admin Dashboard  
+
+= 2.0.6 – 21 Feb 26 =
+*Fixed dropdown visibility issue.
+
+= 2.0.5 – 26 Jan 26 =
+* Improved category filter controls with new customization options.
+
+= 2.0.4 – 14 Jan 26 =  
+* Performance improvements  
+
+= 2.0.3 – 24 Dec 25 =  
+* Bug fixes and performance improvements  
+
+= 2.0.2 - 18 Dec 25 =
+* Bug fix: corrected broken links.
+
+
+= 2.0.1 – 13 Dec 25 =
+* UI improvements and bug fixes.
+
+
+= 2.0.0 – 22 Nov 25 =  
+* Added six new themes for improved design and customization.
+
+= 1.0.4 – 16 Apr 25 =  
+* Bug fixes and performance improvements  
+
+= 1.0.3 =  
+* Library updates  
+
+= 1.0.2 =  
+* Added external link icon  
+
+= 1.0.1 =  
+* Added translation support  
+
+= 1.0.0 =  
+* Initial release 
