@@ -139,15 +139,10 @@ const Library = ({
 	const favVisible = useMemo(() => favTemplates.filter((item) => {
 		if ('all' !== category && !(item.category || []).includes(category)) return false;
 
-		if (search) {
-			const q = search.toLowerCase();
-			const matches = (item.title || '').toLowerCase().includes(q)
-				|| (item.category || []).some((c) => c.toLowerCase().includes(q))
-				|| (item.keywords || []).some((k) => k.toLowerCase().includes(q));
-			if (!matches) return false;
-		}
+		// Every word, in any order, as the PHP searches the built-in templates.
+		const text = [item.title || '', ...(item.category || []), ...(item.keywords || [])].join(' ').toLowerCase();
 
-		return true;
+		return (search || '').toLowerCase().split(/[\s,]+/).every((word) => text.includes(word));
 	}), [favTemplates, category, search]);
 
 	// Sidebar counts for the Favorites tab, from the favorite items.
@@ -211,6 +206,7 @@ const Library = ({
 		setShow,
 		main: isFavorites ? favMain : main,
 		mainLoading: isFavorites ? false : mainLoading,
+		onlineStatus: main?.online,
 		templates: isFavorites ? favVisible : templates,
 		setTemplates,
 		totalCount,

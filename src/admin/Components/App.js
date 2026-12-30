@@ -24,6 +24,18 @@ import { demoInfo, pricingInfo, productInfo, settingsInfo, welcomeInfo } from ".
 import blocks from "../utils/blocks";
 import useBlocksSettings from "../utils/useBlocksSettings";
 
+// The plugins of bpl-tools' list that WordPress.org still offers. The others are
+// closed there, so their Install button would fail.
+const ourPlugins = [
+  "3d-viewer",
+  "html5-video-player",
+  "pdf-poster",
+  "advance-custom-html",
+  "document-emberdder",
+  "b-carousel-block",
+  "embed-lottie-player",
+];
+
 const App = (props) => {
   const { action, nonce, adminUrl } = props;
 
@@ -70,7 +82,7 @@ const App = (props) => {
             element={<FeatureCompareBase plans={["free", "pro"]} {...props} product={productInfo} />}
           />
 
-          <Route path="our-plugins" element={<OurPlugins {...props} />} />
+          <Route path="our-plugins" element={<OurPlugins {...props} slugs={ourPlugins} />} />
 
           <Route
             path="settings"

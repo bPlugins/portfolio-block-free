@@ -30,7 +30,6 @@ const searchIcon = <svg {...svgProps}><circle cx='11' cy='11' r='7' /><path d='m
 const downloadIcon = <svg {...svgProps}><path d='M12 3v12M7 10l5 5 5-5M4 21h16' /></svg>;
 const imageIcon = <svg {...svgProps}><rect x='3' y='3' width='18' height='18' rx='2' /><circle cx='9' cy='9' r='2' /><path d='m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21' /></svg>;
 const shieldIcon = <svg {...svgProps}><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' /><path d='m9 12 2 2 4-4' /></svg>;
-const lockIcon = <svg {...svgProps}><rect x='4' y='11' width='16' height='10' rx='2' /><path d='M8 11V7a4 4 0 0 1 8 0v4' /></svg>;
 
 const Consent = ({ consent, onConsent, consentBusy, consentError }) => {
 	const { host = 'templates.bplugins.com', canGrant, termsUrl, privacyUrl } = consent;
@@ -87,7 +86,7 @@ const Consent = ({ consent, onConsent, consentBusy, consentError }) => {
 
 						<p className='templatesConsentNote'>{__('You can disconnect at any time from the bottom of the library\'s sidebar.', 'portfolio-block')}</p>
 					</> :
-					<p className='templatesConsentNote isLocked'>{lockIcon}{__('Only an administrator can connect the Template Library.', 'portfolio-block')}</p>}
+					<p className='templatesConsentNote isLocked'>{__('Only an administrator can connect the Template Library.', 'portfolio-block')}</p>}
 
 				{consentError && <p className='templatesConsentError' role='alert'>{consentError}</p>}
 			</div>

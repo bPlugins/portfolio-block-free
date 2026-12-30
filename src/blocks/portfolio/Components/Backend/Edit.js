@@ -15,8 +15,8 @@ import { setGoogleFonts } from "../../../../../../bpl-tools/utils/googleFonts";
  * script; the settings URL is empty for anyone who cannot change the setting.
  */
 setGoogleFonts({
-  enabled: true === window.pfbGoogleFonts,
-  settingsUrl: "string" === typeof window.pfbGoogleFontsUrl ? window.pfbGoogleFontsUrl : "",
+  enabled: true === window.portfolioBlockData?.googleFonts,
+  settingsUrl: window.portfolioBlockData?.googleFontsUrl || "",
 });
 
 const Edit = (props) => {

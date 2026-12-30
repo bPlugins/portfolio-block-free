@@ -29,7 +29,8 @@ const Sidebar = ({
 	granted = true,
 	onConsent,
 	onShowConsent,
-	consentBusy
+	consentBusy,
+	onlineStatus
 }) => {
 	const handleSearch = useMemo(() => debounce((sq) => {
 		setSearch(sq);
@@ -93,6 +94,14 @@ const Sidebar = ({
 				consent.host || 'templates.bplugins.com'
 			)}
 
+			{'error' === onlineStatus && <span className='portfolio-block-consent-note' role='status'>
+				{__('The online templates could not be loaded right now. The included templates still work.', 'portfolio-block')}
+			</span>}
+
+			{'empty' === onlineStatus && <span className='portfolio-block-consent-note' role='status'>
+				{__('There are no online templates here yet.', 'portfolio-block')}
+			</span>}
+
 			{consent.canGrant && <button disabled={consentBusy} onClick={() => onConsent(false)}>{__('Disconnect', 'portfolio-block')}</button>}
 		</div>}
 
@@ -105,7 +114,7 @@ const Sidebar = ({
 
 			{consent.canGrant ?
 				<button onClick={onShowConsent}>{__('Connect online templates', 'portfolio-block')}</button> :
-				<span className='pfbConsentNote'>{__('An administrator can connect them.', 'portfolio-block')}</span>}
+				<span className='portfolio-block-consent-note'>{__('An administrator can connect them.', 'portfolio-block')}</span>}
 		</div>}
 	</aside>;
 };

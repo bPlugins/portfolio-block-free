@@ -36,7 +36,8 @@ const Modal = (props) => {
 		setPageNumber,
 		modalTitle,
 		perPage = 9,
-		counts
+		counts,
+		search
 	} = props;
 
 	// Mobile: the sidebar collapses into an overlay behind a toggle bar.
@@ -52,7 +53,8 @@ const Modal = (props) => {
 
 	// How many templates match the active category, to decide on Load More.
 	const filteredTotal = () => {
-		if (!counts) return totalCount;
+		// The counts are of whole categories, not of what a search found.
+		if (!counts || search) return totalCount;
 
 		if ('all' !== category) {
 			return counts.categories?.[category]?.total ?? totalCount;
@@ -127,8 +129,8 @@ const Modal = (props) => {
 			</header>
 
 			{show && consentOpen && <div className='modalBody'>
-				<div className='pfbConsentWrap'>
-					<button type='button' className='pfbConsentBack' onClick={() => setShowConsent(false)}>
+				<div className='portfolio-block-consent-wrap'>
+					<button type='button' className='portfolio-block-consent-back' onClick={() => setShowConsent(false)}>
 						{__('← Back to templates', 'portfolio-block')}
 					</button>
 

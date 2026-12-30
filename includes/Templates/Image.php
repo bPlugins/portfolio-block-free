@@ -151,7 +151,15 @@ class Image {
 	 * @return mixed
 	 */
 	private function replace_in_value($value) {
+		$sample = PORTFOLIO_BLOCK_DIR_URL . 'public/images/placeholder-cover.svg';
+
 		if (is_array($value)) {
+			// An image setting ({ url, alt, … }), also when its address has no file extension.
+			if (array_key_exists('alt', $value) && isset($value['url']) && is_string($value['url'])
+				&& preg_match($this->remote_host_pattern(), $value['url'])) {
+				$value['url'] = $sample;
+			}
+
 			return array_map([$this, 'replace_in_value'], $value);
 		}
 
@@ -164,9 +172,12 @@ class Image {
 		$pattern = substr($this->remote_host_pattern(), 0, -2)
 			. '[^\s"\'<>\\\\]*?\.(?:jpe?g|png|gif|webp|avif|svg|bmp|ico)'
 			. '(?:[?\#](?:(?!&(?:quot|apos|\#0?39);)[^\s"\'<>()\\\\])*)?' . $end . '#i';
-		$sample  = PORTFOLIO_BLOCK_DIR_URL . 'public/images/placeholder-cover.svg';
+		$value   = (string) preg_replace($pattern, $sample, $value);
 
-		return (string) preg_replace($pattern, $sample, $value);
+		// The src of an <img> is always an image, so it needs no extension.
+		$src = '#(<img\b[^>]*?\ssrc=["\'])' . substr($this->remote_host_pattern(), 1, -2) . '[^"\']*#i';
+
+		return (string) preg_replace($src, '${1}' . $sample, $value);
 	}
 
 	/**

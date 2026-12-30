@@ -68,7 +68,7 @@ export default function MasonryGrid({
                 <div className={`image-wrapper ${item.height || "medium"}`}>
                   <img
                     src={imageUrl(image)}
-                    alt={title}
+                    alt={image?.alt || title}
                     loading="lazy"
                     className="image"
                   />
@@ -86,6 +86,8 @@ export default function MasonryGrid({
                         target={linkSettings?.openInNewTab ? "_blank" : ""}
                         rel="noopener noreferrer"
                         className="button"
+                        // In the editor a click selects the item; it does not leave the page.
+                        onClick={isEditor ? (e) => e.preventDefault() : undefined}
                       >
                         {linkSettings?.text || defaultLinkText("viewProject")}
                         <ExternalLinkIcon />

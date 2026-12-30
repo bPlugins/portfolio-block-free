@@ -17,8 +17,13 @@ const Filter = ({
         value={filterKey}
         onChange={handleChange}
         className="filter-select"
+        aria-label={window.portfolioBlockData?.filterLabel || "Filter by category"}
       >
-        {allCategoryTxt && <option value="*">{allCategoryTxt}</option>}
+        {/* Always there: without it the dropdown shows the first category while
+            every item is listed, and a visitor cannot return to all of them. */}
+        <option value="*">
+          {allCategoryTxt || window.portfolioBlockData?.allLabel || "All"}
+        </option>
         {categories.map((cat) => {
           const key = camelCase(cat);
           return (
@@ -31,6 +36,7 @@ const Filter = ({
       {allCategoryTxt && (
         <button
           className={filterKey === "*" ? "current" : ""}
+          aria-pressed={filterKey === "*"}
           onClick={() => setFilterKey("*")}
         >
           {allCategoryTxt}
@@ -43,6 +49,7 @@ const Filter = ({
           <button
             key={key}
             className={filterKey === key ? "current" : ""}
+            aria-pressed={filterKey === key}
             onClick={() => setFilterKey(key)}
           >
             {cat}

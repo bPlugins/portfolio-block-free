@@ -10,8 +10,7 @@
   "attributes": {
     "align": {
       "type": "string",
-      "enum": ["left", "center", "right", "wide", "full", ""],
-      "default": ""
+      "enum": ["left", "center", "right", "wide", "full", ""]
     },
     "categories": {
       "type": "array",

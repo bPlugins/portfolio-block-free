@@ -64,7 +64,16 @@ $secondaryColor: #8344c5;
 
   .isotopeNotInit {
     display: grid !important;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(var(--portfolio-block-columns, 3), 1fr);
+
+    // The same widths as .pfbColumnSizer above.
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(var(--portfolio-block-columns-tablet, 2), 1fr);
+    }
+
+    @media (max-width: 576px) {
+      grid-template-columns: repeat(var(--portfolio-block-columns-mobile, 1), 1fr);
+    }
     column-gap: 10px;
   }
 
@@ -299,6 +308,15 @@ $secondaryColor: #8344c5;
           opacity: 1;
         }
 
+        .pfbcontent {
+          opacity: 1;
+        }
+      }
+
+      // The same for the keyboard: an item's text shows while its link has the
+      // focus. Not after a mouse click, so nothing changes for mouse users.
+      &:has(.button:focus-visible) {
+        .overlay,
         .pfbcontent {
           opacity: 1;
         }

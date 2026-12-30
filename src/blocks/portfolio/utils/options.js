@@ -35,32 +35,6 @@ export const heightOptions = [
   { value: "medium", label: __("Medium", "portfolio-block") },
   { value: "tall", label: __("Tall", "portfolio-block") },
 ];
-export const cardHoverColorOption = [
-  {
-    value: "gradient-blue-cyan",
-    label: __("Blue to Cyan", "portfolio-block"),
-  },
-  {
-    value: "gradient-amber-orange",
-    label: __("Amber to Orange", "portfolio-block"),
-  },
-  {
-    value: "gradient-green-emerald",
-    label: __("Green to Emerald", "portfolio-block"),
-  },
-  {
-    value: "gradient-violet-fuchsia",
-    label: __("Violet to Fuchsia", "portfolio-block"),
-  },
-  {
-    value: "gradient-rose-pink",
-    label: __("Rose to Pink", "portfolio-block"),
-  },
-  {
-    value: "gradient-slate-zinc",
-    label: __("Slate to Zinc", "portfolio-block"),
-  },
-];
 
 export const themeOptions = [
   { value: "default", label: __("Default", "portfolio-block") },
@@ -72,22 +46,13 @@ export const previewOptions = [
   {
     label: __("Default", "portfolio-block"),
     value: "default",
-    img: "",
-    height: "auto",
-    width: "160px",
   },
   {
     label: __("Masonry Grid", "portfolio-block"),
     value: "masonryGrid",
-    img: "",
-    height: "auto",
-    width: "160px",
   },
   {
     label: __("Card Hover", "portfolio-block"),
     value: "cardHover",
-    img: "",
-    height: "auto",
-    width: "160px",
   },
 ];

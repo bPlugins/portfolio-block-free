@@ -16,7 +16,7 @@ const LEGACY_PLACEHOLDER = /^https?:\/\/placehold\.co\//i;
 
 /** The local placeholder's URL, printed before the block's scripts by PortfolioBlock\Init. */
 export const placeholderUrl = () =>
-  "string" === typeof window.pfbPlaceholderImage ? window.pfbPlaceholderImage : "";
+  window.portfolioBlockData?.placeholderImage || "";
 
 /** Whether a saved URL is the old remote sample image. */
 export const isLegacyPlaceholder = (url) => LEGACY_PLACEHOLDER.test(String(url || "").trim());

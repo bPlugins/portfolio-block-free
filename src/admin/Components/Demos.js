@@ -205,7 +205,7 @@ const Demos = ({ name, demoInfo }) => {
       : <>
         {freeCards.length > 0 && renderGrid(freeCards)}
 
-        {proCards.length > 0 && <section className='pfbDemosPro'>
+        {proCards.length > 0 && <section className='portfolio-block-demos-pro'>
           <h2>{__('Demos of Portfolio Block Pro', 'portfolio-block')}</h2>
           <p>{__('These demos show themes and blocks of Portfolio Block Pro, a separate plugin. They are not included in this plugin.', 'portfolio-block')}</p>
           {renderGrid(proCards)}

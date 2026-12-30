@@ -15,37 +15,37 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 	exit;
 }
 
-/**
- * Whether Portfolio Block Pro is installed, active or not.
- *
- * Pro works on the same portfolios (the pfb posts) and the same settings, so
- * while it is installed none of them is deleted, even with "Delete plugin
- * data" turned on. Asked through get_plugins(), so a moved plugins folder is
- * followed.
- *
- * @return bool
+/*
+ * Pro, or a copy of this plugin in another folder, works on the same
+ * portfolios and settings: while one is installed, active or not, they stay.
+ * This copy is known by its own folder, because WP_UNINSTALL_PLUGIN holds the
+ * first plugin's name when several are deleted in one request. The list can
+ * still name a copy deleted a moment ago, so its file is checked too.
+ * This file declares no function or class, so two copies can run it.
  */
-function portfolio_block_uninstall_pro_is_installed() {
-	if (!function_exists('get_plugins')) {
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+if (!function_exists('get_plugins')) {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+
+$portfolio_block_keep = false;
+
+foreach (get_plugins() as $portfolio_block_file => $portfolio_block_data) {
+	if (dirname($portfolio_block_file) === dirname(plugin_basename(__FILE__)) || !file_exists(WP_PLUGIN_DIR . '/' . $portfolio_block_file)) {
+		continue;
 	}
 
-	foreach (array_keys(get_plugins()) as $portfolio_block_plugin_file) {
-		if (0 === strpos($portfolio_block_plugin_file, 'portfolio-block-pro/')) {
-			return true;
-		}
+	if (0 === strpos($portfolio_block_file, 'portfolio-block-pro/') || 'portfolio-block' === ($portfolio_block_data['TextDomain'] ?? '')) {
+		$portfolio_block_keep = true;
 	}
-
-	return false;
 }
 
 /**
  * Clean up the current site.
  *
- * @param bool $pro_installed Whether Portfolio Block Pro is installed.
+ * @param bool $portfolio_block_keep Whether Pro or another copy is installed.
  * @return bool Whether this site's portfolios and settings were deleted.
  */
-function portfolio_block_uninstall_site($pro_installed) {
+$portfolio_block_uninstall_site = static function ($portfolio_block_keep) {
 	global $wpdb;
 
 	/*
@@ -65,12 +65,13 @@ function portfolio_block_uninstall_site($pro_installed) {
 
 	/*
 	 * Everything below only when an administrator turned on "Delete plugin
-	 * data on uninstall", and never while Portfolio Block Pro is installed,
-	 * which uses the same portfolios, settings and opt-in answers.
+	 * data on uninstall", and never while Portfolio Block Pro or another
+	 * copy of this plugin is installed, which uses the same portfolios,
+	 * settings and opt-in answers.
 	 */
 	$portfolio_block_options = (array) get_option('portfolio_block_options', []);
 
-	if (empty($portfolio_block_options['delete_data']) || $pro_installed) {
+	if (empty($portfolio_block_options['delete_data']) || $portfolio_block_keep) {
 		return false;
 	}
 
@@ -98,25 +99,52 @@ function portfolio_block_uninstall_site($pro_installed) {
 	}
 
 	/*
-	 * Options the opt-in SDK (Freemius Lite), or an older version of it, keeps
-	 * for this plugin only. The options of the full Freemius SDK (unique_id,
+	 * Options left by versions before 2.3.1, whose opt-in SDK (Freemius Lite)
+	 * kept them for this plugin only. The options of the full Freemius SDK (unique_id,
 	 * fs_accounts and the other fs_* options) belong to every plugin that uses
 	 * them and are never touched.
 	 */
+	delete_transient('portfolio-block-activation-redirect');
+
 	foreach (['portfolio-block-redirect', 'portfolio-block-opt_in', 'portfolio-block-info-check', 'portfolio-block-marketing-allowed'] as $portfolio_block_option) {
 		delete_option($portfolio_block_option);
 	}
 
 	/*
-	 * This plugin's own entries in the option Freemius Lite shares between
-	 * plugins (fs_lite_accounts). Other plugins' entries are kept; the shared
-	 * options go only when no plugin has an entry left. Nothing is sent.
+	 * This plugin's own entries in the option that SDK shares between the
+	 * bPlugins plugins (fs_lite_accounts). Other plugins' entries are kept; the
+	 * shared options go only when no plugin has an entry left. Nothing is sent.
 	 */
-	$portfolio_block_fs_uninstall = __DIR__ . '/vendor/freemius-lite/inc/Uninstall.php';
+	$portfolio_block_accounts = get_option('fs_lite_accounts');
 
-	if (file_exists($portfolio_block_fs_uninstall)) {
-		require_once $portfolio_block_fs_uninstall;
-		fs_lite_uninstall('portfolio-block');
+	if (is_array($portfolio_block_accounts)) {
+		$portfolio_block_user = ((array) ($portfolio_block_accounts['sites']['portfolio-block'] ?? []))['user_id'] ?? '';
+
+		foreach (['plugin_data', 'sites', 'admin_notices'] as $portfolio_block_key) {
+			if (isset($portfolio_block_accounts[$portfolio_block_key]) && is_array($portfolio_block_accounts[$portfolio_block_key])) {
+				unset($portfolio_block_accounts[$portfolio_block_key]['portfolio-block']);
+			}
+		}
+
+		// The user this plugin opted in with stays while another plugin uses it.
+		$portfolio_block_users = [];
+
+		foreach ((array) ($portfolio_block_accounts['sites'] ?? []) as $portfolio_block_site) {
+			$portfolio_block_users[] = (string) (((array) $portfolio_block_site)['user_id'] ?? '');
+		}
+
+		if (!$portfolio_block_users) {
+			unset($portfolio_block_accounts['users']);
+		} elseif ($portfolio_block_user && isset($portfolio_block_accounts['users']) && is_array($portfolio_block_accounts['users']) && !in_array((string) $portfolio_block_user, $portfolio_block_users, true)) {
+			unset($portfolio_block_accounts['users'][$portfolio_block_user]);
+		}
+
+		if (empty($portfolio_block_accounts['plugin_data']) && empty($portfolio_block_accounts['sites']) && empty($portfolio_block_accounts['admin_notices'])) {
+			delete_option('fs_lite_accounts');
+			delete_option('fs_lite_unique_id');
+		} else {
+			update_option('fs_lite_accounts', $portfolio_block_accounts, false);
+		}
 	}
 
 	/*
@@ -127,9 +155,7 @@ function portfolio_block_uninstall_site($pro_installed) {
 	delete_post_meta_by_key('_pfb_templates_image_hash');
 
 	return true;
-}
-
-$portfolio_block_pro_installed = portfolio_block_uninstall_pro_is_installed();
+};
 
 // Stays true only if every site had "Delete plugin data" turned on.
 $portfolio_block_all_deleted = true;
@@ -137,11 +163,11 @@ $portfolio_block_all_deleted = true;
 if (is_multisite()) {
 	foreach (get_sites(['fields' => 'ids', 'number' => 0]) as $portfolio_block_site_id) {
 		switch_to_blog($portfolio_block_site_id);
-		$portfolio_block_all_deleted = portfolio_block_uninstall_site($portfolio_block_pro_installed) && $portfolio_block_all_deleted;
+		$portfolio_block_all_deleted = $portfolio_block_uninstall_site($portfolio_block_keep) && $portfolio_block_all_deleted;
 		restore_current_blog();
 	}
 } else {
-	$portfolio_block_all_deleted = portfolio_block_uninstall_site($portfolio_block_pro_installed);
+	$portfolio_block_all_deleted = $portfolio_block_uninstall_site($portfolio_block_keep);
 }
 
 /*

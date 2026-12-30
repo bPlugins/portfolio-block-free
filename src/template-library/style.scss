@@ -9,7 +9,7 @@
  * Card of an online template without an allowed thumbnail: a plain
  * placeholder, no live preview (see Library/Templates.js).
  */
-.bPlTemplatesModal .pfbTemplateNoThumb {
+.bPlTemplatesModal .portfolio-block-template-no-thumb {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -29,7 +29,7 @@
  * The Consent screen, opened from the sidebar's "Connect online templates":
  * it fills the modal body with a Back link above it.
  */
-.bPlTemplatesModal .pfbConsentWrap {
+.bPlTemplatesModal .portfolio-block-consent-wrap {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -37,7 +37,7 @@
 	min-height: 0;
 	overflow: auto;
 
-	.pfbConsentBack {
+	.portfolio-block-consent-back {
 		align-self: flex-start;
 		margin: 16px 0 0 24px;
 		padding: 0;
@@ -54,7 +54,7 @@
 	}
 }
 
-.bPlTemplatesModal .sidebarService .pfbConsentNote {
+.bPlTemplatesModal .sidebarService .portfolio-block-consent-note {
 	display: block;
 	margin-top: 4px;
 }

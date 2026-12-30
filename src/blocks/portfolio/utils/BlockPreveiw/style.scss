@@ -1,17 +1,27 @@
-.bPlBlockPreviewWrapper {
-    display: flex;
+// The layout buttons keep their own look inside the core toolbar: two classes
+// more than core's rules for toolbar buttons, and no dark "pressed" box.
+.components-toolbar-group.bPlBlockPreviewWrapper {
+  align-items: center;
+
+  .components-button.bPl-previewBtn.bPl-previewBtn {
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    .bPl-previewBtn {
-      &.bPl-activeBtn {
-        background: #4527A4;
-        color:#fff;
-      }
+    gap: 0.4rem;
+    height: 36px;
+    padding: 6px 12px;
+
+    &::before {
+      display: none;
+    }
+
+    &.bPl-activeBtn {
+      background: #4527a4;
+      color: #fff;
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--wp-admin-theme-color, #3858e9), inset 0 0 0 3px #fff;
     }
   }
-
-.bPl-previewBtn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
 }

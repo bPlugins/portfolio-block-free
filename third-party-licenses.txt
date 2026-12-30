@@ -1,7 +1,7 @@
 Portfolio Block - licenses of the libraries compiled into build/
 
-Portfolio Block itself is GPLv3. Isotope (public/js/) and the Freemius Lite SDK
-(vendor/freemius-lite/) ship as separate files; see "Source Code" in readme.txt.
+Portfolio Block itself is GPLv3. Isotope (public/js/) ships as a separate file;
+see "Source Code" in readme.txt.
 
 ==============================================================================
 DOMPurify 3.5.2

@@ -188,7 +188,7 @@ export const welcomeInfo = (adminUrl) => ({
   changelogsReadMoreLabel: __("View More Changelogs", "portfolio-block"),
   changelogs: [
     {
-      version: "2.3.1 – 28 Dec 26",
+      version: "2.3.1 – 30 Dec 26",
       type: "update",
       list: [
         "<strong>Added:</strong> Keyboard and screen reader support for the Copy shortcode button in the editor",
@@ -199,13 +199,24 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Improved:</strong> Shortcode copy box, link option and Shortcode column are now translatable",
         "<strong>Improved:</strong> Shared library updated for safer handling of saved style values",
         "<strong>Fixed:</strong> Double arrow on the Getting Started links and uninstall cleanup coding standards",
+        "<strong>Security:</strong> Portfolios can be read through the REST API only by users who may edit them",
         "<strong>Security:</strong> Imported templates are sanitized, and template images are downloaded only from the bPlugins template servers and checked to be real images",
         "<strong>Changed:</strong> Built-in templates use sample images that ship with the plugin instead of photos from Pexels",
+        "<strong>Changed:</strong> Blocks saved with a Pro layout show as the Default layout while Pro is not active. The saved layout is kept",
+        "<strong>Improved:</strong> Category filters, the Masonry layout and the lightbox work better with keyboards and screen readers",
+        "<strong>Fixed:</strong> Links in the Masonry and Card Hover layouts no longer open when clicked in the editor",
         "<strong>Fixed:</strong> Feature lists now match the free version, and Pro-only features are labelled (Pro)",
         "<strong>Added:</strong> Blocks and Demos pages in the dashboard",
-        "<strong>Improved:</strong> Freemius Lite SDK updated to 2.3.5; opting out is saved even when the server cannot be reached",
+        "<strong>Removed:</strong> The Freemius SDK and its usage data opt-in. The plugin no longer collects usage data",
         "<strong>Improved:</strong> The default link button text and the name of a new portfolio item can now be translated",
-        "<strong>Fixed:</strong> Category filters also work with category names that contain special characters",
+        "<strong>Fixed:</strong> No fatal error when the free and Pro versions are active together, whichever is activated first",
+        "<strong>Fixed:</strong> Category filters also work with category names that start with a number",
+        "<strong>Changed:</strong> The lightbox shows images only. A YouTube or Vimeo address saved as an image no longer plays there",
+        "<strong>Fixed:</strong> A title with a shortcode in it, such as [gallery], no longer empties the portfolio",
+        "<strong>Fixed:</strong> The editor shows the saved number of columns as soon as a post is opened",
+        "<strong>Fixed:</strong> The lightbox shows only the filtered items, and its link icon only for items that have a link",
+        "<strong>Fixed:</strong> Masonry and Card Hover images use the image's alternative text, and the phone filter always offers All",
+        "<strong>Fixed:</strong> Template Library search with more than one word, and the message when saving the Blocks page fails",
         "<strong>Added:</strong> Free controls for typography, hover effect, column and row gap, filter type, position, borders and buttons, item radius and shadow, and icon border"
       ]
     },
@@ -252,8 +263,8 @@ export const welcomeInfo = (adminUrl) => ({
       version: "2.1.3 - 06 June 26",
       type: "update",
       list: [
-        "<strong>Added:</strong> portfolio Click Behavior: Open Single image lightbox, gallery lightbox or Custom URL",
-        "<strong>Fixed:</strong> resume builder style issue."
+        "<strong>Added:</strong> portfolio Click Behavior (Pro): Open Single image lightbox, gallery lightbox or Custom URL",
+        "<strong>Fixed:</strong> Resume Builder (Pro) style issue."
       ],
     },
     {
@@ -527,6 +538,20 @@ export const pricingInfo = {
   featured: {
     selected: 3,
   },
+  // Own texts: every plan is a lifetime plan, so nothing is prorated or downgraded.
+  hero: {
+    description: __("Same powerful features on every plan — just choose how many sites you need.", "portfolio-block"),
+  },
+  faqs: [
+    {
+      q: __("Will I receive updates if I purchase a lifetime license?", "portfolio-block"),
+      a: __("Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees.", "portfolio-block"),
+    },
+    {
+      q: __("Do you offer refunds?", "portfolio-block"),
+      a: __("Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee.", "portfolio-block"),
+    },
+  ],
 };
 
 const freeFeatures = [

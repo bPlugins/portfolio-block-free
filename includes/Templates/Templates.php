@@ -217,7 +217,8 @@ class Templates {
 			return null;
 		}
 
-		$url = add_query_arg($query, self::REMOTE_ROOT . '/' . ltrim($path, '/'));
+		// add_query_arg() does not encode: a search such as "a&b" would add an argument.
+		$url = add_query_arg(array_map('rawurlencode', $query), self::REMOTE_ROOT . '/' . ltrim($path, '/'));
 		$key = 'portfolio_block_tpl_' . md5($url);
 
 		$cached = $store ? get_transient($key) : false;
@@ -415,17 +416,18 @@ class Templates {
 			(object) [
 				$taxonomy => $categories,
 				'source'  => $body ? 'built-in+remote' : 'built-in',
+				'online'  => $this->online_status($type, (bool) $body),
 			]
 		);
 	}
 
 	/**
-	 * Which categories the server actually has templates in, for this plugin.
+	 * The categories of every online template for this plugin.
 	 *
 	 * @param string $type
-	 * @return array
+	 * @return object|null Null when not connected, or when the server did not answer.
 	 */
-	private function remote_category_slugs($type) {
+	private function remote_category_list($type) {
 		$body = $this->remote(
 			'blocks',
 			[
@@ -438,7 +440,42 @@ class Templates {
 			]
 		);
 
-		if (!$body || !isset($body->patterns) || !is_array($body->patterns)) {
+		return $body && isset($body->patterns) && is_array($body->patterns) ? $body : null;
+	}
+
+	/**
+	 * What the library tells the user about the online templates. The same cached
+	 * answer as the category list, so it asks the server nothing more.
+	 *
+	 * @param string $type
+	 * @param bool   $answered Whether the server answered the category request just now. If
+	 *                         not, it is not asked again.
+	 * @return string off (not connected), error (no answer), empty (none yet) or ok.
+	 */
+	private function online_status($type, $answered) {
+		if (!self::has_consent()) {
+			return 'off';
+		}
+
+		$body = $answered ? $this->remote_category_list($type) : null;
+
+		if (!$body) {
+			return 'error';
+		}
+
+		return $body->patterns ? 'ok' : 'empty';
+	}
+
+	/**
+	 * Which categories the server actually has templates in, for this plugin.
+	 *
+	 * @param string $type
+	 * @return array
+	 */
+	private function remote_category_slugs($type) {
+		$body = $this->remote_category_list($type);
+
+		if (!$body) {
 			return [];
 		}
 
@@ -489,7 +526,9 @@ class Templates {
 				'keywords' => $search,
 				'fields'   => 'ID,category,keywords,original_content,thumbnail,title,type,url,preview_url',
 			],
-			$this->is_cacheable($type, $category, $search, $per_page)
+			// Only the first page is kept: the page number comes from the request,
+			// and each number would add a row to the options table.
+			1 === $page && $this->is_cacheable($type, $category, $search, $per_page)
 		);
 
 		if ($body && isset($body->patterns) && is_array($body->patterns)) {
@@ -502,7 +541,8 @@ class Templates {
 			$patterns = array_merge($patterns, $body->patterns);
 		}
 
-		$total = '' !== $search ? count($all_builtin) : $this->total_for($type, $category);
+		// Both lists page side by side, so a search has as many pages as the longer one.
+		$total = '' !== $search ? max(count($all_builtin), (int) ($body->count ?? 0)) : $this->total_for($type, $category);
 
 		// `count` is how many there are altogether, not how many are in this
 		// page — the library divides it by the page size to decide whether to

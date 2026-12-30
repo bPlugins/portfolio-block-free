@@ -110,10 +110,27 @@ module.exports = {
         use: path.resolve(__dirname, "build-tools/scope-peekbox-css.js"),
       },
       {
-        // Leaves out two dashboard icons this plugin does not use.
+        // No padlock, crown or key: nothing in this plugin is locked.
         test: /[\\/]bpl-tools[\\/]Admin[\\/]utils[\\/]icons\.js$/,
         enforce: "pre",
-        use: path.resolve(__dirname, "build-tools/drop-unused-icons.js"),
+        loader: path.resolve(__dirname, "build-tools/drop-unused-icons.js"),
+        options: {
+          drop: ["upgradeProIcon", "crownIcon", "keyIcon"],
+          replace: { lockIcon: "checkCircleIcon" },
+        },
+      },
+      {
+        test: /[\\/]bpl-tools[\\/]utils[\\/]icons\.js$/,
+        enforce: "pre",
+        loader: path.resolve(__dirname, "build-tools/drop-unused-icons.js"),
+        // Empty instead of gone: the shared Notice still imports it.
+        options: { replace: { crownIcon: "null" } },
+      },
+      {
+        // The device buttons' labels can be translated.
+        test: /[\\/]bpl-tools[\\/]Components[\\/]Device[\\/]Device\.js$/,
+        enforce: "pre",
+        use: path.resolve(__dirname, "build-tools/translate-device-labels.js"),
       },
     ],
   },

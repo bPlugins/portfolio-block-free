@@ -15,7 +15,7 @@ const { Compilation, sources } = require('webpack');
 
 const PLUGIN = 'TidyCssPlugin';
 
-const UNUSED = /\.(onSale|sidebarAccess|is-pro|toPricing|bPlVideoModal|CalendarDay[\w-]*)(?![\w-])/;
+const UNUSED = /\.(onSale|sidebarAccess|is-pro|toPricing|bPlVideoModal|CalendarDay[\w-]*|DayPicker[\w-]*|bPlColorPopover|pricingLicenseSwitcher|pricingLicenseBtn|fcSpinner|blocksGroup)(?![\w-])/;
 
 const CONTROLS = ':where([class*="bPl"], [class*="bpl"], [class*="pfb"])';
 const HAS_BLOCK = ':where(:has([data-type^="pfb/"]))';

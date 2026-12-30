@@ -66,7 +66,7 @@ export default function CardHover({
               className={itemClasses}
             >
               <div className="card-image">
-                <img src={imageUrl(image)} alt={title} loading="lazy" className="image" />
+                <img src={imageUrl(image)} alt={image?.alt || title} loading="lazy" className="image" />
                 <div className="card-overlay" />
               </div>
 
@@ -84,6 +84,8 @@ export default function CardHover({
                     target={linkSettings?.openInNewTab ? "_blank" : ""}
                     rel="noopener noreferrer"
                     className="button"
+                    // In the editor a click selects the item; it does not leave the page.
+                    onClick={isEditor ? (e) => e.preventDefault() : undefined}
                   >
                     {linkSettings?.text || defaultLinkText("explore")}
 

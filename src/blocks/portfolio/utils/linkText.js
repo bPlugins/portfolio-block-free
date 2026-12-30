@@ -9,7 +9,7 @@
 const FALLBACK = { explore: "Explore", viewProject: "View Project" };
 
 export const defaultLinkText = (key) => {
-  const text = window.pfbLinkTexts?.[key];
+  const text = window.portfolioBlockData?.linkTexts?.[key];
 
   return "string" === typeof text && text ? text : FALLBACK[key];
 };

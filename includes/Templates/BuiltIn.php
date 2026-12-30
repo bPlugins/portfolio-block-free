@@ -159,7 +159,8 @@ class BuiltIn {
 	 *
 	 * @param string $type     patterns|pages — built-ins are all patterns.
 	 * @param string $category A category slug, "all", "free" or "pro".
-	 * @param string $search   Free text matched against title and keywords.
+	 * @param string $search   Words matched against title and keywords; a template must have
+	 *                         them all. The library sends them separated by commas.
 	 * @return array
 	 */
 	public static function query($type = 'patterns', $category = 'all', $search = '') {
@@ -168,23 +169,26 @@ class BuiltIn {
 		}
 
 		$category = strtolower(trim((string) $category));
-		$search   = strtolower(trim((string) $search));
+		$words    = preg_split('/[\s,]+/', strtolower((string) $search), -1, PREG_SPLIT_NO_EMPTY);
+		$words    = $words ? $words : [];
 
 		return array_values(
 			array_filter(
 				self::templates(),
-				static function ($template) use ($category, $search) {
+				static function ($template) use ($category, $words) {
 					if ('' !== $category && 'all' !== $category && !in_array($category, $template['category'], true)) {
 						return false;
 					}
 
-					if ('' === $search) {
-						return true;
-					}
-
 					$haystack = strtolower($template['title'] . ' ' . implode(' ', $template['keywords']));
 
-					return false !== strpos($haystack, $search);
+					foreach ($words as $word) {
+						if (false === strpos($haystack, $word)) {
+							return false;
+						}
+					}
+
+					return true;
 				}
 			)
 		);

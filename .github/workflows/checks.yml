@@ -1,0 +1,64 @@
+# Coding standard and Plugin Check on every push. Changes nothing in the plugin,
+# and does not ship with it (the zip leaves out dotfolders).
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer
+      - name: Install the coding standards
+        run: |
+          mkdir "$RUNNER_TEMP/cs" && cd "$RUNNER_TEMP/cs"
+          composer init -n --name=checks/checks
+          composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer require -n wp-coding-standards/wpcs:^3.4 phpcompatibility/phpcompatibility-wp:^2.1
+      - name: Security, database, translation and prefix rules
+        run: |
+          "$RUNNER_TEMP/cs/vendor/bin/phpcs" -s --extensions=php --standard=WordPress \
+            --sniffs=WordPress.Security.EscapeOutput,WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput,WordPress.Security.SafeRedirect,WordPress.DB.PreparedSQL,WordPress.WP.I18n,WordPress.WP.AlternativeFunctions,WordPress.NamingConventions.PrefixAllGlobals \
+            --runtime-set text_domain portfolio-block \
+            --runtime-set prefixes portfolio_block,PortfolioBlock,pfb_fs \
+            index.php uninstall.php includes
+      - name: PHP 7.4 and later
+        run: |
+          "$RUNNER_TEMP/cs/vendor/bin/phpcs" -s --extensions=php --standard=PHPCompatibilityWP \
+            --runtime-set testVersion 7.4- index.php uninstall.php includes
+
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: portfolio-block
+      # The version named in "Source Code" in readme.txt, next to the plugin.
+      - uses: actions/checkout@v4
+        with:
+          repository: bPlugins/bpl-tools
+          ref: v3.1.2
+          path: bpl-tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the plugin zip
+        working-directory: portfolio-block
+        run: |
+          npm ci
+          npm run build
+          npx gulp bundle
+          unzip -q bundled/portfolio-block.zip -d "$GITHUB_WORKSPACE/dist/portfolio-block"
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ./dist/portfolio-block
+          slug: portfolio-block

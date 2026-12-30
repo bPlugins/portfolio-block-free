@@ -13,6 +13,7 @@ class Portfolio_Block_Plugin
 	function loaded_classes()
 	{
 		require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/Options.php';
+		require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/RestController.php';
 		require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/Init.php';
 		require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/Enqueue.php';
 		require_once PORTFOLIO_BLOCK_DIR_PATH . 'includes/rootPlugin/AdminMenu.php';

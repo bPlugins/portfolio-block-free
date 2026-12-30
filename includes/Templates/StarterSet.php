@@ -182,7 +182,7 @@ class StarterSet {
 			'keywords'  => ['masonry', 'photography', 'dark', 'gallery', 'free', 'wall', 'photos'],
 			'thumbnail' => 'starter-masonry-wall.webp',
 			'content'   => Parts::section(
-				Parts::intro(__('Photography', 'portfolio-block'), __('Light, places and people', 'portfolio-block'), __('A wall of recent frames. Filter by subject or open any photo.', 'portfolio-block'), '#f9fafb', '#9ca3af')
+				Parts::intro(__('Photography', 'portfolio-block'), __('Light, places and people', 'portfolio-block'), __('A wall of recent frames. Filter by subject.', 'portfolio-block'), '#f9fafb', '#9ca3af')
 					. Parts::block('pfb/portfolio', $attrs),
 				'#111827'
 			),

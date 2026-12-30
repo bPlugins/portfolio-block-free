@@ -18,9 +18,9 @@ import { proBlocks } from "../utils/blocks";
  * .block), so the section looks like the list above it.
  */
 const ProBlocks = () => (
-  <section className="bPlDashboardBlocks pfbProBlocks" aria-labelledby="pfbProBlocksTitle">
-    <div className="pfbProBlocksHead">
-      <h2 id="pfbProBlocksTitle">{__("Blocks in Portfolio Block Pro", "portfolio-block")}</h2>
+  <section className="bPlDashboardBlocks portfolio-block-pro-blocks" aria-labelledby="portfolio-block-pro-blocks-title">
+    <div className="portfolio-block-pro-blocks-head">
+      <h2 id="portfolio-block-pro-blocks-title">{__("Blocks in Portfolio Block Pro", "portfolio-block")}</h2>
 
       <p>
         {__(
@@ -62,7 +62,7 @@ const ProBlocks = () => (
       ))}
     </div>
 
-    <p className="pfbProBlocksFoot">
+    <p className="portfolio-block-pro-blocks-foot">
       <Link to="/pricing">{__("See Pricing", "portfolio-block")}</Link>
     </p>
   </section>

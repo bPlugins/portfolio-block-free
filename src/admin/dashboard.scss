@@ -30,10 +30,10 @@
 // Blocks page: the blocks of Portfolio Block Pro, listed for information under
 // the block manager (Components/ProBlocks.js). The cards reuse .dashboardBlocks
 // and .block from the shared block manager.
-#pfbHelpAndDemos .pfbProBlocks {
+#pfbHelpAndDemos .portfolio-block-pro-blocks {
   margin-top: 24px !important;
 
-  .pfbProBlocksHead {
+  .portfolio-block-pro-blocks-head {
     padding: 20px 30px;
     border-bottom: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb), 0.2);
 
@@ -63,7 +63,7 @@
     }
   }
 
-  .pfbProBlocksFoot {
+  .portfolio-block-pro-blocks-foot {
     margin: 0;
     padding: 0 30px 24px;
     font-size: 14px;
@@ -76,7 +76,7 @@
 }
 
 // Demos page: the heading over the demos of Portfolio Block Pro.
-#pfbHelpAndDemos .pfbDemosPro {
+#pfbHelpAndDemos .portfolio-block-demos-pro {
   margin-top: 40px;
   padding-top: 28px;
   border-top: 1px solid #e2e8f0;

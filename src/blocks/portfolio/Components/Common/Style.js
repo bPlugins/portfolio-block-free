@@ -23,7 +23,36 @@ import { sanitizeCSSValue } from "../../../../../../bpl-tools/utils/common";
  * The bpl-tools helpers clean their input, except getBoxCSS: it prints a saved
  * padding or margin as it is, so those go through box().
  */
-const css = (value) => sanitizeCSSValue(value);
+const css = (value) => {
+  // Again until nothing changes: removing one comment mark can join the
+  // characters around it into a new one ("red//**" gives "red/*").
+  let clean = sanitizeCSSValue(value);
+  let previous;
+
+  do {
+    previous = clean;
+    clean = sanitizeCSSValue(clean);
+  } while (clean !== previous);
+
+  return clean;
+};
+
+// The bpl-tools helpers clean a value once, so such a comment mark would be left
+// open and hide every style after it. Only those values are changed here; all
+// others are passed on exactly as saved.
+const withoutCommentMarks = (value) => {
+  if ("string" === typeof value) {
+    return value.includes("*") && /\/\*|\*\//.test(sanitizeCSSValue(value)) ? css(value) : value;
+  }
+
+  if (Array.isArray(value)) {
+    return value.map(withoutCommentMarks);
+  }
+
+  return value && "object" === typeof value
+    ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withoutCommentMarks(item)]))
+    : value;
+};
 
 // A saved box ({ top, right, bottom, left }, or a string), each side cleaned.
 // An empty side stays empty, so getBoxCSS prints the same as before.
@@ -70,7 +99,7 @@ const Style = ({ attributes = {}, id: rawId, isTitleEdit }) => {
     titleColor: rawTitleColor,
     portfolioStyles,
     theme,
-  } = attributes;
+  } = withoutCommentMarks(attributes);
 
   const { filter: rawFilter, item: rawItem, content } = portfolioStyles;
 
