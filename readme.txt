@@ -197,52 +197,33 @@ The dashboard's Blocks and Demos pages, and the preview links of the templates i
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
 == Screenshots ==
-1. Admin Dashboard 
-2. Add New Item (ShortCode), shown with Pro layouts
-3. Preview with Lightbox
-4. Masonry Grid Layout
-5. Card Hover Effects
-6. Split Screen Navigation (Pro)
-7. Full-Width Slider (Pro)
-8. Minimal List Layout (Pro)
-9. Stacked Cards Layout (Pro)
-10. Fashion Portfolio (Pro)
-11. Marketing Portfolio (Pro)	
-12. Photography Portfolio (Pro)
-13. Gutenberg Block Settings 1 (Pro)
-14. Gutenberg Block Settings 2 (Pro)	
-15. Gutenberg Block Settings 3 (Pro)
+1. Filterable portfolio gallery (Default layout)
+2. Lightbox with zoom, slideshow, full screen and thumbnails
+3. Masonry Grid layout
+4. Card Hover layout
+5. Layouts, categories and items in the block editor
+6. Template Library with the templates included in the plugin
+7. Portfolios list with the shortcode to copy
 
-== Changelog == 
+== Changelog ==  
 
-= 2.3.1 – 30 Dec 26 =
-* Added: Settings for typography, hover effect, column and row gap, filter, item radius and shadow, and icon border.
-* Added: Blocks and Demos pages in the dashboard.
-* Removed: The Freemius SDK and its usage data opt-in. The plugin no longer collects usage data.
-* Changed: The lightbox now uses Peekbox (MIT licensed) in place of Fancybox.
-* Changed: The lightbox shows images only. A YouTube or Vimeo address saved as an item's image no longer plays there, so no outside player is loaded.
-* Changed: Built-in templates use sample images that ship with the plugin. Existing pages keep their images.
-* Changed: Blocks saved with a Pro layout show as the Default layout while Pro is not active. The saved layout is kept.
-* Improved: Block API version 3, and tested up to WordPress 7.2.
-* Improved: Card Hover images load lazily, more texts can be translated, and the Copy shortcode button works with the keyboard.
-* Improved: Category filters, the Masonry layout and the lightbox work better with keyboards and screen readers, and the lightbox can be translated.
-* Fixed: No fatal error when the free and Pro versions are active together, whichever is activated first.
-* Fixed: Category renaming, category names that start with a number, and template import images.
-* Fixed: Links in the Masonry and Card Hover layouts no longer open when clicked in the editor.
-* Fixed: A title with a shortcode in it, such as [gallery], no longer empties the portfolio.
-* Fixed: The editor shows the saved number of columns as soon as a post is opened.
-* Fixed: Block error on the Widgets screen, and one damaged portfolio no longer stops the others.
-* Fixed: The block's column styles no longer affect other plugins.
-* Fixed: A damaged style value no longer hides the other styles of its block.
-* Fixed: The lightbox shows only the filtered items, and its link icon only for items that have a link.
-* Fixed: Masonry and Card Hover images use the image's alternative text, and the phone filter always offers "All".
-* Fixed: Template Library search with more than one word, and the message when saving the Blocks page fails.
-* Security: Portfolios can be read through the REST API only by users who may edit them.
-* Security: Safer handling of imported templates, template server data and saved style values.
+= 2.3.1 – 31 Dec 26 =
+* Added: Settings for typography, hover effect, gaps, filter, item radius and shadow, and icon border.
+* Added: Blocks and Demos pages in the dashboard, and an option to delete the plugin's data on uninstall.
+* Removed: The Freemius SDK. The plugin no longer collects usage data.
+* Changed: Google Fonts are off by default. Turn them on in Portfolios > Help & Demos > Settings.
+* Changed: Online templates load only after an administrator connects them.
+* Changed: New lightbox (Peekbox). It shows images only, not YouTube or Vimeo videos.
+* Changed: Blocks saved with a Pro layout show as Default while Pro is not active.
+* Improved: Accessibility, translations, Block API version 3, and tested up to WordPress 7.2.
+* Fixed: Fatal error when the free and Pro versions are active together.
+* Fixed: Category filter, lightbox, image alt text, editor columns and Template Library search issues.
+* Fixed: A shortcode in a title no longer empties the portfolio, and one damaged portfolio no longer stops the others.
+* Security: Portfolios are no longer public in the REST API, and imported templates are handled more safely.
 
 Older versions are listed in `changelog.txt`, which ships with the plugin, and in the [source repository](https://github.com/bPlugins/portfolio-block-free/blob/2.3.1/changelog.txt).
 
 == Upgrade Notice ==
 
 = 2.3.1 =
-If your site uses a page cache or a CDN, clear it after updating, so pages do not mix old and new files.
+If your site uses a page cache or a CDN, clear it after updating, so pages do not mix old and new files. Google Fonts are now off by default: if a portfolio uses one, turn on "Load Google Fonts" in Portfolios > Help & Demos > Settings.

@@ -2,7 +2,7 @@
   "apiVersion": 3,
   "name": "pfb/portfolio",
   "title": "Portfolio",
-  "version": "2.3.1",
+  "version": "2.3.1", 
   "description": "Display interactive portfolio / project on the web.",
   "category": "portfolio-block",
   "keywords": ["portfolio", "projects show", "showcase"],
@@ -171,8 +171,7 @@
       "default": true
     },
     "clickBehavior": {
-      "type": "string",
-      "default": "open_lightbox_single"
+      "type": "string"
     },
     "titleStyle": {
       "type": "string",
@@ -213,19 +212,6 @@
         "linkSettings": {
           "openInNewTab": true,
           "text": "View Project"
-        },
-        "viewAllBtnSettings": {
-          "isShow": true,
-          "openInNewTab": true,
-          "text": "View All Project",
-          "link": "#"
-        },
-        "sliderSettings": {
-          "infiniteLoop": true,
-
-          "autoPlay": true,
-          "autoPlayDelay": 3000,
-          "autoPlayPauseOnHover": true
         }
       }
     },
@@ -308,14 +294,6 @@
               "left": "10px",
               "right": "10px"
             }
-          }
-        },
-        "itemWrapper": {
-          "background": {
-            "color": "#fff"
-          },
-          "border": {
-            "radius": "0px"
           }
         },
         "item": {
@@ -415,43 +393,7 @@
               "color": "#fff",
               "bg": "#111827"
             }
-          },
-          "underlineBg": {
-            "color": "#111827"
           }
-        },
-        "viewAllBtn": {
-          "typo": {
-            "fontSize": {
-              "desktop": "",
-              "tablet": "",
-              "mobile": ""
-            }
-          },
-          "colors": {
-            "color": "#fff",
-            "bg": "#111827"
-          },
-          "hoverColors": {
-            "color": "#fff",
-            "bg": "#1f2937"
-          }
-        },
-
-        "badge": {
-          "colors": {
-            "color": "#111",
-            "bg": "#ffffffe6"
-          },
-          "typo": {
-            "fontSize": {
-              "desktop": "1.25rem",
-              "tablet": "",
-              "mobile": ""
-            },
-            "fontWeight": 800
-          },
-          "radius": "50%"
         }
       }
     }

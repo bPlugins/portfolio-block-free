@@ -61,7 +61,7 @@ const Sidebar = ({
 
 	return <aside className={`modalBodySidebar ${sidebarOpen ? 'isOpen' : ''}`}>
 		<div className='sidebarSearch'>
-			<div onClick={handleInputChange} className='searchIconWrapper'>{searchIcon}</div>
+			<div className='searchIconWrapper' aria-hidden='true'>{searchIcon}</div>
 
 			<input type='text' placeholder={__('Search templates…', 'portfolio-block')} aria-label={__('Search templates', 'portfolio-block')} onChange={handleInputChange} />
 		</div>

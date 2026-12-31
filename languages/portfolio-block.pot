@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T10:56:14+00:00\n"
+"POT-Creation-Date: 2026-12-31T08:48:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: portfolio-block\n"
@@ -3149,7 +3149,7 @@ msgstr ""
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
 #: build/admin-post.js:1
-#: build/blocks/portfolio/index.js:592
+#: build/blocks/portfolio/index.js:594
 msgid "Copied Successfully!"
 msgstr ""
 
@@ -3158,8 +3158,8 @@ msgstr ""
 #: build/template-library.js:1
 #: includes/rootPlugin/CustomColumn.php:25
 #: build/admin-post.js:1
-#: build/blocks/portfolio/index.js:592
 #: build/blocks/portfolio/index.js:594
+#: build/blocks/portfolio/index.js:595
 msgid "Copy To Clipboard"
 msgstr ""
 
@@ -4195,21 +4195,21 @@ msgstr ""
 #: build/blocks/portfolio/index.js:1
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
-#: build/blocks/portfolio/index.js:595
+#: build/blocks/portfolio/index.js:597
 msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/blocks/portfolio/index.js:1
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
-#: build/blocks/portfolio/index.js:594
+#: build/blocks/portfolio/index.js:596
 msgid "Shortcode copied"
 msgstr ""
 
 #: build/blocks/portfolio/index.js:1
 #: build/admin-dashboard.js:1
 #: build/template-library.js:1
-#: build/blocks/portfolio/index.js:594
+#: build/blocks/portfolio/index.js:596
 msgid "Copy shortcode"
 msgstr ""
 

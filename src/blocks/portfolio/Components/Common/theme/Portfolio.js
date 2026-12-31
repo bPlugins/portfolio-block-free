@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import camelCase from "../../../utils/camelCase";
+import isInCategory from "../../../utils/isInCategory";
 import Peekbox from "peekbox";
 import Filter from "../Filter";
 import { imageUrl } from "../../../utils/placeholder";
@@ -37,7 +38,7 @@ const keepCaptionUnderImage = (viewer, { el, area, media, zoom }) => {
     // Unlike getBoundingClientRect(), these ignore zooming and panning.
     const height = zoom.sideways ? image.offsetWidth : image.offsetHeight;
     const space = Math.max(0, (area.clientHeight - height) / 2);
-    el.style.setProperty("--pfb-caption-lift", `${space}px`);
+    el.style.setProperty("--portfolio-block-caption-lift", `${space}px`);
   };
 
   update();
@@ -174,8 +175,7 @@ const Portfolio = ({
   // Whether an item belongs to the chosen category. Compared directly, not with
   // a CSS selector: a key such as "3DDesign" is not a valid class selector, and
   // the error it threw removed the whole portfolio from the page.
-  const isInFilter = (item) =>
-    filterKey === "*" || !!item?.cats?.some((cat) => camelCase(cat) === filterKey);
+  const isInFilter = (item) => isInCategory(item, filterKey, categories);
 
   const matchesFilter = (itemEl) =>
     isInFilter(portfolios?.[Array.from(itemEl.parentNode?.children || []).indexOf(itemEl)]);

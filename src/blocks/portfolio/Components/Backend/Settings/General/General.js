@@ -251,7 +251,7 @@ const General = ({
                   // Remove the category from portfolio items
                   const newPortfolios = portfolios.map((portfolio) => ({
                     ...portfolio,
-                    cats: portfolio.cats.filter(
+                    cats: (portfolio.cats || []).filter(
                       (cat) => cat !== removedCategory,
                     ),
                   }));

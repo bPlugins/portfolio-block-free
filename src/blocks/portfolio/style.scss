@@ -126,6 +126,12 @@ $secondaryColor: #8344c5;
         }
       }
     }
+
+    // The same for the keyboard: the title shows while the item has the focus.
+    // Not after a mouse click, so nothing changes for mouse users.
+    &:focus-visible .galleryFigure figcaption {
+      opacity: 1;
+    }
   }
 
   .galleryFigure {
@@ -445,7 +451,7 @@ $secondaryColor: #8344c5;
     // Right under the image, as in the earlier lightbox. The distance is set by
     // keepCaptionUnderImage() in Portfolio.js; without it nothing moves.
     position: relative;
-    top: calc(-1 * var(--pfb-caption-lift, 0px));
+    top: calc(-1 * var(--portfolio-block-caption-lift, 0px));
     max-width: 100%;
     padding: 16px 8px;
     margin: 0 auto;

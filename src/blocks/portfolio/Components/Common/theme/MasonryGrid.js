@@ -1,6 +1,7 @@
 import { safeUrl } from "../../../../../utils/security";
 import { useState, useEffect, useRef } from "react";
 import camelCase from "../../../utils/camelCase";
+import isInCategory from "../../../utils/isInCategory";
 import Filter from "../Filter";
 import { imageUrl } from "../../../utils/placeholder";
 import { defaultLinkText } from "../../../utils/linkText";
@@ -23,14 +24,10 @@ export default function MasonryGrid({
     const items = galleryRef.current
       ? galleryRef.current.querySelectorAll(".galleryItem")
       : document.querySelectorAll(`#gallery-${CSS.escape(id)} .galleryItem`);
-    items.forEach((item) => {
-      if (filterKey === "*") {
-        item.style.display = "";
-      } else if (item.classList.contains(filterKey)) {
-        item.style.display = "";
-      } else {
-        item.style.display = "none";
-      }
+    items.forEach((itemEl, index) => {
+      itemEl.style.display = isInCategory(portfolios[index], filterKey, categories)
+        ? ""
+        : "none";
     });
   }, [filterKey, id]);
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useBlockProps } from "@wordpress/block-editor";
 import { withSelect } from "@wordpress/data";
 
@@ -6,6 +6,7 @@ import Settings from "./Settings/Settings";
 
 import Theme from "../Common/theme/theme";
 import Style from "../Common/Style";
+import usableAttributes from "../../utils/usableAttributes";
 import FrontShortCode from "../../../../shortcode/FrontShortCode";
 import { setGoogleFonts } from "../../../../../../bpl-tools/utils/googleFonts";
 
@@ -20,8 +21,13 @@ setGoogleFonts({
 });
 
 const Edit = (props) => {
-  const { attributes, setAttributes, clientId, device, postType, postId } =
-    props;
+  const { setAttributes, clientId, device, postType, postId } = props;
+
+  // A value damaged by hand must not stop the editor from showing the block.
+  const attributes = useMemo(
+    () => usableAttributes(props.attributes, true),
+    [props.attributes]
+  );
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isTitleEdit, setIsTitleEdit] = useState(false);

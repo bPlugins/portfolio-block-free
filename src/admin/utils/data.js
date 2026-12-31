@@ -188,48 +188,34 @@ export const welcomeInfo = (adminUrl) => ({
   changelogsReadMoreLabel: __("View More Changelogs", "portfolio-block"),
   changelogs: [
     {
-      version: "2.3.1 – 30 Dec 26",
+      version: "2.3.1 – 31 Dec 26",
       type: "update",
       list: [
-        "<strong>Added:</strong> Keyboard and screen reader support for the Copy shortcode button in the editor",
-        "<strong>Changed:</strong> The lightbox now uses Peekbox (MIT) in place of Fancybox, with the same gallery, caption, zoom, slideshow and thumbnails",
-        "<strong>Improved:</strong> Portfolio block now uses Block API version 3, ready for the iframed editor in WordPress 7.0 and later",
-        "<strong>Improved:</strong> Card Hover theme images load lazily for faster pages",
-        "<strong>Improved:</strong> Tested up to WordPress 7.2",
-        "<strong>Improved:</strong> Shortcode copy box, link option and Shortcode column are now translatable",
-        "<strong>Improved:</strong> Shared library updated for safer handling of saved style values",
-        "<strong>Fixed:</strong> Double arrow on the Getting Started links and uninstall cleanup coding standards",
-        "<strong>Security:</strong> Portfolios can be read through the REST API only by users who may edit them",
-        "<strong>Security:</strong> Imported templates are sanitized, and template images are downloaded only from the bPlugins template servers and checked to be real images",
-        "<strong>Changed:</strong> Built-in templates use sample images that ship with the plugin instead of photos from Pexels",
-        "<strong>Changed:</strong> Blocks saved with a Pro layout show as the Default layout while Pro is not active. The saved layout is kept",
-        "<strong>Improved:</strong> Category filters, the Masonry layout and the lightbox work better with keyboards and screen readers",
-        "<strong>Fixed:</strong> Links in the Masonry and Card Hover layouts no longer open when clicked in the editor",
-        "<strong>Fixed:</strong> Feature lists now match the free version, and Pro-only features are labelled (Pro)",
-        "<strong>Added:</strong> Blocks and Demos pages in the dashboard",
-        "<strong>Removed:</strong> The Freemius SDK and its usage data opt-in. The plugin no longer collects usage data",
-        "<strong>Improved:</strong> The default link button text and the name of a new portfolio item can now be translated",
-        "<strong>Fixed:</strong> No fatal error when the free and Pro versions are active together, whichever is activated first",
-        "<strong>Fixed:</strong> Category filters also work with category names that start with a number",
-        "<strong>Changed:</strong> The lightbox shows images only. A YouTube or Vimeo address saved as an image no longer plays there",
-        "<strong>Fixed:</strong> A title with a shortcode in it, such as [gallery], no longer empties the portfolio",
-        "<strong>Fixed:</strong> The editor shows the saved number of columns as soon as a post is opened",
-        "<strong>Fixed:</strong> The lightbox shows only the filtered items, and its link icon only for items that have a link",
-        "<strong>Fixed:</strong> Masonry and Card Hover images use the image's alternative text, and the phone filter always offers All",
-        "<strong>Fixed:</strong> Template Library search with more than one word, and the message when saving the Blocks page fails",
-        "<strong>Added:</strong> Free controls for typography, hover effect, column and row gap, filter type, position, borders and buttons, item radius and shadow, and icon border"
+        "<strong>Added:</strong> Settings for typography, hover effect, gaps, filter, item radius and shadow, and icon border.",
+        "<strong>Added:</strong> Blocks and Demos pages in the dashboard, and an option to delete the plugin's data on uninstall.",
+        "<strong>Removed:</strong> The Freemius SDK. The plugin no longer collects usage data.",
+        "<strong>Changed:</strong> Google Fonts are off by default. Turn them on in Portfolios &gt; Help &amp; Demos &gt; Settings.",
+        "<strong>Changed:</strong> Online templates load only after an administrator connects them.",
+        "<strong>Changed:</strong> New lightbox (Peekbox). It shows images only, not YouTube or Vimeo videos.",
+        "<strong>Changed:</strong> Blocks saved with a Pro layout show as Default while Pro is not active.",
+        "<strong>Improved:</strong> Accessibility, translations, Block API version 3, and tested up to WordPress 7.2.",
+        "<strong>Fixed:</strong> Fatal error when the free and Pro versions are active together.",
+        "<strong>Fixed:</strong> Category filter, lightbox, image alt text, editor columns and Template Library search issues.",
+        "<strong>Fixed:</strong> A shortcode in a title no longer empties the portfolio, and one damaged portfolio no longer stops the others.",
+        "<strong>Security:</strong> Portfolios are no longer public in the REST API, and imported templates are handled more safely."
       ]
     },
     {
       version: "2.3.0 – 02 Dec 26",
       type: "update",
       list: [
-        "<strong>Added:</strong> Project Showcase block (Pro) - Circle (Portal, Orbit, Wipe) and Projects Carousel themes with autoplay, swipe, keyboard navigation and a project popup",
-        "<strong>Added:</strong> Showcase Rail theme for 3D Carousel, Hover Reveal layout for Interactive Portfolio and Portfolio Pigeonhole layout for Portfolio Studio (Pro)",
-        "<strong>Added:</strong> Client Proofing workflow (Pro) - status (New / In progress / Done), bulk actions, gallery filter, CSV export, private notes, setup checklist, client copy and deadline closing",
-        "<strong>Security:</strong> Safer handling of user-entered text and links in blocks and lightboxes, stricter permission checks, and protected blocks are no longer page-cached",
-        "<strong>Improved:</strong> Resume Builder (Pro) PDF / PNG libraries now ship with the plugin (no CDN) and WordPress Plugin Check compliance",
-        "<strong>Fixed:</strong> Pinterest Portfolio (Pro) editor style preview and Photography Portfolio (Pro) lightbox new-tab link"
+        "<strong>Added:</strong> Project Showcase block (Pro) - a full-bleed featured work section with Circle (Portal, Orbit and Wipe transitions) and Projects Carousel themes, autoplay, swipe, keyboard navigation and a project popup. Available in the shortcode template chooser and the dashboard.",
+        "<strong>Added:</strong> Showcase Rail theme for the 3D Carousel block (Pro), with a new template.",
+        "<strong>Added:</strong> Hover Reveal layout for the Interactive Portfolio block (Pro).",
+        "<strong>Added:</strong> Portfolio Pigeonhole layout for the Portfolio Studio block (Pro).",
+        "<strong>Added:</strong> Client Proofing workflow (Pro) - New / In progress / Done status with bulk actions, gallery filter, CSV export, private notes, a setup checklist, a copy of the selection for the client, one selection per email and closing a gallery after its deadline.",
+        "<strong>Fixed:</strong> Pinterest Portfolio (Pro) style preview in the editor.",
+        "<strong>Fixed:</strong> Photography Portfolio (Pro) lightbox button now opens links in a new tab correctly."
       ]
     },
     {

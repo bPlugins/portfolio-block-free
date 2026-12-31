@@ -11,7 +11,7 @@
  * Text Domain: portfolio-block
  * Requires at least: 6.5
  * Requires PHP: 7.4
- */
+ */ 
  
 // ABS PATH 
 if (!defined('ABSPATH')) {

@@ -1,5 +1,5 @@
-import camelCase from "../../utils/camelCase";
-
+// A filter is known by its place in the list ("0", "1" …), not by its name: two
+// names can have the same key (see utils/isInCategory.js).
 const Filter = ({
   id,
   allCategoryTxt,
@@ -24,8 +24,8 @@ const Filter = ({
         <option value="*">
           {allCategoryTxt || window.portfolioBlockData?.allLabel || "All"}
         </option>
-        {categories.map((cat) => {
-          const key = camelCase(cat);
+        {categories.map((cat, index) => {
+          const key = String(index);
           return (
             <option key={key} value={key}>
               {cat}
@@ -43,8 +43,8 @@ const Filter = ({
         </button>
       )}
 
-      {categories.map((cat) => {
-        const key = camelCase(cat);
+      {categories.map((cat, index) => {
+        const key = String(index);
         return (
           <button
             key={key}
